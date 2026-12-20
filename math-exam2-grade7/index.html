@@ -17,6 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Varela+Round&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -26,7 +27,7 @@
   --tint:.35; --radius:22px; --fs:clamp(18px, 16px + .4vw, 21px); color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#1c1a26; --card:#26233a; --ink:#ece8f7; --muted:#aba5c4; --line:#38344d; --on:#1f1c2e;
     --accent:#b3a6ee; --good:#8fdcaa; --good-bg:#21352b; --good-line:#4f8d66; --bad:#f2a5b3; --bad-bg:#3a2530; --bad-line:#8e4e5d;
     --k-definition:#97b7ea; --k-rule:#f2b98f; --k-formula:#c3aef0; --k-example:#9fd6b2; --k-fact:#93cfd4; --k-text:#ecd28d;
@@ -34,6 +35,13 @@
     --tint:.18; color-scheme:dark;
   }
 }
+:root[data-theme="dark"]{
+    --bg:#1c1a26; --card:#26233a; --ink:#ece8f7; --muted:#aba5c4; --line:#38344d; --on:#1f1c2e;
+    --accent:#b3a6ee; --good:#8fdcaa; --good-bg:#21352b; --good-line:#4f8d66; --bad:#f2a5b3; --bad-bg:#3a2530; --bad-line:#8e4e5d;
+    --k-definition:#97b7ea; --k-rule:#f2b98f; --k-formula:#c3aef0; --k-example:#9fd6b2; --k-fact:#93cfd4; --k-text:#ecd28d;
+    --m-learn:#97b7ea; --m-cards:#f2b98f; --m-quiz:#eba6c1; --m-summary:#9fd6b2; --m-review:#c3aef0;
+    --tint:.18; color-scheme:dark;
+  }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Varela Round",Fredoka,"Segoe UI",Arial,sans-serif;font-size:var(--fs);line-height:1.75;
@@ -231,6 +239,7 @@ html{scroll-behavior:smooth}
     <span class="stat" id="points">⭐ 0</span>
     <span class="stat" id="streak">🔥 0</span>
     <button class="iconbtn" id="timerBtn" hidden></button>
+    <button class="iconbtn" id="themeBtn" title="מצב כהה / בהיר">☀️</button>
     <button class="iconbtn" id="soundBtn" aria-pressed="true">🔔</button>
     <button class="iconbtn" id="speakBtn" aria-pressed="false">🔊</button>
   </div>
@@ -383,6 +392,8 @@ function say(mood, text){ const w=el('div',{class:'mascot-wrap'}); w.innerHTML=m
 /* ---------- sound / confetti / toast ---------- */
 let soundOn = !(['mature'].includes(L.tone)), AC = null;
 setTimeout(()=>{ $('#soundBtn').setAttribute('aria-pressed',soundOn); $('#soundBtn').textContent=soundOn?'🔔':'🔕'; });
+$('#themeBtn').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙';
+$('#themeBtn').onclick=()=>{ const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',t); localStorage.setItem('theme',t); $('#themeBtn').textContent=t==='dark'?'☀️':'🌙'; };
 $('#soundBtn').onclick = () => { soundOn=!soundOn; $('#soundBtn').setAttribute('aria-pressed',soundOn); $('#soundBtn').textContent=soundOn?'🔔':'🔕'; };
 function tone(notes){ if(!soundOn) return; try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)();
   notes.forEach(([f,t],i)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type='triangle'; o.frequency.value=f;
