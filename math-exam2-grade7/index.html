@@ -213,6 +213,14 @@ html{scroll-behavior:smooth}
 .rrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .rnote{margin:.5em 0 0;color:var(--muted)}
 .linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.helpzone{margin-top:16px;padding:10px 14px 14px;border-radius:18px;border:2px dashed color-mix(in srgb,var(--k-fact) 75%,var(--line));background:color-mix(in srgb,var(--k-fact) 12%,var(--card));font-size:.95em}
+.helpzone .zh{font-weight:700;color:var(--muted);margin-bottom:6px}.zh small{font-weight:400}
+.helpzone .cbody{color:var(--muted)}.helpzone .terms{margin-top:10px}
+.practicezone{margin-top:22px;padding:14px;border-radius:22px;border:3px solid var(--m-quiz);background:color-mix(in srgb,var(--m-quiz) 16%,var(--card))}
+.practicezone .zh{font-size:1.25em;font-weight:800;color:var(--ink)}
+.practicezone .ph{color:var(--muted);font-weight:400;margin:2px 0 4px}
+.practicezone .part{border-color:color-mix(in srgb,var(--m-quiz) 55%,var(--line));border-inline-start-width:7px}
+.practicezone .psn{background:var(--m-quiz)}
 </style>
 </head>
 <body>
@@ -578,10 +586,10 @@ function chunkCard(c,i){
   card.appendChild(el('span',{class:'kind',style:'background:'+col},KIND[c.kind]||KIND.text));
   if(c.emoji||c.svg){ const v=el('div',{class:'visual'}); if(c.emoji) v.appendChild(el('span',{class:'sticker'},c.emoji)); if(c.svg) v.appendChild(el('div',{class:'pic'},c.svg)); card.appendChild(v); }
   card.appendChild(el('h2',{},c.title));
-  card.appendChild(el('div',{},c.body));
+  const bodyEl=el('div',{class:'cbody'},c.body); card.appendChild(bodyEl);
   if(c.image) card.appendChild(el('img',{class:'photo',src:c.image,alt:strip(c.title)}));
-  if(c.terms&&c.terms.length) card.appendChild(termChips(c));
-  if(c.plain) card.appendChild(plainBox(c,i));
+  if(c.parts){ const hz=el('div',{class:'helpzone'}); hz.appendChild(el('div',{class:'zh'},'🛟 צריך עזרה? <small>(לא חובה – רק אם נתקעת)</small>'));
+    if(c.terms&&c.terms.length) hz.appendChild(termChips(c)); if(c.plain) hz.appendChild(plainBox(c,i)); card.appendChild(hz); }
   if(c.example) card.appendChild(el('div',{class:'box example'},'<span class="lbl">'+T.example+'</span><span dir="auto" style="display:block">'+c.example+'</span>'));
   if(c.hook) card.appendChild(el('div',{class:'box hook'},'<span class="lbl">'+T.hook+'</span><span dir="auto" style="display:block">'+c.hook+'</span>'));
   if(c.fun) card.appendChild(el('div',{class:'box fun'},'<span class="lbl">'+T.fun+'</span><span dir="auto" style="display:block">'+c.fun+'</span>'));
@@ -760,7 +768,7 @@ function plainBox(c,i){
 }
 function partBlock(p,id){
   const box=el('div',{class:'part'}); const prev=S.parts[id];
-  box.appendChild(el('p',{class:'pq'},'<span class="psn">סעיף '+p.l.replace(/\.$/,'')+'</span>'+(prev&&prev.last?' <span class="was">✓ כבר פתרת נכון</span>':'')+'<br>'+p.q));
+  box.appendChild(el('p',{class:'pq'},'<span class="psn">✏️ סעיף '+p.l.replace(/\.$/,'')+'</span>'+(prev&&prev.last?' <span class="was">✓ כבר פתרת נכון</span>':'')+'<br>'+p.q));
   const sol=lbl=>el('div',{class:'box why'},'<span class="lbl">'+lbl+'</span><span dir="auto" style="display:block">'+p.sol+'</span>');
   const done=(ok,showSol)=>{ const r=S.parts[id]||{n:0}; if(r.first===undefined) r.first=ok; r.last=ok; r.n++; S.parts[id]=r; save();
     award(ok, ok?8:0); const sk=SK[p.s];
@@ -780,7 +788,7 @@ function partBlock(p,id){
   return box;
 }
 function partsBlock(c,i){
-  const w=el('div',{class:'parts'}); w.appendChild(el('p',{class:'ph'},'✏️ פותרים במחברת, ועונים כאן על <b>כל</b> סעיף:'));
+  const w=el('div',{class:'parts practicezone'}); w.appendChild(el('div',{class:'zh'},'✏️ תורך! תרגול')); w.appendChild(el('p',{class:'ph'},'קודם פותרים במחברת, ואז עונים כאן על <b>כל</b> סעיף.'));
   c.parts.forEach((p,j)=>w.appendChild(partBlock(p,'p'+i+'_'+j))); return w;
 }
 function skillTopic(s){ return TOP.findIndex(t=>t.hwi.some(ci=>(L.chunks[ci].parts||[]).some(p=>p.s===s))); }
