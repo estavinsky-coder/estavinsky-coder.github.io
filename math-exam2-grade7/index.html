@@ -14,10 +14,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#b8acf2">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="icon" href="/icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Varela+Round&display=swap" rel="stylesheet">
-<script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -230,10 +230,12 @@ html{scroll-behavior:smooth}
 .practicezone .part{border-color:color-mix(in srgb,var(--m-quiz) 55%,var(--line));border-inline-start-width:7px}
 .practicezone .psn{background:var(--m-quiz)}
 </style>
+<link rel="stylesheet" href="/theme/notebook.css">
 </head>
 <body>
 <header>
   <div class="hrow">
+    <a class="brand" href="/">→ יאללה לומדים</a>
     <h1 id="title" dir="auto"></h1>
     <span class="stat" id="level"></span>
     <span class="stat" id="points">⭐ 0</span>
@@ -706,7 +708,7 @@ function quiz(onlyIdx){
     if(k>=list.length){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
       endScreen(right===list.length?'party':'happy', T.score+': '+right+' / '+list.length, ()=>go('quiz'), ['summary',T.toSummary]); return; }
     const i=list[k];
-    view.appendChild(el('p',{class:'hint'},'👾 '+(k+1)+' / '+list.length+'  '+'❤️'.repeat(list.length-k)));
+    view.appendChild(el('p',{class:'hint'},'👾 '+(k+1)+' / '+list.length+'  <span class="bossbar"><i style="width:'+100*(list.length-k)/list.length+'%"></i></span>'));
     const c=el('div',{class:'card boss'});
     if(L.adhd && k===0 && !onlyIdx) c.appendChild(say('wow', T.bossLine));
     const row=el('div',{class:'row'}); row.appendChild(el('span'));

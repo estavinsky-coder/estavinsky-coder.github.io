@@ -1,0 +1,113 @@
+/* School notebook look for study pages. Load it after the page's own <style>.
+   It changes only colours, fonts and shapes; the page's content and code stay as they are.
+   Notes (--m-*, --k-*) are light in both themes, so text on them is always dark blue (--on). */
+/* The handwriting font draws digits that are hard to read (its 2 looks like 8), so digits come from a plain system font. */
+@font-face{font-family:NotebookDigits;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"),local("Helvetica Bold"),local("Arial");unicode-range:U+30-39;size-adjust:82%}
+html:root:root:root{
+  --bg:#fdfdf9;--grid:#d6e1f4;--margin:#e2564f;
+  --card:#fff;--ink:#1d2f7a;--muted:#525d92;--line:#b9c6e6;--on:#1d2f7a;
+  --mark:#ffe14d;--accent:#bcdcff;
+  --good:#0c6b4e;--good-bg:#dff5ea;--good-line:#4fae86;
+  --bad:#a8324a;--bad-bg:#ffe6ea;--bad-line:#e08a9b;
+  --k-definition:#bcdcff;--k-rule:#ffd9a0;--k-formula:#dccbff;--k-example:#b9ecd3;--k-fact:#b5e6ea;--k-text:#ffe88a;
+  --m-learn:#bcdcff;--m-cards:#ffd9a0;--m-quiz:#ffc9d9;--m-summary:#b9ecd3;--m-review:#dccbff;
+  --focus:#2f5bd3;--help:#eef4fd;--tipbg:#fff8d6;--boxtint:35%;--tint:0;--radius:0px;--hand:NotebookDigits,"Gveret Levin",Rubik,sans-serif;--shadow:0 8px 12px -6px #0b143f66}
+html body{font-family:Rubik,system-ui,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6;background:
+  repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 26px),var(--bg)}
+body b,body strong,body h1,body h2,body h3,body .btn,body .mission,body .kind,body .stat,body nav button,body .face,body .feedback,body .feedback span,body .box .lbl,body .mission small{font-family:Rubik,system-ui,"Segoe UI",Arial,sans-serif}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+html[data-theme="dark"]:root:root:root{--bg:#131a35;--grid:#1e2849;--margin:#b5524f;--card:#1d2648;--ink:#e6ebff;--muted:#aab4de;--line:#3a4675;--mark:#7a6410;--good:#7fe0b8;--good-bg:#173f3c;--good-line:#3f8f77;--bad:#ffabb9;--bad-bg:#452338;--bad-line:#a5566c;--focus:#8aa6ff;--help:#222d55;--tipbg:#2f3154;--boxtint:16%}
+/* square paper corners */
+body :is(.card,.box,.btn,.opt,.feedback,.face,.mission,.bubble,.where,.step,.hubhead,.thead,.tile,.mini,.cine,.vcard,.vcard .mark,.tip,.jump,.jump button,.sec,.tdone,.part,.psn,.helpzone,.practicezone,.dcard,.rtile,.tdef,.exlink,.vidlink,.kind,.pic svg,.pic img,.photo,.chunk b,.why .sn,.why .ans,.stat,.iconbtn,.progress,.progress>div,.bar,.bar i,nav button,.tag,.ok,.tc span,input.fill,textarea,.toast,.backex){border-radius:0}
+body #track-dialog,body #track-dialog :is(button,input){border-radius:0!important}
+/* header */
+body header{background:var(--bg);backdrop-filter:none;border-bottom:3px solid var(--ink)}
+body::before{background:var(--bg)}
+.brand{flex-basis:100%;display:flex;align-items:center;gap:6px;min-height:44px;color:var(--muted);font-weight:500;font-size:16px;text-decoration:none}
+.brand:hover{text-decoration:underline}
+body header h1{font-family:var(--hand);font-weight:400;font-size:30px;line-height:1.15}
+body .stat{font-weight:500;font-size:16px;padding:4px 10px}
+body .iconbtn{border:1.5px solid var(--line);font-weight:500}
+body .progress{height:10px;background:var(--card);border:1.5px solid var(--line)}
+body .progress>div{background:#4fae86}
+body nav button{font-size:17px;font-weight:500;padding:8px 10px}
+/* page with the red margin line */
+body main{min-height:100vh;padding:18px 34px 80px 14px;background:linear-gradient(var(--margin),var(--margin)) right 20px top/2px 100% no-repeat}
+body .card{border:1.5px solid var(--line);box-shadow:none}
+body .chunk{background:linear-gradient(var(--kc),var(--kc)) right/10px 100% no-repeat var(--card);padding-inline-start:28px}
+body .chunk h2{font-family:var(--hand);font-size:32px;font-weight:400;line-height:1.2}
+body .kind{font-weight:500}
+body .chunk b{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--mark) 75%,transparent) 55% 92%,transparent 92%);padding:0 2px}
+.sticker{animation:none!important;font-size:36px!important}
+body .box{border:0;background:color-mix(in srgb,var(--bc) var(--boxtint),var(--card))}
+body .box .lbl{color:inherit}
+/* buttons and answers */
+body .btn{box-shadow:none;border:1.5px solid transparent;font-weight:700}
+body .btn:hover:not(:disabled){filter:brightness(.96)}
+body .btn:active{transform:translateY(1px);box-shadow:none}
+body .btn.ghost{box-shadow:none;border:1.5px solid var(--line);font-weight:500}
+body .btn[style*="--good)"]{--b:#b9ecd3!important}body .btn[style*="--bad)"]{--b:#ffc9d9!important}body .btn[style*="#7bc89a"],body .btn[style*="--good-line"]{--b:#b9ecd3!important}
+body :is(.opt,input.fill,textarea){border-width:1.5px;background:var(--card)}
+body .opt.good{border-color:var(--good-line);background:var(--good-bg)}body .opt.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+body .opt.sel{background:var(--accent);color:var(--on)}
+/* sticky notes */
+body :is(.hubhead,.thead,.cine){background:#fff0a3;color:var(--on);box-shadow:var(--shadow);padding:18px}
+body :is(.hubhead,.thead,.cine) h2{font-family:var(--hand);font-weight:400;font-size:38px;line-height:1.1}
+body :is(.hubhead,.thead,.cine) p{font-size:17px;opacity:1}
+body :is(.hubhead,.thead,.cine) .bar{height:12px;background:#fff;border:1.5px solid #1d2f7a}
+body :is(.hubhead,.thead,.cine) .bar i{background:#4fae86}
+body .mini{background:#ffd9a0;color:var(--on);box-shadow:var(--shadow);font-size:18px;font-weight:500}
+body .mini.flip{background:#bcdcff}body .mini .hint2{opacity:1;font-size:16px;font-weight:400}
+body .face,body .face.back{color:var(--on);background:#ffd9a0}body .face.back{background:#bcdcff}
+body .mission{box-shadow:var(--shadow)}
+/* topic map: paper cards with a coloured strip, like the page list on the home page */
+body .tile{--n:#bcdcff;border:1.5px solid var(--line);background:linear-gradient(var(--n),var(--n)) right/12px 100% no-repeat var(--card);color:var(--ink);box-shadow:none;padding:14px 28px 14px 14px}
+body .tile:nth-child(4n+2){--n:#ffd9a0}body .tile:nth-child(4n+3){--n:#b9ecd3}body .tile:nth-child(4n){--n:#ffc9d9}
+body .tile:hover{transform:none;border-color:var(--ink)}
+body .tile .te{font-size:30px;line-height:1.2}body .tile .tn{font-family:var(--hand);font-size:30px;font-weight:400;line-height:1.15}
+body .tile .ts,body .tile .num{font-size:16px;color:var(--muted)}
+body .tile .tc span{background:none;padding:0;font-size:16px;color:var(--muted)}body .tile .tc{gap:4px 14px}
+body .tile .ok{background:#b9ecd3;color:var(--on);font-size:16px;font-weight:500}body .tile .ok.start{background:#ffe14d}
+body .tile.done{border-color:var(--good-line)}
+/* where am I: topic name and its four steps */
+body .where{background:var(--bg);color:var(--ink);box-shadow:none;border-bottom:3px solid var(--ink);padding:6px 0 10px;text-align:start}
+body .wtitle{font-size:18px;margin-bottom:6px}body .wtitle b{font-family:var(--hand);font-size:32px;font-weight:400;line-height:1.1}body .wtitle small{font-size:16px;opacity:1;color:var(--muted)}
+body .steps{justify-content:flex-start}
+body .step{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:500;padding:6px 10px}
+body .step.on{background:#ffe14d;color:var(--on);border-color:#ffe14d}body .step.past{background:#b9ecd3;color:var(--on);border-color:#b9ecd3}
+body .count{color:var(--ink);font-size:18px;font-weight:500;width:max-content;max-width:100%;margin:6px auto 12px;padding:0 8px;background:var(--bg)}body .count small{font-size:16px;font-weight:400;opacity:1;color:var(--muted)}
+body .hint{width:max-content;max-width:100%;margin-inline:auto;padding:0 8px;background:var(--bg);font-size:16px}
+/* help and practice zones: no box inside a box */
+body .helpzone{border:0;background:var(--help);font-size:17px}
+body .practicezone{border:0;border-top:3px solid var(--ink);background:none;padding:14px 0 0}
+body .practicezone .zh{font-family:var(--hand);font-size:32px;font-weight:400;line-height:1.2}
+body .practicezone .part,body .part{border:1.5px solid var(--line)}
+body .psn,body .practicezone .psn{background:#ffc9d9;color:var(--on);font-weight:500}
+/* the rest */
+body .bubble,body .dcard,body .rtile{border:1.5px solid var(--line)}
+.mascot stop{stop-color:#ffe14d}
+body .rtile b{font-size:28px;line-height:1.3}
+body .sec{color:var(--ink);font-family:var(--hand);font-weight:400;font-size:30px}body .sec:after{background:var(--line)}
+body .vcard{background:var(--card);border:1.5px solid var(--line);box-shadow:none}
+body .vcard .t{color:var(--ink);font-weight:700}body .vcard .c{color:var(--muted);font-size:16px}body .vcard .tag,body .vcard .seen{background:#ffe88a;color:var(--on);font-size:16px}body .vcard .seen{background:#b9ecd3}
+body .vcard .dur{font-size:16px}
+body .vcard .mark{border:1.5px solid var(--line);background:none;color:var(--ink);font-weight:500}body .vcard.done .mark{background:#b9ecd3;color:var(--on)}body .vcard.done{opacity:1}
+body .chips button,body .jump button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}body .chips button.on{background:#dccbff;color:var(--on)}
+body .jump{background:var(--bg)}
+body .tip{background:var(--tipbg);border:0;color:var(--ink)}
+body .tdone{background:#b9ecd3;color:var(--on);border:0;font-weight:700}
+body :is(.exlink,.vidlink){background:none;border:1.5px solid var(--line);color:var(--ink);font-weight:500}body :is(.exlink,.vidlink):hover{transform:none;border-color:var(--ink)}
+body .backex{background:var(--on);color:#fff;box-shadow:var(--shadow);font-weight:700}
+body .boss{background:var(--card);border-color:var(--line);box-shadow:none}
+body .tchip,body .badge{border-width:1.5px}
+body .rnote{background:var(--bg);margin:12px 0}
+.bossbar{display:inline-block;vertical-align:middle;width:140px;height:12px;border:1.5px solid var(--ink);background:var(--card)}.bossbar i{display:block;height:100%;background:#ff8fae}
+/* The big header scrolls away; only the topic line stays on top. */
+body header{position:static}body :is(.where,.jump){top:0}
+@media(max-width:699px){
+  /* row 1: link home and buttons, row 2: title, row 3: points */
+  .brand{flex:1 0 40%}body .iconbtn{order:1}body header h1{order:2;flex:1 0 100%;font-size:25px}body .stat{order:3}
+  body .card{padding:16px 14px}body .chunk{padding-inline-start:22px}
+  body .steps{gap:5px;flex-wrap:nowrap}body .step{flex:1 1 auto;padding:4px 3px;font-size:15px;white-space:nowrap}
+}
+@media(min-width:700px){body main{padding:24px 60px 80px 14px;background-position:right 36px top}.brand{flex-basis:auto}}
