@@ -1,0 +1,21 @@
+[
+  {"id": "nature-resources-5", "title": "האדם ומשאבי הטבע", "grade": 5, "subject": "מדעים", "type": "דף לימוד", "url": "/nature-resources-5/", "pdf": null},
+  {"id": "english-fun-grade5", "title": "English Fun", "grade": 5, "subject": "אנגלית", "type": "משחקי תרגול", "url": "/english-fun-grade5/", "pdf": null},
+  {"id": "math-7-review", "title": "חזרה: מספרים מכוונים, צירים וזוויות", "grade": 7, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math-7-review/", "pdf": null},
+  {"id": "math-exam2-grade7", "title": "מבחן 2", "grade": 7, "subject": "מתמטיקה", "type": "חזרה למבחן", "url": "/math-exam2-grade7/", "pdf": null},
+  {"id": "science-7-energy", "title": "אנרגיה", "grade": 7, "subject": "מדעים", "type": "דף לימוד", "url": "/science-7-energy/", "pdf": null},
+  {"id": "science-7-materials", "title": "גוף וחומר: תכונות, מסה ונפח", "grade": 7, "subject": "מדעים", "type": "דף לימוד", "url": "/science-7-materials/", "pdf": null},
+  {"id": "word-journey", "title": "מסע המילים", "grade": 7, "subject": "אנגלית", "type": "תרגול מילים", "url": "/word-journey/", "pdf": null},
+  {"id": "atoms", "title": "מסע אל תוך האטום", "grade": 8, "subject": "מדעים", "type": "משחק לימוד", "url": "/atoms/", "pdf": null},
+  {"id": "history-imperialism-1", "title": "המרוץ האימפריאליסטי, חלק 1", "grade": 9, "subject": "היסטוריה", "type": "דף לימוד", "url": "/history-imperialism-1/", "pdf": null},
+  {"id": "history-imperialism-2", "title": "האימפריאליזם באפריקה, חלק 2", "grade": 9, "subject": "היסטוריה", "type": "דף לימוד", "url": "/history-imperialism-2/", "pdf": null},
+  {"id": "lashon-9", "title": "לשון לכיתה ט׳", "grade": 9, "subject": "לשון", "type": "דף לימוד", "url": "/lashon-9/", "pdf": "/lashon-9/summary.pdf"},
+  {"id": "biology-9-dna", "title": "מדנ\"א, תאים והנדסה גנטית", "grade": 9, "subject": "ביולוגיה", "type": "דף לימוד", "url": "/biology-9-dna/", "pdf": null},
+  {"id": "biology-9-genetics", "title": "גנטיקה, שושלות ותאחיזה במין", "grade": 9, "subject": "ביולוגיה", "type": "דף לימוד", "url": "/biology-9-genetics/", "pdf": null},
+  {"id": "blood-types", "title": "הורשת סוגי דם", "grade": 9, "subject": "ביולוגיה", "type": "דף לימוד", "url": "/blood-types/", "pdf": null},
+  {"id": "math9-algebra", "title": "אלגברה", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-algebra/", "pdf": "/math9-algebra/summary.pdf"},
+  {"id": "math9-kite", "title": "דלתון במערכת צירים", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-kite/", "pdf": "/math9-kite/summary.pdf"},
+  {"id": "english-unit-1", "title": "Vocabulary Unit 1", "grade": 9, "subject": "אנגלית", "type": "דף לימוד", "url": "/english-unit-1/", "pdf": null},
+  {"id": "english-test-prep", "title": "הכנה למבחן", "grade": 9, "subject": "אנגלית", "type": "חזרה למבחן", "url": "/english-test-prep/", "pdf": null},
+  {"id": "english-flashcards-9", "title": "כרטיסיות Unit 1", "grade": 9, "subject": "אנגלית", "type": "כרטיסיות", "url": "/english-flashcards-9/", "pdf": null}
+]
