@@ -12,7 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Gveret+Levin&display=swap">
 <style>
-/* School notebook: squared paper, red margin line, highlighter, sticky notes. --c is the strong grade colour, --n its note colour. */
+/* School notebook, one question per screen. Built for every reader, also with ADHD or dyslexia:
+   plain font everywhere (handwriting only in the logo), big targets, short text, nothing moves.
+   "Easy reading" (html[data-easy]) adds larger text, more space and a plain background. */
 :root{color-scheme:light dark;
   --bg:#fdfdf9;--grid:#d6e1f4;--margin:#e2564f;
   --paper:#fff;--ink:#1d2f7a;--mute:#525d92;--line:#b9c6e6;
@@ -20,131 +22,143 @@
   --blue:#2f5bd3;--teal:#0c7469;--orange:#b84d1b;
   --pink:#b8326b;--plum:#7a4bb8;
   --blue-n:#bcdcff;--teal-n:#b9ecd3;--orange-n:#ffd9a0;--pink-n:#ffc9d9;--plum-n:#dccbff;--c:var(--blue);--n:var(--blue-n);
-  --hand:"Gveret Levin","Segoe Print",cursive}
+  --fs:19px;--hand:"Gveret Levin","Segoe Print",cursive}
 /* Dark colours in a media query: light-dark() does not work on iPhones before iOS 17.5. */
 @media(prefers-color-scheme:dark){:root{--bg:#131a35;--grid:#1e2849;--margin:#b5524f;--paper:#1d2648;--ink:#e6ebff;--mute:#aab4de;--line:#3a4675;--mark:#7a6410;--blue:#8aa6ff;--teal:#4fd1c0;--orange:#ff9a63;--pink:#ff8fbf;--plum:#c39bff}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;color:var(--ink);font:17px/1.5 Rubik,system-ui,"Segoe UI",Arial,sans-serif;
+body{margin:0;color:var(--ink);font:var(--fs)/1.6 Rubik,system-ui,"Segoe UI",Arial,sans-serif;
   background:repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 26px),var(--bg)}
-.wrap{position:relative;display:flex;flex-direction:column;max-width:1000px;min-height:100vh;min-height:100svh;margin:0 auto;padding:30px 34px 32px 16px;background:linear-gradient(var(--margin),var(--margin)) right 20px top/2px 100% no-repeat}
-h1,h2,.ask,.tile b{font-family:var(--hand);font-weight:400;line-height:1.1;margin:0}
-h1{font-size:40px}
-h1 a{color:inherit;text-decoration:none;display:inline-block;min-height:44px}
-.hl{background:linear-gradient(transparent 46%,var(--mark) 46% 88%,transparent 88%);padding:0 8px;margin-inline-start:-8px}
-.doodle{display:none;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.doodle .r{stroke:var(--margin)}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-#q{width:100%;min-height:52px;margin:12px 0 22px;padding:0 36px 0 8px;border:0;border-bottom:3px solid var(--ink);border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2722%27 height=%2722%27 fill=%27none%27 stroke=%27%237385c9%27 stroke-width=%272.6%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%279%27 cy=%279%27 r=%277%27/%3E%3Cpath d=%27m15 15 5 5%27/%3E%3C/svg%3E") right 6px center no-repeat var(--bg);appearance:none}
-#q::placeholder{color:var(--mute);opacity:1}
-.ask{font-size:32px;margin-bottom:18px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px 16px}
-.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:150px;padding:14px 16px;border:0;background:var(--n);color:var(--note-ink);text-align:start;box-shadow:0 8px 12px -6px #0b143f66;transform:rotate(-2deg);transition:transform .15s}
-.tile:nth-child(4n+2){transform:rotate(1.5deg)}.tile:nth-child(4n+3){transform:rotate(1.2deg)}.tile:nth-child(4n){transform:rotate(-1.6deg)}
-.tile:hover,.tile:focus-visible{transform:none}
-.tile b{font-size:78px;line-height:.9}
-.tile span{font-size:16px;font-weight:500}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.tab,.chip{min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--paper);font-weight:500}
-.chip{border-radius:999px}
-@media(max-width:699px){.tab{padding:0 8px;font-size:16px}}
-.tab[aria-pressed=true],.chip[aria-pressed=true]{background:var(--n);border-color:var(--n);color:var(--note-ink)}
-.tab[aria-pressed=true]{box-shadow:0 5px 8px -4px #0b143f66;transform:rotate(-1.5deg)}
-h2{width:max-content;max-width:100%;font-size:32px;margin:22px 0 12px}
-h2.hl{margin-inline-start:0;padding-inline-start:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
-.card{position:relative;display:flex;flex-direction:column;gap:4px;min-height:96px;padding:16px 28px 16px 16px;border:1.5px solid var(--line);background:linear-gradient(var(--n),var(--n)) right/12px 100% no-repeat var(--paper)}
-.card:hover{border-color:var(--c)}
-.card>a:first-child{font-weight:700;font-size:18px;line-height:1.3;color:inherit;text-decoration:none}
-.card>a:first-child::after{content:"";position:absolute;inset:0}
-.card small{font-size:15px;color:var(--mute)}
-.pdf{position:relative;z-index:1;align-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 14px;border:1.5px solid var(--c);color:var(--c);font-size:15px;font-weight:500;text-decoration:none}
-.msg{padding:36px 0;text-align:center;color:var(--mute)}
-.msg button{display:block;min-height:44px;margin:14px auto 0;padding:0 20px;border:0;background:var(--n);color:var(--note-ink);font-weight:500}
-/* Grade picker only: big title and drawings. */
-.wrap:has(.tiles) h1{font-size:66px;line-height:1}
-.wrap:has(.tiles) h1 span{display:block;width:max-content}
-.wrap:has(.tiles) h1 span+span{margin-inline-start:36px}
-.wrap:has(.tiles) .doodle{display:block}
-.pencil{position:absolute;left:14px;top:26px}
-.foot{margin:auto 0 0;padding-top:34px;max-width:100%}
-@media(min-width:700px){.wrap{padding:36px 64px 40px 24px;background-position:right 40px top}.wrap:has(.tiles) h1{font-size:92px}.pencil{width:120px;height:140px;left:24px}.tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.tile{min-height:180px}.tile b{font-size:96px}}
+.wrap{max-width:760px;min-height:100vh;min-height:100svh;margin:0 auto;padding:16px 34px 40px 16px;background:linear-gradient(var(--margin),var(--margin)) right 20px top/2px 100% no-repeat}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+.bar{display:flex;gap:8px;align-items:center;min-height:52px}
+.bar .gap{flex:1}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--line);background:var(--paper);font-size:17px;font-weight:500}
+.tool{flex:none;white-space:nowrap}
+.tool svg{flex:none}
+.tool[aria-pressed=true]{background:var(--mark);border-color:var(--mark)}
+.logo{font:400 34px/1.1 "Gveret Levin","Segoe Print",cursive;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.logo span{padding:0 6px;background:linear-gradient(transparent 46%,var(--mark) 46% 88%,transparent 88%)}
+.first .logo{font-size:62px;margin:14px 0 0}
+.where{margin:22px 0 0;font-size:18px;color:var(--mute)}
+.where span{background:var(--bg)}
+h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-content;max-width:100%;background:var(--bg)}
+.where+h1{margin-top:2px}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pick button,.pick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:156px;padding:14px 10px;border:0;background:var(--n);color:var(--note-ink);font-size:23px;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;box-shadow:0 8px 12px -6px #0b143f55}
+.pick button:hover,.pick a:hover,.page:hover{outline:3px solid var(--ink)}
+.pick b{font-size:70px;line-height:1}
+.pick svg{width:64px;height:64px}
+.ic{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.list{display:grid;gap:14px}
+.item{display:grid;gap:8px;padding:16px;padding-inline-start:28px;background:linear-gradient(var(--n),var(--n)) right/12px 100% no-repeat var(--paper);border:2px solid var(--line);position:relative}
+.item a:first-child{font-size:22px;font-weight:700;line-height:1.4;color:inherit;text-decoration:none}
+.item a:first-child::after{content:"";position:absolute;inset:0}
+.item:hover{border-color:var(--ink)}
+.item small{font-size:17px;color:var(--mute)}
+.pdf{position:relative;z-index:1;justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--line);color:inherit;font-size:17px;font-weight:500;text-decoration:none}
+.wide{display:flex;align-items:center;gap:14px;min-height:76px;margin-bottom:18px;padding:12px 16px;background:#fff0a3;color:var(--note-ink);font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 8px 12px -6px #0b143f55}
+.wide svg{width:44px;height:44px;flex:none}
+.msg{padding:36px 0;text-align:center}
+.msg button{display:block;min-height:52px;margin:14px auto 0;padding:0 22px;border:0;background:var(--blue-n);color:var(--note-ink);font-weight:700}
+@media(max-width:699px){.bar{flex-wrap:wrap}#small{order:-1;flex:1 0 100%}}
+@media(min-width:700px){.wrap{padding:24px 64px 48px 24px;background-position:right 40px top}.pick.many{grid-template-columns:repeat(4,1fr)}}
+/* Easy reading */
+[data-easy]{--fs:22px}
+[data-easy] body{background:var(--bg);letter-spacing:.03em;word-spacing:.16em;line-height:1.9}
+[data-easy] .wrap{background:none;padding-inline:20px}
+[data-easy] h1{font-size:38px}
+[data-easy] :is(.pick button,.pick a,.item a:first-child,.wide){font-size:26px;box-shadow:none}
+[data-easy] :is(.item small,.where,.pdf,.tool){font-size:20px}
 </style>
+<script>try{if(localStorage.getItem("site:easy")==="1")document.documentElement.dataset.easy=""}catch{}</script>
 </head>
 <body>
-<div class="wrap">
-  <h1><a href="#" id="home"><span class="hl">יאללה</span> <span>לומדים</span></a></h1>
-  <svg class="doodle pencil" aria-hidden="true" width="78" height="91" viewBox="0 0 96 112"><path d="M8 96 70 22l16 13L24 108 6 111zM60 33l16 13M8 96l16 12"/><path class="r" d="M70 22l7-8q8-4 14 3t2 11l-7 7"/></svg>
-  <input id="q" type="search" placeholder="חיפוש נושא" aria-label="חיפוש נושא" autocomplete="off">
-  <main id="view" aria-live="polite"></main>
-  <svg class="doodle foot" aria-hidden="true" width="300" height="114" viewBox="0 0 300 80"><path d="M10 66h84L30 12zM30 56v10M30 56H20"/><g transform="translate(160 38)"><ellipse rx="34" ry="12"/><ellipse rx="34" ry="12" transform="rotate(60)"/><ellipse rx="34" ry="12" transform="rotate(120)"/><circle r="3" class="r"/></g><path class="r" d="M226 44q10-26 20 0t20 0 20 0"/></svg>
+<div class="wrap" id="wrap">
+  <div class="bar">
+    <button class="tool" id="back" hidden><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>חזרה</button>
+    <a class="logo" href="#" id="small" hidden><span>יאללה</span>&nbsp;לומדים</a>
+    <span class="gap"></span>
+    <button class="tool" id="say" hidden aria-label="להקריא את המסך"><svg class="ic" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 10v6h4l6 5V5l-6 5zM18 9q3 4 0 8M21 6q6 7 0 14"/></svg></button>
+    <button class="tool" id="easy" aria-pressed="false">קריאה נוחה</button>
+  </div>
+  <a class="logo" href="#" id="big"><span>יאללה</span>&nbsp;לומדים</a>
+  <main id="view"></main>
 </div>
 <script>
 const NAMES={1:"א׳",2:"ב׳",3:"ג׳",4:"ד׳",5:"ה׳",6:"ו׳",7:"ז׳",8:"ח׳",9:"ט׳",10:"י׳",11:"י״א",12:"י״ב"};
 const COLORS=["blue","pink","plum","teal","orange"];
 const FIXED={5:"pink",7:"orange",8:"teal",9:"blue"};
-const KEY="study-home:grade";
-const view=document.getElementById("view"),q=document.getElementById("q");
-let pages=[],grade=null,subject=null;
+/* A subject keeps its colour in every grade. */
+const SUBJECT={"מתמטיקה":"plum","מדעים":"teal","אנגלית":"orange","היסטוריה":"pink","ביולוגיה":"teal","לשון":"blue"};
+const PROGRESS=[7]; /* grades with a page that reports to the parent screen */
+const $=id=>document.getElementById(id),view=$("view");
+const svg=d=>`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
+const ICON={
+  kid:svg('<circle cx="32" cy="30" r="15"/><path d="M15 26q4-16 17-16t17 16M49 26h9M26 34q6 6 12 0M14 58q3-11 18-11t18 11"/>'),
+  parent:svg('<circle cx="22" cy="20" r="10"/><circle cx="46" cy="32" r="7"/><path d="M5 56q1-20 17-20 9 0 13 7M33 56q1-12 13-12t13 12"/>'),
+  progress:svg('<path d="M8 8v48h48M18 46V34M30 46V26M42 46V16"/>'),
+  "מתמטיקה":svg('<path d="M8 20h20M18 10v20M38 20h18M10 40l16 16M26 40L10 56M38 48h18M47 40v.1M47 56v.1"/>'),
+  "מדעים":svg('<ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="2"/>'),
+  "אנגלית":svg('<path d="M6 48L17 16l11 32M10 37h14M38 16v32h9q9 0 9-9t-9-8h-9M47 31q7 0 7-8t-7-7h-9"/>'),
+  "היסטוריה":svg('<path d="M8 22L32 8l24 14zM8 56h48M14 48h36M18 24v22M32 24v22M46 24v22"/>'),
+  "ביולוגיה":svg('<path d="M12 52Q8 14 54 10q0 44-36 40M12 56q8-22 28-32"/>'),
+  "לשון":svg('<path d="M10 54l4-14L44 10l10 10-30 30zM38 16l10 10M34 56h20"/>'),
+  other:svg('<path d="M32 16q-10-8-24-6v40q14-2 24 6 10-8 24-6V10q-14-2-24 6zM32 16v40"/>')};
+let pages=[],who=null,grade=null,subject=null;
 
-const colorOf=g=>`var(--${FIXED[g]||COLORS[g%COLORS.length]})`;
-const norm=s=>String(s).toLowerCase().replace(/["'׳״’‘“”`]/g,"").replace(/\s+/g," ").trim();
+const nameOf=g=>FIXED[g]||COLORS[g%COLORS.length];
 const uniq=a=>[...new Set(a)];
 const local=u=>typeof u==="string"&&/^\/(?!\/)/.test(u);
-const read=()=>{try{return +localStorage.getItem(KEY)}catch{return 0}};
-const save=g=>{try{localStorage.setItem(KEY,g)}catch{}};
-const has=g=>pages.some(p=>p.grade===g);
-const count=n=>n===1?"דף אחד":n+" דפים";
+const go=(...p)=>{location.hash=p.map(encodeURIComponent).join("/")};
 
 function el(tag,props={},...kids){
   const e=document.createElement(tag);
   for(const[k,v]of Object.entries(props)){
-    if(k==="color"){e.style.setProperty("--c",v);e.style.setProperty("--n",v.replace(")","-n)"))}
-    else if(k==="pressed")e.setAttribute("aria-pressed",v);
+    if(k==="color"){e.style.setProperty("--c",`var(--${v})`);e.style.setProperty("--n",`var(--${v}-n)`)}
     else e[k]=v;
   }
   e.append(...kids);
   return e;
 }
-function card(p,showGrade){
-  const c=el("div",{className:"card",color:colorOf(p.grade)},
-    el("a",{href:p.url,textContent:p.title,dir:"auto"}),
-    el("small",{textContent:(showGrade?`כיתה ${NAMES[p.grade]} · ${p.subject} · `:"")+p.type}));
-  if(local(p.pdf))c.append(el("a",{className:"pdf",href:p.pdf,textContent:"סיכום להדפסה"}));
-  return c;
+function big(icon,text,color,onclick){
+  const b=el("button",{color,onclick});b.innerHTML=icon;b.append(el("span",{textContent:text}));return b;
 }
-const grid=(list,showGrade)=>el("div",{className:"grid"},...list.map(p=>card(p,showGrade)));
+/* One screen: where I am (optional), one question, and its answers. */
+function screen(question,where,...kids){
+  const h=el("h1",{textContent:question,tabIndex:-1});
+  view.replaceChildren(...(where?[el("p",{className:"where"},el("span",{textContent:where}))]:[]),h,...kids);
+  const first=!who;
+  $("wrap").classList.toggle("first",first);$("big").hidden=!first;$("small").hidden=first;$("back").hidden=first;
+  hush();
+}
 const grades=()=>uniq(pages.map(p=>p.grade)).sort((a,b)=>a-b);
-
 function draw(){
-  const words=norm(q.value).split(" ").filter(Boolean);
-  if(words.length){
-    const found=pages.filter(p=>{const t=norm(`${p.title} ${p.subject} ${p.type} כיתה ${NAMES[p.grade]}`);return words.every(w=>w.length>1?t.includes(w):t.split(" ").includes(w))});
-    view.replaceChildren(found.length?grid(found,true):el("p",{className:"msg",textContent:"לא נמצא דף מתאים"}));
-    return;
-  }
-  if(!grade){
-    view.replaceChildren(el("p",{className:"ask",textContent:"באיזו כיתה את/ה?"}),
-      el("div",{className:"tiles"},...grades().map(g=>el("button",{className:"tile",color:colorOf(g),onclick:()=>pick(g)},
-        el("b",{textContent:NAMES[g]}),el("span",{textContent:count(pages.filter(p=>p.grade===g).length)})))));
-    return;
-  }
+  if(!who)return screen("מי נכנס לאתר?","",el("div",{className:"pick"},big(ICON.kid,"ילד או ילדה","blue",()=>go("kid")),big(ICON.parent,"הורה","orange",()=>go("parent"))));
+  if(!grade)return screen("באיזו כיתה לומדים?","",el("div",{className:"pick many"},...grades().map(g=>
+    el("button",{color:nameOf(g),ariaLabel:"כיתה "+NAMES[g],onclick:()=>go(who,g)},el("b",{textContent:NAMES[g]})))));
   const mine=pages.filter(p=>p.grade===grade),subjects=uniq(mine.map(p=>p.subject));
-  if(!subjects.includes(subject))subject=null;
-  const out=[el("div",{className:"row"},...grades().map(g=>el("button",{className:"tab",color:colorOf(g),pressed:g===grade,textContent:"כיתה "+NAMES[g],onclick:()=>pick(g)})))];
-  if(subjects.length>1)out.push(el("div",{className:"row",color:colorOf(grade)},...[null,...subjects].map(s=>
-    el("button",{className:"chip",pressed:s===subject,textContent:s||"הכול",onclick:()=>{subject=s;draw()}}))));
-  for(const s of subjects)if(!subject||s===subject)out.push(el("h2",{className:"hl",textContent:s}),grid(mine.filter(p=>p.subject===s)));
-  view.replaceChildren(...out);
+  if(!subject){
+    const out=[el("div",{className:"pick"},...subjects.map(s=>big(ICON[s]||ICON.other,s,SUBJECT[s]||"blue",()=>go(who,grade,s))))];
+    if(who==="parent"&&PROGRESS.includes(grade)){const a=el("a",{className:"wide",href:"/parent/"});a.innerHTML=ICON.progress;a.append(el("span",{textContent:"ההתקדמות של הילד או הילדה"}));out.unshift(a)}
+    return screen(who==="parent"?"מה רוצים לראות?":"מה לומדים היום?","כיתה "+NAMES[grade],...out);
+  }
+  screen(subject,"כיתה "+NAMES[grade],el("div",{className:"list"},...mine.filter(p=>p.subject===subject).map(p=>{
+    const c=el("div",{className:"item",color:SUBJECT[subject]||"blue"},el("a",{href:p.url,textContent:p.title,dir:"auto"}),el("small",{textContent:p.type}));
+    if(local(p.pdf))c.append(el("a",{className:"pdf",href:p.pdf,textContent:"סיכום להדפסה"}));
+    return c})));
 }
-function pick(g){save(g);subject=null;if(location.hash==="#"+g)draw();else location.hash=g}
-function route(){
-  const g=+location.hash.slice(1);
-  grade=has(g)?g:null;
-  if(grade)save(grade);
+/* Addresses: #kid, #kid/7, #kid/7/<subject>. The old address #7 still opens grade 7. */
+function route(move){
+  let p;try{p=location.hash.slice(1).split("/").map(decodeURIComponent)}catch{p=[]}
+  if(/^\d+$/.test(p[0]))p=["kid",...p];
+  who=["kid","parent"].includes(p[0])?p[0]:null;
+  grade=who&&pages.some(x=>x.grade===+p[1])?+p[1]:null;
+  subject=grade&&pages.some(x=>x.grade===grade&&x.subject===p[2])?p[2]:null;
   draw();
+  if(move===true){scrollTo(0,0);view.querySelector("h1").focus({preventScroll:true})}
 }
 /* A request can hang on a weak connection: give up after 6 seconds. */
 async function getList(){
@@ -163,17 +177,28 @@ async function load(){
     view.replaceChildren(el("div",{className:"msg"},"הרשימה לא נטענה",el("button",{textContent:"לנסות שוב",onclick:load})));
     return;
   }
-  if(!location.hash&&has(read()))history.replaceState(null,"","#"+read());
   route();
 }
-q.addEventListener("input",()=>{if(pages.length)draw()});
-document.getElementById("home").addEventListener("click",e=>{
-  e.preventDefault();q.value="";
-  if(grade)history.pushState(null,"",location.pathname);
-  grade=null;draw();
-});
-addEventListener("hashchange",route);
-addEventListener("popstate",()=>{if(pages.length)route()});
+$("back").onclick=()=>subject?go(who,grade):grade?go(who):go();
+for(const id of["small","big"])$(id).onclick=e=>{e.preventDefault();go()};
+addEventListener("hashchange",()=>{if(pages.length)route(true)});
+
+/* Easy reading */
+const root=document.documentElement,easy=$("easy");
+const mark=()=>easy.setAttribute("aria-pressed","easy" in root.dataset);
+easy.onclick=()=>{if("easy" in root.dataset)delete root.dataset.easy;else root.dataset.easy="";try{localStorage.setItem("site:easy","easy" in root.dataset?1:0)}catch{}mark()};
+mark();
+/* Read aloud: only where the device has a Hebrew voice. */
+const synth=window.speechSynthesis;
+const voice=()=>synth&&synth.getVoices().find(v=>/^(he|iw)/i.test(v.lang));
+const hush=()=>{if(synth)synth.cancel()};
+function voices(){$("say").hidden=!voice()}
+if(synth){voices();synth.addEventListener?.("voiceschanged",voices)}
+$("say").onclick=()=>{
+  if(synth.speaking){hush();return}
+  const text=[...view.querySelectorAll(".where,h1,.wide,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
+  const u=new SpeechSynthesisUtterance(text);u.voice=voice();u.lang="he-IL";u.rate=.9;synth.speak(u);
+};
 load();
 </script>
 </body>
