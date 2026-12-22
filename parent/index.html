@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>מסך הורה</title>
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f2ee,#15161a);--paper:light-dark(#fff,#1f2127);--ink:light-dark(#1d1f24,#eceef3);--mute:light-dark(#5a5e69,#a9adb9);
+  --line:light-dark(#dedad2,#343842);--on:light-dark(#fff,#15161a);--c:light-dark(#2f5bd3,#8aa6ff);
+  --weak:light-dark(#b3401b,#ff9a63);--middle:light-dark(#8a6100,#f2c065);--strong:light-dark(#0c7469,#4fd1c0);--few:var(--mute)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:24px 16px 56px}
+h1,h2{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:30px}h2{font-size:20px;margin-bottom:8px}
+.sub{color:var(--mute);margin:2px 0 18px}
+section,form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+button,input,summary{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+button.pri{width:100%;min-height:50px;margin-top:10px;border:0;background:var(--c);color:var(--on);font-weight:700}
+input{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:center;font-size:22px;letter-spacing:.12em}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.err{color:var(--weak);margin:8px 0 0;min-height:1.5em}
+.big{font-size:20px;font-weight:700;margin:0 0 12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px;color:var(--mute);margin:0;padding:0;list-style:none}
+.days i{display:grid;place-items:center;height:36px;margin-top:4px;border-radius:10px;border:1px solid var(--line);font-style:normal;color:var(--on)}
+.days .on i{background:var(--strong);border-color:var(--strong)}
+.group+.group{margin-top:18px}
+.group h2{color:var(--l)}
+.skill{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}
+.skill small{color:var(--mute)}
+.bar{grid-column:1/-1;height:8px;border-radius:9px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--l);border-radius:9px}
+.rep+.rep{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.rep b{display:block}
+details{margin-top:4px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--c);font-weight:500}
+.ex{background:var(--bg);border-radius:12px;padding:12px}
+a.go{display:inline-flex;align-items:center;min-height:44px;color:var(--c);font-weight:500}
+.foot{display:flex;gap:8px;flex-wrap:wrap}
+details.how{color:var(--mute);font-size:15px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>מסך הורה</h1><p class="sub" id="sub">&nbsp;</p>
+  <form id="login" hidden><label for="code"><b>קוד הורה</b></label><input id="code" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="12">
+    <p class="err" role="alert" id="err"></p><button class="pri">כניסה</button></form>
+  <main id="view"></main>
+</div>
+<script src="/track/cloud.js"></script><script src="/track/analyze.js"></script><script src="/math-exam2-grade7/track-data.js"></script>
+<script>
+const D=window.TRACK_DATA,$=id=>document.getElementById(id),view=$("view");
+const LEVELS=[["weak","צריך חיזוק"],["middle","בדרך"],["strong","חזק"],["few","עוד מעט מדי תשובות"]];
+const TREND={up:"בעלייה",down:"בירידה",same:"ללא שינוי"};
+const link=s=>`/${D.page}/#skill=${encodeURIComponent(s)}`;
+const times=(n,one,many)=>n===1?one:n+" "+many;
+let cloud;
+
+function login(msg=""){$("login").hidden=false;view.innerHTML="";$("sub").textContent="";$("err").textContent=msg}
+function draw(events){
+  const a=analyze(events.filter(e=>D.items[e.item]&&D.skills[e.skill]),Date.now());
+  $("login").hidden=true;$("sub").textContent=D.title;
+  let h=`<section><p class="big">${a.week?`השבוע: ${times(a.activeDays,"יום תרגול אחד","ימי תרגול")} · ${times(a.week,"תשובה אחת","תשובות")}`:a.total?"לא היה תרגול ב-7 הימים האחרונים":"עוד אין תרגול"}</p><ul class="days">`+
+    a.days.map(d=>`<li class="${d.on?"on":""}" aria-label="${d.date.toLocaleDateString("he-IL")}: ${d.on?"היה תרגול":"לא היה תרגול"}">${"אבגדהוש"[d.date.getDay()]}<i>${d.on?"✓":""}</i></li>`).join("")+"</ul></section>";
+  if(a.repeats.length)h+=`<section id="repeats"><h2>${a.repeats.length>1?"טעויות שחוזרות":"טעות שחוזרת"}</h2>`+a.repeats.slice(0,3).map(r=>{
+    const it=D.items[r.item],ans=it.o.length?it.o[it.a]:it.a;
+    return `<div class="rep"><b>נראה ש${D.causes[r.cause]||"יש טעות שחוזרת"}</b>${r.n} פעמים<details><summary>לדוגמה</summary><div class="ex">${it.q}<br>התשובה הנכונה: <b style="display:inline">${ans}</b></div></details><a class="go" href="${link(r.skill)}">לתרגול הנושא</a></div>`}).join("")+"</section>";
+  if(a.skills.length)h+=`<section id="skills">`+LEVELS.map(([l,name])=>{
+    const rows=a.skills.filter(s=>s.level===l);if(!rows.length)return"";
+    return `<div class="group" style="--l:var(--${l})"><h2>${name}</h2>`+rows.map(s=>`<div class="skill" data-skill="${s.skill}"><span>${D.skills[s.skill]}${s.trend?` <small>${TREND[s.trend]}</small>`:""}</span>`+
+      (l==="few"?`<small>${times(s.n,"תשובה אחת","תשובות")}</small>`:`<b><bdi dir="ltr">${s.pct}%</bdi></b><span class="bar"><i style="width:${s.pct}%"></i></span>`)+"</div>").join("")+"</div>"}).join("")+"</section>";
+  h+=`<details class="how"><summary>ⓘ איך זה מחושב</summary>האחוז סופר רק את הניסיון הראשון בכל שאלה באותו יום. חזק: 75% ומעלה. צריך חיזוק: פחות מ-50%. סיבת הטעות היא השערה לפי התשובה שנבחרה, ולא אבחון.</details><div class="foot"><button id="again">רענון</button><button id="out">יציאה</button></div>`;
+  view.innerHTML=h;$("again").onclick=load;$("out").onclick=()=>{cloud.forget();login()};
+}
+async function load(){
+  if(!view.innerHTML)$("sub").textContent="טוען…";
+  try{draw(await cloud.events())}
+  catch(e){
+    if(e.status===403||e.status===404){cloud.forget();login("הקוד כבר לא פעיל");return}
+    $("sub").textContent="אין חיבור כרגע";
+    if(!$("again")){view.innerHTML='<button id="again">לנסות שוב</button>';$("again").onclick=()=>{view.innerHTML="";load()}}
+  }
+}
+$("login").onsubmit=async e=>{
+  e.preventDefault();$("err").textContent="";const b=e.target.querySelector("button");b.disabled=true;
+  try{await cloud.connect($("code").value,"parent");$("code").value="";$("login").hidden=true;await load()}
+  catch(x){$("err").textContent=x.code==="bad-code"?"הקוד לא נכון":x.code==="other-role"?"זה קוד של ילד. צריך קוד הורה":"אין חיבור כרגע. כדאי לנסות שוב"}
+  b.disabled=false;
+};
+Cloud.open("track:parent").then(c=>{cloud=c;if(!c)$("sub").textContent="המסך עוד לא פעיל";else if(c.s.kid)load();else login()}).catch(()=>{$("sub").textContent="אין חיבור כרגע. כדאי לרענן את הדף"});
+</script>
+</body>
+</html>
