@@ -12,12 +12,14 @@
 <style>
 /* Same school notebook look as the home page, calmer. --l is the level colour, --n its highlighter colour. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#fdfdf9,#131a35);--grid:light-dark(#d6e1f4,#1e2849);--margin:light-dark(#e2564f,#b5524f);
-  --paper:light-dark(#fff,#1d2648);--ink:light-dark(#1d2f7a,#e6ebff);--mute:light-dark(#525d92,#aab4de);--line:light-dark(#b9c6e6,#3a4675);
-  --mark:light-dark(#ffe14d,#7a6410);--note:#fff0a3;--note-ink:#1d2f7a;--on:light-dark(#fff,#131a35);--c:light-dark(#2f5bd3,#8aa6ff);
-  --weak:light-dark(#b3401b,#ff9a63);--middle:light-dark(#8a6100,#f2c065);--strong:light-dark(#0c7469,#4fd1c0);--few:var(--mute);
-  --weak-n:light-dark(#ffd3c2,#6b3320);--middle-n:light-dark(#ffe9a8,#5f4a12);--strong-n:light-dark(#b9ecd3,#17544b);--few-n:light-dark(#dbe3f6,#33406f);
+  --bg:#fdfdf9;--grid:#d6e1f4;--margin:#e2564f;
+  --paper:#fff;--ink:#1d2f7a;--mute:#525d92;--line:#b9c6e6;
+  --mark:#ffe14d;--note:#fff0a3;--note-ink:#1d2f7a;--on:#fff;--c:#2f5bd3;
+  --weak:#b3401b;--middle:#8a6100;--strong:#0c7469;--few:var(--mute);
+  --weak-n:#ffd3c2;--middle-n:#ffe9a8;--strong-n:#b9ecd3;--few-n:#dbe3f6;
   --hand:"Gveret Levin","Segoe Print",cursive}
+/* Dark colours in a media query: light-dark() does not work on iPhones before iOS 17.5. */
+@media(prefers-color-scheme:dark){:root{--bg:#131a35;--grid:#1e2849;--margin:#b5524f;--paper:#1d2648;--ink:#e6ebff;--mute:#aab4de;--line:#3a4675;--mark:#7a6410;--on:#131a35;--c:#8aa6ff;--weak:#ff9a63;--middle:#f2c065;--strong:#4fd1c0;--weak-n:#6b3320;--middle-n:#5f4a12;--strong-n:#17544b;--few-n:#33406f}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:17px/1.5 Rubik,system-ui,"Segoe UI",Arial,sans-serif;
@@ -45,7 +47,7 @@ input{width:100%;min-height:52px;border:0;border-bottom:3px solid var(--ink);bor
 .bar{grid-column:1/-1;height:10px;border:1.5px solid var(--l);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--l)}
 /* Recurring mistakes: a sticky note, light in both themes. */
-#repeats{color-scheme:light;background:var(--note);color:var(--note-ink);border:0;box-shadow:0 8px 12px -6px #0b143f66}
+#repeats{color-scheme:light;--c:#2447b0;background:var(--note);color:var(--note-ink);border:0;box-shadow:0 8px 12px -6px #0b143f66}
 #repeats summary,#repeats a.go{color:#2447b0}
 .rep+.rep{border-top:1.5px solid #1d2f7a33;margin-top:12px;padding-top:12px}
 .rep b{display:block}

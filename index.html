@@ -14,13 +14,15 @@
 <style>
 /* School notebook: squared paper, red margin line, highlighter, sticky notes. --c is the strong grade colour, --n its note colour. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#fdfdf9,#131a35);--grid:light-dark(#d6e1f4,#1e2849);--margin:light-dark(#e2564f,#b5524f);
-  --paper:light-dark(#fff,#1d2648);--ink:light-dark(#1d2f7a,#e6ebff);--mute:light-dark(#525d92,#aab4de);--line:light-dark(#b9c6e6,#3a4675);
-  --mark:light-dark(#ffe14d,#7a6410);--note-ink:#1d2f7a;
-  --blue:light-dark(#2f5bd3,#8aa6ff);--teal:light-dark(#0c7469,#4fd1c0);--orange:light-dark(#b84d1b,#ff9a63);
-  --pink:light-dark(#b8326b,#ff8fbf);--plum:light-dark(#7a4bb8,#c39bff);
+  --bg:#fdfdf9;--grid:#d6e1f4;--margin:#e2564f;
+  --paper:#fff;--ink:#1d2f7a;--mute:#525d92;--line:#b9c6e6;
+  --mark:#ffe14d;--note-ink:#1d2f7a;
+  --blue:#2f5bd3;--teal:#0c7469;--orange:#b84d1b;
+  --pink:#b8326b;--plum:#7a4bb8;
   --blue-n:#bcdcff;--teal-n:#b9ecd3;--orange-n:#ffd9a0;--pink-n:#ffc9d9;--plum-n:#dccbff;--c:var(--blue);--n:var(--blue-n);
   --hand:"Gveret Levin","Segoe Print",cursive}
+/* Dark colours in a media query: light-dark() does not work on iPhones before iOS 17.5. */
+@media(prefers-color-scheme:dark){:root{--bg:#131a35;--grid:#1e2849;--margin:#b5524f;--paper:#1d2648;--ink:#e6ebff;--mute:#aab4de;--line:#3a4675;--mark:#7a6410;--blue:#8aa6ff;--teal:#4fd1c0;--orange:#ff9a63;--pink:#ff8fbf;--plum:#c39bff}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:17px/1.5 Rubik,system-ui,"Segoe UI",Arial,sans-serif;
