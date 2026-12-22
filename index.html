@@ -10,50 +10,74 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Gveret+Levin&display=swap">
 <style>
+/* School notebook: squared paper, red margin line, highlighter, sticky notes. --c is the strong grade colour, --n its note colour. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f4f2ee,#15161a);--paper:light-dark(#fff,#1f2127);--ink:light-dark(#1d1f24,#eceef3);
-  --mute:light-dark(#5a5e69,#a9adb9);--line:light-dark(#dedad2,#343842);--on:light-dark(#fff,#15161a);
+  --bg:light-dark(#fdfdf9,#131a35);--grid:light-dark(#d6e1f4,#1e2849);--margin:light-dark(#e2564f,#b5524f);
+  --paper:light-dark(#fff,#1d2648);--ink:light-dark(#1d2f7a,#e6ebff);--mute:light-dark(#525d92,#aab4de);--line:light-dark(#b9c6e6,#3a4675);
+  --mark:light-dark(#ffe14d,#7a6410);--note-ink:#1d2f7a;
   --blue:light-dark(#2f5bd3,#8aa6ff);--teal:light-dark(#0c7469,#4fd1c0);--orange:light-dark(#b84d1b,#ff9a63);
-  --pink:light-dark(#b8326b,#ff8fbf);--plum:light-dark(#7a4bb8,#c39bff);--c:var(--blue)}
+  --pink:light-dark(#b8326b,#ff8fbf);--plum:light-dark(#7a4bb8,#c39bff);
+  --blue-n:#bcdcff;--teal-n:#b9ecd3;--orange-n:#ffd9a0;--pink-n:#ffc9d9;--plum-n:#dccbff;--c:var(--blue);--n:var(--blue-n);
+  --hand:"Gveret Levin","Segoe Print",cursive}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,"Segoe UI",Arial,sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 56px}
-h1,h2,.ask,.tile b{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.15;margin:0}
-h1{font-size:clamp(30px,7vw,42px)}
-h1 a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+body{margin:0;color:var(--ink);font:17px/1.5 Rubik,system-ui,"Segoe UI",Arial,sans-serif;
+  background:repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 26px),var(--bg)}
+.wrap{position:relative;display:flex;flex-direction:column;max-width:1000px;min-height:100vh;min-height:100svh;margin:0 auto;padding:30px 34px 32px 16px;background:linear-gradient(var(--margin),var(--margin)) right 20px top/2px 100% no-repeat}
+h1,h2,.ask,.tile b{font-family:var(--hand);font-weight:400;line-height:1.1;margin:0}
+h1{font-size:40px}
+h1 a{color:inherit;text-decoration:none;display:inline-block;min-height:44px}
+.hl{background:linear-gradient(transparent 46%,var(--mark) 46% 88%,transparent 88%);padding:0 8px;margin-inline-start:-8px}
+.doodle{display:none;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.doodle .r{stroke:var(--margin)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--c);outline-offset:2px}
-#q{width:100%;min-height:50px;margin:14px 0 20px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
-.ask{font-size:24px;margin-bottom:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.tile{display:grid;place-items:center;align-content:center;gap:6px;min-height:136px;border:0;border-radius:20px;background:var(--c);color:var(--on)}
-.tile b{font-size:50px}
-.tile span{font-size:15px;font-weight:500}
+#q{width:100%;min-height:52px;margin:12px 0 22px;padding:0 36px 0 8px;border:0;border-bottom:3px solid var(--ink);border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2722%27 height=%2722%27 fill=%27none%27 stroke=%27%237385c9%27 stroke-width=%272.6%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%279%27 cy=%279%27 r=%277%27/%3E%3Cpath d=%27m15 15 5 5%27/%3E%3C/svg%3E") right 6px center no-repeat var(--bg);appearance:none}
+#q::placeholder{color:var(--mute);opacity:1}
+.ask{font-size:32px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px 16px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:150px;padding:14px 16px;border:0;background:var(--n);color:var(--note-ink);text-align:start;box-shadow:0 8px 12px -6px #0b143f66;transform:rotate(-2deg);transition:transform .15s}
+.tile:nth-child(4n+2){transform:rotate(1.5deg)}.tile:nth-child(4n+3){transform:rotate(1.2deg)}.tile:nth-child(4n){transform:rotate(-1.6deg)}
+.tile:hover,.tile:focus-visible{transform:none}
+.tile b{font-size:78px;line-height:.9}
+.tile span{font-size:16px;font-weight:500}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.tab,.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:500}
+.tab,.chip{min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--paper);font-weight:500}
 .chip{border-radius:999px}
-.tab[aria-pressed=true],.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
-h2{font-size:22px;margin:24px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.card{position:relative;display:flex;flex-direction:column;gap:4px;min-height:96px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);border-inline-start:6px solid var(--c);background:var(--paper)}
+@media(max-width:699px){.tab{padding:0 8px;font-size:16px}}
+.tab[aria-pressed=true],.chip[aria-pressed=true]{background:var(--n);border-color:var(--n);color:var(--note-ink)}
+.tab[aria-pressed=true]{box-shadow:0 5px 8px -4px #0b143f66;transform:rotate(-1.5deg)}
+h2{width:max-content;max-width:100%;font-size:32px;margin:22px 0 12px}
+h2.hl{margin-inline-start:0;padding-inline-start:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:4px;min-height:96px;padding:16px 28px 16px 16px;border:1.5px solid var(--line);background:linear-gradient(var(--n),var(--n)) right/12px 100% no-repeat var(--paper)}
 .card:hover{border-color:var(--c)}
 .card>a:first-child{font-weight:700;font-size:18px;line-height:1.3;color:inherit;text-decoration:none}
-.card>a:first-child::after{content:"";position:absolute;inset:0;border-radius:12px}
-.card small{font-size:14px;color:var(--mute)}
-.pdf{position:relative;z-index:1;align-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 14px;border-radius:12px;border:1px solid var(--c);color:var(--c);font-size:15px;font-weight:500;text-decoration:none}
+.card>a:first-child::after{content:"";position:absolute;inset:0}
+.card small{font-size:15px;color:var(--mute)}
+.pdf{position:relative;z-index:1;align-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 14px;border:1.5px solid var(--c);color:var(--c);font-size:15px;font-weight:500;text-decoration:none}
 .msg{padding:36px 0;text-align:center;color:var(--mute)}
-.msg button{display:block;min-height:44px;margin:14px auto 0;padding:0 20px;border-radius:12px;border:0;background:var(--c);color:var(--on)}
+.msg button{display:block;min-height:44px;margin:14px auto 0;padding:0 20px;border:0;background:var(--n);color:var(--note-ink);font-weight:500}
+/* Grade picker only: big title and drawings. */
+.wrap:has(.tiles) h1{font-size:66px;line-height:1}
+.wrap:has(.tiles) h1 span{display:block;width:max-content}
+.wrap:has(.tiles) h1 span+span{margin-inline-start:36px}
+.wrap:has(.tiles) .doodle{display:block}
+.pencil{position:absolute;left:14px;top:26px}
+.foot{margin:auto 0 0;padding-top:34px;max-width:100%}
+@media(min-width:700px){.wrap{padding:36px 64px 40px 24px;background-position:right 40px top}.wrap:has(.tiles) h1{font-size:92px}.pencil{width:120px;height:140px;left:24px}.tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.tile{min-height:180px}.tile b{font-size:96px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1><a href="#" id="home">יאללה לומדים</a></h1>
+  <h1><a href="#" id="home"><span class="hl">יאללה</span> <span>לומדים</span></a></h1>
+  <svg class="doodle pencil" aria-hidden="true" width="78" height="91" viewBox="0 0 96 112"><path d="M8 96 70 22l16 13L24 108 6 111zM60 33l16 13M8 96l16 12"/><path class="r" d="M70 22l7-8q8-4 14 3t2 11l-7 7"/></svg>
   <input id="q" type="search" placeholder="חיפוש נושא" aria-label="חיפוש נושא" autocomplete="off">
   <main id="view" aria-live="polite"></main>
+  <svg class="doodle foot" aria-hidden="true" width="300" height="114" viewBox="0 0 300 80"><path d="M10 66h84L30 12zM30 56v10M30 56H20"/><g transform="translate(160 38)"><ellipse rx="34" ry="12"/><ellipse rx="34" ry="12" transform="rotate(60)"/><ellipse rx="34" ry="12" transform="rotate(120)"/><circle r="3" class="r"/></g><path class="r" d="M226 44q10-26 20 0t20 0 20 0"/></svg>
 </div>
 <script>
 const NAMES={1:"א׳",2:"ב׳",3:"ג׳",4:"ד׳",5:"ה׳",6:"ו׳",7:"ז׳",8:"ח׳",9:"ט׳",10:"י׳",11:"י״א",12:"י״ב"};
@@ -75,7 +99,7 @@ const count=n=>n===1?"דף אחד":n+" דפים";
 function el(tag,props={},...kids){
   const e=document.createElement(tag);
   for(const[k,v]of Object.entries(props)){
-    if(k==="color")e.style.setProperty("--c",v);
+    if(k==="color"){e.style.setProperty("--c",v);e.style.setProperty("--n",v.replace(")","-n)"))}
     else if(k==="pressed")e.setAttribute("aria-pressed",v);
     else e[k]=v;
   }
@@ -110,7 +134,7 @@ function draw(){
   const out=[el("div",{className:"row"},...grades().map(g=>el("button",{className:"tab",color:colorOf(g),pressed:g===grade,textContent:"כיתה "+NAMES[g],onclick:()=>pick(g)})))];
   if(subjects.length>1)out.push(el("div",{className:"row",color:colorOf(grade)},...[null,...subjects].map(s=>
     el("button",{className:"chip",pressed:s===subject,textContent:s||"הכול",onclick:()=>{subject=s;draw()}}))));
-  for(const s of subjects)if(!subject||s===subject)out.push(el("h2",{textContent:s}),grid(mine.filter(p=>p.subject===s)));
+  for(const s of subjects)if(!subject||s===subject)out.push(el("h2",{className:"hl",textContent:s}),grid(mine.filter(p=>p.subject===s)));
   view.replaceChildren(...out);
 }
 function pick(g){save(g);subject=null;if(location.hash==="#"+g)draw();else location.hash=g}
