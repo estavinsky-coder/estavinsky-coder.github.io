@@ -22,7 +22,7 @@
   {"id": "math9-triangles", "title": "משולשים: 3 משפטים", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-triangles/", "pdf": null},
   {"id": "math9-trapezoid", "title": "טרפז: זוויות, שטח והיקף", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-trapezoid/", "pdf": null},
   {"id": "math9-functions", "title": "פונקציות: קוראים גרף", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-functions/", "pdf": null},
-  {"id": "english-unit-1", "title": "אוצר מילים: מקצוע, תעשייה והמצאות", "grade": 9, "subject": "אנגלית", "type": "דף לימוד", "url": "/english-unit-1/", "pdf": null},
+  {"id": "english-unit-1", "title": "אוצר מילים: מקצוע, תעשייה והמצאות", "grade": 11, "subject": "אנגלית", "type": "דף לימוד", "url": "/english-unit-1/", "pdf": null},
   {"id": "english-test-prep", "title": "אוצר מילים: פעולות, חפצים ותיאורים", "grade": 9, "subject": "אנגלית", "type": "דף לימוד", "url": "/english-test-prep/", "pdf": null},
   {"id": "english-flashcards-9", "title": "כרטיסיות: זמן, רגשות, אוכל ובית", "grade": 9, "subject": "אנגלית", "type": "כרטיסיות", "url": "/english-flashcards-9/", "pdf": null},
   {"id": "muscle-atlas", "title": "אטלס שרירים", "course": "אנטומיה", "type": "אטלס עם תרגילים", "url": "/muscle-atlas/", "pdf": null}
