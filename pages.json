@@ -14,7 +14,7 @@
   {"id": "biology-9-genetics", "title": "גנטיקה, שושלות ותאחיזה במין", "grade": 9, "subject": "ביולוגיה", "type": "דף לימוד", "url": "/biology-9-genetics/", "pdf": null},
   {"id": "blood-types", "title": "הורשת סוגי דם", "grade": 9, "subject": "ביולוגיה", "type": "דף לימוד", "url": "/blood-types/", "pdf": null},
   {"id": "math9-algebra", "title": "אלגברה", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-algebra/", "pdf": "/math9-algebra/summary.pdf"},
-  {"id": "math9-kite", "title": "דלתון במערכת צירים", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-kite/", "pdf": "/math9-kite/summary.pdf"},
+  {"id": "math9-kite", "title": "דלתון במערכת צירים", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-kite/", "pdf": "/math9-algebra/summary.pdf"},
   {"id": "english-unit-1", "title": "Vocabulary Unit 1", "grade": 9, "subject": "אנגלית", "type": "דף לימוד", "url": "/english-unit-1/", "pdf": null},
   {"id": "english-test-prep", "title": "הכנה למבחן", "grade": 9, "subject": "אנגלית", "type": "חזרה למבחן", "url": "/english-test-prep/", "pdf": null},
   {"id": "english-flashcards-9", "title": "כרטיסיות Unit 1", "grade": 9, "subject": "אנגלית", "type": "כרטיסיות", "url": "/english-flashcards-9/", "pdf": null}

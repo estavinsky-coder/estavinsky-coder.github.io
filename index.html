@@ -42,6 +42,8 @@ h1:focus,h2:focus{outline:none}
 .logo{font:400 34px/1.1 "Gveret Levin","Segoe Print",cursive;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
 .logo span{padding:0 6px;background:linear-gradient(transparent 46%,var(--mark) 46% 88%,transparent 88%)}
 .first .logo{font-size:62px;margin:14px 0 0}
+.hello{margin:16px 0 0;font-size:1.1em;width:max-content;max-width:100%;background:var(--bg)}
+.hello b{display:block}
 .where{margin:22px 0 0;font-size:18px;color:var(--mute)}
 .where span{background:var(--bg)}
 h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-content;max-width:100%;background:var(--bg)}
@@ -58,7 +60,6 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 .item a:first-child::after{content:"";position:absolute;inset:0}
 .item:hover{border-color:var(--ink)}
 .item small{font-size:17px;color:var(--mute)}
-.pdf{position:relative;z-index:1;justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--line);color:inherit;font-size:17px;font-weight:500;text-decoration:none}
 .wide{display:flex;align-items:center;gap:14px;min-height:76px;margin-bottom:18px;padding:12px 16px;background:#fff0a3;color:var(--note-ink);font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 8px 12px -6px #0b143f55}
 .wide svg{width:44px;height:44px;flex:none}
 .msg{padding:36px 0;text-align:center}
@@ -71,7 +72,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 [data-easy] .wrap{background:none;padding-inline:20px}
 [data-easy] h1{font-size:38px}
 [data-easy] :is(.pick button,.pick a,.item a:first-child,.wide){font-size:26px;box-shadow:none}
-[data-easy] :is(.item small,.where,.pdf,.tool){font-size:20px}
+[data-easy] :is(.item small,.where,.tool){font-size:20px}
 </style>
 <script>try{if(localStorage.getItem("site:easy")==="1")document.documentElement.dataset.easy=""}catch{}</script>
 </head>
@@ -85,6 +86,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
     <button class="tool" id="easy" aria-pressed="false">קריאה נוחה</button>
   </div>
   <a class="logo" href="#" id="big"><span>יאללה</span>&nbsp;לומדים</a>
+  <p class="hello" id="hello" hidden><b>איזה כיף שבאתם!</b> לומדים כאן צעד אחר צעד, בקצב שלכם.</p>
   <main id="view"></main>
 </div>
 <script>
@@ -106,8 +108,10 @@ const ICON={
   "היסטוריה":svg('<path d="M8 22L32 8l24 14zM8 56h48M14 48h36M18 24v22M32 24v22M46 24v22"/>'),
   "ביולוגיה":svg('<path d="M12 52Q8 14 54 10q0 44-36 40M12 56q8-22 28-32"/>'),
   "לשון":svg('<path d="M10 54l4-14L44 10l10 10-30 30zM38 16l10 10M34 56h20"/>'),
+  screen:svg('<rect x="8" y="10" width="48" height="34"/><path d="M22 56h20M32 44v12M28 20v14l12-7z"/>'),
+  print:svg('<path d="M18 24V8h28v16M18 46H8V24h48v22H46M18 38h28v18H18zM25 47h14"/>'),
   other:svg('<path d="M32 16q-10-8-24-6v40q14-2 24 6 10-8 24-6V10q-14-2-24 6zM32 16v40"/>')};
-let pages=[],who=null,grade=null,subject=null;
+let pages=[],who=null,grade=null,subject=null,kind=null;
 
 const nameOf=g=>FIXED[g]||COLORS[g%COLORS.length];
 const uniq=a=>[...new Set(a)];
@@ -124,19 +128,21 @@ function el(tag,props={},...kids){
   return e;
 }
 function big(icon,text,color,onclick){
-  const b=el("button",{color,onclick});b.innerHTML=icon;b.append(el("span",{textContent:text}));return b;
+  const b=el("button",{color,onclick});b.innerHTML=icon;b.append(el("span",{textContent:text}));
+  if(text.includes("/ה"))b.ariaLabel=text.replace(/(\S+)\/ה/,"$1 או $1ה"); /* read aloud without the slash */
+  return b;
 }
 /* One screen: where I am (optional), one question, and its answers. */
 function screen(question,where,...kids){
   const h=el("h1",{textContent:question,tabIndex:-1});
   view.replaceChildren(...(where?[el("p",{className:"where"},el("span",{textContent:where}))]:[]),h,...kids);
   const first=!who;
-  $("wrap").classList.toggle("first",first);$("big").hidden=!first;$("small").hidden=first;$("back").hidden=first;
+  $("wrap").classList.toggle("first",first);$("big").hidden=$("hello").hidden=!first;$("small").hidden=first;$("back").hidden=first;
   hush();
 }
 const grades=()=>uniq(pages.map(p=>p.grade)).sort((a,b)=>a-b);
 function draw(){
-  if(!who)return screen("מי נכנס לאתר?","",el("div",{className:"pick"},big(ICON.kid,"ילד או ילדה","blue",()=>go("kid")),big(ICON.parent,"הורה","orange",()=>go("parent"))));
+  if(!who)return screen("מי נכנס לאתר?","",el("div",{className:"pick"},big(ICON.kid,"תלמיד/ה","blue",()=>go("kid")),big(ICON.parent,"הורה","orange",()=>go("parent"))));
   if(!grade)return screen("באיזו כיתה לומדים?","",el("div",{className:"pick many"},...grades().map(g=>
     el("button",{color:nameOf(g),ariaLabel:"כיתה "+NAMES[g],onclick:()=>go(who,g)},el("b",{textContent:NAMES[g]})))));
   const mine=pages.filter(p=>p.grade===grade),subjects=uniq(mine.map(p=>p.subject));
@@ -145,18 +151,24 @@ function draw(){
     if(who==="parent"&&PROGRESS.includes(grade)){const a=el("a",{className:"wide",href:"/parent/"});a.innerHTML=ICON.progress;a.append(el("span",{textContent:"ההתקדמות של הילד או הילדה"}));out.unshift(a)}
     return screen(who==="parent"?"מה רוצים לראות?":"מה לומדים היום?","כיתה "+NAMES[grade],...out);
   }
-  screen(subject,"כיתה "+NAMES[grade],el("div",{className:"list"},...mine.filter(p=>p.subject===subject).map(p=>{
-    const c=el("div",{className:"item",color:SUBJECT[subject]||"blue"},el("a",{href:p.url,textContent:p.title,dir:"auto"}),el("small",{textContent:p.type}));
-    if(local(p.pdf))c.append(el("a",{className:"pdf",href:p.pdf,textContent:"סיכום להדפסה"}));
-    return c})));
+  const list=mine.filter(p=>p.subject===subject),prints=list.filter(p=>local(p.pdf)),where=`כיתה ${NAMES[grade]} · ${subject}`;
+  /* Ask "screen or print" only when there is something to print. */
+  if(!kind&&prints.length)return screen("איך לומדים היום?",where,el("div",{className:"pick"},
+    big(ICON.screen,"לומדים ומתרגלים","blue",()=>go(who,grade,subject,"screen")),big(ICON.print,"דפי תרגול להדפסה","orange",()=>go(who,grade,subject,"print"))));
+  const paper=kind==="print";
+  /* Pages that share one PDF make one line. */
+  const sheets=uniq(prints.map(p=>p.pdf)).map(f=>({pdf:f,title:prints.filter(p=>p.pdf===f).map(p=>p.title).join(" + ")}));
+  screen(paper?"דפי תרגול להדפסה":"לומדים ומתרגלים",where,el("div",{className:"list"},...(paper?sheets:list).map(p=>
+    el("div",{className:"item",color:SUBJECT[subject]||"blue"},el("a",{href:paper?p.pdf:p.url,textContent:p.title,dir:"auto"}),el("small",{textContent:paper?"דף סיכום":p.type})))));
 }
-/* Addresses: #kid, #kid/7, #kid/7/<subject>. The old address #7 still opens grade 7. */
+/* Addresses: #kid, #kid/7, #kid/7/<subject>, #kid/7/<subject>/screen or /print. The old address #7 still opens grade 7. */
 function route(move){
   let p;try{p=location.hash.slice(1).split("/").map(decodeURIComponent)}catch{p=[]}
   if(/^\d+$/.test(p[0]))p=["kid",...p];
   who=["kid","parent"].includes(p[0])?p[0]:null;
   grade=who&&pages.some(x=>x.grade===+p[1])?+p[1]:null;
   subject=grade&&pages.some(x=>x.grade===grade&&x.subject===p[2])?p[2]:null;
+  kind=subject&&(p[3]==="screen"||p[3]==="print"&&pages.some(x=>x.grade===grade&&x.subject===subject&&local(x.pdf)))?p[3]:null;
   draw();
   if(move===true){scrollTo(0,0);view.querySelector("h1").focus({preventScroll:true})}
 }
@@ -179,7 +191,7 @@ async function load(){
   }
   route();
 }
-$("back").onclick=()=>subject?go(who,grade):grade?go(who):go();
+$("back").onclick=()=>kind?go(who,grade,subject):subject?go(who,grade):grade?go(who):go();
 for(const id of["small","big"])$(id).onclick=e=>{e.preventDefault();go()};
 addEventListener("hashchange",()=>{if(pages.length)route(true)});
 
@@ -196,7 +208,7 @@ function voices(){$("say").hidden=!voice()}
 if(synth){voices();synth.addEventListener?.("voiceschanged",voices)}
 $("say").onclick=()=>{
   if(synth.speaking){hush();return}
-  const text=[...view.querySelectorAll(".where,h1,.wide,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
+  const text=[...$("wrap").querySelectorAll(".hello:not([hidden]),.where,h1,.wide,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
   const u=new SpeechSynthesisUtterance(text);u.voice=voice();u.lang="he-IL";u.rate=.9;synth.speak(u);
 };
 load();
