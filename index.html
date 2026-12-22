@@ -109,10 +109,12 @@ const ICON={
   "ביולוגיה":svg('<path d="M12 52Q8 14 54 10q0 44-36 40M12 56q8-22 28-32"/>'),
   "אנטומיה":svg('<circle cx="32" cy="12" r="6"/><path d="M12 24h40M32 18v22M32 40L22 58M32 40l10 18M24 31h16"/>'),
   "לשון":svg('<path d="M10 54l4-14L44 10l10 10-30 30zM38 16l10 10M34 56h20"/>'),
+  school:svg('<path d="M8 56V28l24-16 24 16v28zM26 56V42h12v14M32 12V4h10v6H32M18 34v.1M46 34v.1"/>'),
+  course:svg('<path d="M4 24l28-12 28 12-28 12zM16 30v14q16 10 32 0V30M56 26v16"/>'),
   screen:svg('<rect x="8" y="10" width="48" height="34"/><path d="M22 56h20M32 44v12M28 20v14l12-7z"/>'),
   print:svg('<path d="M18 24V8h28v16M18 46H8V24h48v22H46M18 38h28v18H18zM25 47h14"/>'),
   other:svg('<path d="M32 16q-10-8-24-6v40q14-2 24 6 10-8 24-6V10q-14-2-24 6zM32 16v40"/>')};
-let pages=[],who="kid",course=null,grade=null,subject=null,kind=null;
+let pages=[],who=null,course=null,grade=null,subject=null,kind=null;
 
 const nameOf=g=>FIXED[g]||COLORS[g%COLORS.length];
 const uniq=a=>[...new Set(a)];
@@ -136,7 +138,7 @@ function big(icon,text,color,onclick){
 function screen(question,where,...kids){
   const h=el("h1",{textContent:question,tabIndex:-1});
   view.replaceChildren(...(where?[el("p",{className:"where"},el("span",{textContent:where}))]:[]),h,...kids);
-  const first=!grade&&!course;$("tabs").hidden=!first;
+  const first=!who;$("tabs").hidden=first||!!(grade||course);
   for(const b of $("tabs").children)b.dataset.tab===who?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");
   $("wrap").classList.toggle("first",first);$("big").hidden=$("hello").hidden=!first;$("small").hidden=first;$("back").hidden=first;
   hush();
@@ -151,6 +153,8 @@ function drawCourses(){
   screen("מה לומדים היום?",course,links(pages.filter(p=>p.course===course),"teal"));
 }
 function draw(){
+  /* The home page: nothing is chosen yet, so no tab is marked. */
+  if(!who)return screen("מה לומדים?","",el("div",{className:"pick"},big(ICON.school,"בית ספר","blue",()=>go("kid")),big(ICON.course,"קורסים","orange",()=>go(COURSES))));
   if(who===COURSES)return drawCourses();
   if(!grade)return screen("באיזו כיתה לומדים?","",el("div",{className:"pick many"},...grades().map(g=>
     el("button",{color:nameOf(g),textContent:"כיתה "+NAMES[g],onclick:()=>go(who,g)}))));
@@ -168,14 +172,15 @@ function draw(){
   const sheets=uniq(prints.map(p=>p.pdf)).map(f=>({pdf:f,title:prints.filter(p=>p.pdf===f).map(p=>p.title).join(" + ")}));
   screen(paper?"דפי תרגול להדפסה":"לומדים ומתרגלים",where,links(paper?sheets:list,SUBJECT[subject]||"blue",paper));
 }
-/* Addresses: #courses, #courses/<course>, #kid/7, #kid/7/<subject>, #kid/7/<subject>/screen or /print. The old address #7 still opens grade 7. */
+/* Addresses: none = home page, #kid = choose a class, #courses, #courses/<course>, #kid/7, #kid/7/<subject>, #kid/7/<subject>/screen or /print. The old address #7 still opens grade 7. */
 function route(move){
   let p;try{p=location.hash.slice(1).split("/").map(decodeURIComponent)}catch{p=[]}
   if(/^\d+$/.test(p[0]))p=["kid",...p];
-  who=p[0]===COURSES?COURSES:"kid";
+  who=p[0]===COURSES?COURSES:p[0]==="kid"?"kid":null;
   course=who===COURSES&&pages.some(x=>x.course===p[1])?p[1]:null;
   /* Links saved from the old parent entrance open the same class. */
   grade=["kid","parent"].includes(p[0])&&pages.some(x=>x.grade===+p[1])?+p[1]:null;
+  if(grade)who="kid";
   subject=grade&&pages.some(x=>x.grade===grade&&x.subject===p[2])?p[2]:null;
   kind=subject&&(p[3]==="screen"||p[3]==="print"&&pages.some(x=>x.grade===grade&&x.subject===subject&&local(x.pdf)))?p[3]:null;
   draw();
@@ -200,9 +205,9 @@ async function load(){
   }
   route();
 }
-$("back").onclick=()=>kind?go(who,grade,subject):subject?go(who,grade):who===COURSES?go(who):go();
+$("back").onclick=()=>kind?go(who,grade,subject):subject?go(who,grade):grade||course?go(who):go();
 for(const id of["small","big"])$(id).onclick=e=>{e.preventDefault();go()};
-for(const b of $("tabs").children)b.onclick=()=>b.dataset.tab===COURSES?go(COURSES):go();
+for(const b of $("tabs").children)b.onclick=()=>go(b.dataset.tab);
 addEventListener("hashchange",()=>{if(pages.length)route(true)});
 
 /* Easy reading */
