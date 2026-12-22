@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אטומים ויונים, חזרה למבחן</title>
+<link rel="icon" href="/icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
+<style>
+/* Layout: one narrow study column, sticky tab bar, each tab is a self-contained study tool */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --surface-2:#efecfa; --fg:#1d1a2e; --muted:#635e7a; --line:#dcd7ef;
+  --accent:#6d4aff; --accent-ink:#ffffff; --accent-soft:#e6e0ff;
+  --plus:#d23f57; --plus-soft:#fde5ea; --minus:#1f78c8; --minus-soft:#e0eefb; --neutral:#7a7590;
+  --good:#1d8a55; --good-soft:#dcf3e7; --bad:#c43a3a; --bad-soft:#fbe3e3;
+  --display:"Rubik",system-ui,sans-serif; --body:"Rubik",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:16px; --on-color:#ffffff; --water:#cfe8ff; --sand:#e3b566; --sand-dark:#a8742a; --cl:#22a06b;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13111d; --surface:#1d1a2b; --surface-2:#262238; --fg:#efedf7; --muted:#a6a1bd; --line:#35304b;
+  --accent:#9b84ff; --accent-ink:#13111d; --accent-soft:#2e2752;
+  --plus:#ff7d92; --plus-soft:#3d1f28; --minus:#6cb6ff; --minus-soft:#16293d; --neutral:#9893ad;
+  --good:#5fd39a; --good-soft:#163527; --bad:#ff8a8a; --bad-soft:#3a1c1c; --water:#1f3d5c; --sand:#c99a4c; --sand-dark:#e3c08a; --cl:#3cc48a; --on-color:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13111d; --surface:#1d1a2b; --surface-2:#262238; --fg:#efedf7; --muted:#a6a1bd; --line:#35304b;
+  --accent:#9b84ff; --accent-ink:#13111d; --accent-soft:#2e2752;
+  --plus:#ff7d92; --plus-soft:#3d1f28; --minus:#6cb6ff; --minus-soft:#16293d; --neutral:#9893ad;
+  --good:#5fd39a; --good-soft:#163527; --bad:#ff8a8a; --bad-soft:#3a1c1c; --water:#1f3d5c; --sand:#c99a4c; --sand-dark:#e3c08a; --cl:#3cc48a; --on-color:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.f{font-family:var(--mono);font-weight:700;unicode-bidi:isolate;direction:ltr;display:inline-block;white-space:nowrap}
+header.top{display:flex;flex-direction:column;gap:6px;padding-block:8px 16px}
+.eyebrow{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.06em;color:var(--accent)}
+h1{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.15}
+.sub{color:var(--muted);margin:0}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-block:10px}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{min-width:0;font:600 15px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 4px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button{font-family:var(--body)}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section.panel{display:flex;flex-direction:column;gap:16px;padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14px var(--body);border:1px solid var(--line);background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--fg);border-color:var(--accent)}
+/* flashcards */
+.progress{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.stage{perspective:1200px}
+.card{position:relative;display:grid;width:100%;min-height:300px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--surface);box-shadow:0 10px 30px -18px rgba(40,20,120,.35)}
+.face.back{transform:rotateY(180deg);background:var(--surface-2)}
+.face .topic{font:600 13px var(--display);color:var(--accent);letter-spacing:.04em}
+.face .term{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font:800 clamp(28px,8vw,40px)/1.2 var(--display)}
+.face .def{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;font-size:19px;line-height:1.7}
+.face .def b,.qtext b,.answer b{color:var(--accent);font-weight:700}
+.trick{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:2px dashed var(--accent);border-radius:14px;padding:10px 14px;font-size:17px;line-height:1.6}
+.trick::before{content:"טריק לזכירה";font:700 13px var(--display);color:var(--accent);letter-spacing:.03em}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
+.rules h2{font-size:16px;color:var(--accent);margin-bottom:6px}
+.rules ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.rules li::marker{font-family:var(--display);font-weight:700;color:var(--accent)}
+.face .hint{font-size:13px;color:var(--muted);text-align:center}
+.known-badge{position:absolute;top:18px;left:18px;font:700 12px var(--body);color:var(--good);background:var(--good-soft);padding:3px 10px;border-radius:99px}
+.controls{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px}
+.btn{font:700 15px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:12px 14px;border-radius:12px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.good{background:var(--good-soft);color:var(--good);border-color:transparent}
+.btn.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.link{background:none;border:0;color:var(--muted);font:600 14px var(--body);text-decoration:underline;cursor:pointer;padding:6px}
+/* quiz */
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:14px}
+.qnum{font:600 13px var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.qtext{font:700 20px/1.4 var(--display)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:right;font:600 17px var(--body);background:var(--bg);border:2px solid var(--line);color:var(--fg);padding:12px 14px;border-radius:12px;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.opt b{font-family:var(--display);color:var(--muted);min-width:1.2em}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.explain{border-radius:12px;padding:12px 14px;font-size:16px}
+.explain.ok{background:var(--good-soft)} .explain.no{background:var(--bad-soft)}
+.explain strong{display:block;font-family:var(--display)}
+.score{font:800 56px var(--display);text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}
+/* practice */
+details.ex{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0}
+details.ex>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary h3{font-size:18px}
+details.ex>summary span{color:var(--muted);font-size:14px;white-space:nowrap}
+details.ex[open]>summary span::after{content:" ▲"} details.ex:not([open])>summary span::after{content:" ▼"}
+.exbody{padding:0 18px 18px;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.field label{flex:1 1 220px}
+input.num{width:84px;font:700 18px var(--mono);text-align:center;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);direction:ltr}
+input.num.right{border-color:var(--good);background:var(--good-soft)} input.num.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 15px var(--body);border:2px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.seg button.right{border-color:var(--good);background:var(--good-soft)} .seg button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.sortitem{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--bg)}
+.sortitem .name{font-weight:700}
+.tablewrap{overflow-x:auto}
+table.ions{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+table.ions th,table.ions td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+table.ions th{font:600 13px var(--display);color:var(--muted)}
+table.ions td input.num{width:70px}
+.answer{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.tip{background:var(--accent-soft);border-radius:var(--r);padding:16px 18px}
+.tip h3{font-size:16px;color:var(--accent);margin-bottom:4px}
+/* ion builder */
+.builder{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
+.atomviz{display:flex;justify-content:center}
+.atomviz svg{width:min(280px,100%);height:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:var(--bg);border-radius:12px;padding:10px 6px}
+.stat .k{font-size:13px;color:var(--muted)}
+.stat .v{font:800 28px var(--display);font-variant-numeric:tabular-nums}
+.v.p{color:var(--plus)} .v.e{color:var(--minus)}
+.verdict{text-align:center;font:700 20px var(--display);padding:10px;border-radius:12px}
+.verdict.pos{background:var(--plus-soft);color:var(--plus)} .verdict.neg{background:var(--minus-soft);color:var(--minus)} .verdict.zero{background:var(--surface-2);color:var(--neutral)}
+.steps{display:flex;justify-content:center;gap:10px}
+.steps .btn{min-width:130px}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:0}
+/* visuals */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero .ttl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hero .heroart{flex:none;width:92px;height:92px}
+.hero .heroart svg{width:100%;height:100%}
+.pts{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px;font-size:15px;color:var(--fg)}
+.pts .star{width:18px;height:18px;color:var(--sand)}
+.plus-pop{position:absolute;inset-inline-start:8px;top:-6px;font:800 16px var(--display);color:var(--good);animation:pop 1.1s ease-out forwards;pointer-events:none}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
+.face .pic{display:flex;justify-content:center}
+.face .pic svg{width:132px;height:132px}
+.face.front{justify-content:space-between}
+.face.front .term{flex:0 0 auto}
+.qhead{display:flex;gap:14px;align-items:center}
+.qhead .qtext{flex:1;min-width:0}
+.qpic{flex:none;width:84px;height:84px}
+.qpic svg{width:100%;height:100%}
+.sortitem .top{display:flex;align-items:center;gap:10px}
+.sortitem .top svg{width:52px;height:52px;flex:none}
+.atomviz{position:relative}
+.fly{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--minus);pointer-events:none}
+.fly.out{animation:flyout .8s ease-in forwards}.fly.in{animation:flyin .8s ease-out forwards}
+@keyframes flyout{from{transform:translate(70px,-40px);opacity:1}to{transform:translate(170px,-170px);opacity:0}}
+@keyframes flyin{from{transform:translate(170px,-170px);opacity:0}to{transform:translate(70px,-40px);opacity:1}}
+.challenge{display:flex;flex-direction:column;gap:8px;background:var(--accent-soft);border-radius:var(--r);padding:14px 16px}
+.challenge .lbl{font:700 13px var(--display);color:var(--accent);letter-spacing:.03em}
+.challenge .goal{font:700 18px var(--display)}
+.challenge.done{background:var(--good-soft)}
+.challenge.done .lbl{color:var(--good)}
+canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.cheer{text-align:center;font:700 17px var(--display);color:var(--good)}
+@media (max-width:440px){
+  .controls{grid-template-columns:1fr 1fr}
+  .controls .nav{order:3}
+  .card{min-height:300px}
+}
+@media (prefers-reduced-motion:reduce){.card,.bar>i{transition:none}.plus-pop,.fly{animation:none;display:none}}
+</style>
+<link rel="stylesheet" href="/theme/custom.css"><link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
+<style>
+[hidden]{display:none!important}body{margin:0}
+.stat .v{direction:ltr}
+html[data-theme=light]:root{--plus:#ad2740;--minus:#175f9e;--neutral:#5f5a75}
+/* cards turn without 3D */
+html body .stage .card,html body .stage .face{transform:none!important}
+.stage .card:not(.flipped) .face.back,.stage .card.flipped .face.front{visibility:hidden}
+.face{box-shadow:none;border-width:1.5px}.face .hint,.face .topic,.qnum,.eyebrow,.stat .k,.known-badge,.trick::before,.challenge .lbl,table.ions th{font-size:16px}
+.tab{font-size:16px;min-height:44px}.chip{font-size:16px;min-height:44px}.progress,.note,.link{font-size:16px}
+.tab[aria-selected=true]{border-bottom:4px solid var(--margin)}
+html[data-easy] .wrap{zoom:1.12;letter-spacing:.03em;word-spacing:.16em;line-height:1.9}html[data-easy] nav.tabs{grid-template-columns:1fr 1fr}
+</style>
+</head>
+<body>
+<script>window.TRACK_DATA={"page": "atoms-review", "title": "מדעים ח׳, אטומים ויונים", "skills": {"atom": "מבנה האטום", "matter": "סוגי חומרים", "ions": "יונים"}, "causes": {}, "items": {"q0": {"s": "atom"}, "q1": {"s": "atom"}, "q5": {"s": "atom"}, "q9": {"s": "atom"}, "q2": {"s": "matter"}, "q4": {"s": "matter"}, "q7": {"s": "matter"}, "q8": {"s": "matter"}, "q3": {"s": "ions"}, "q6": {"s": "ions"}}};</script><script src="/track/recap.js"></script>
+<div class="wrap" dir="rtl" lang="he">
+  <div class="hrow"><a class="brand" href="/">→ יאללה לומדים</a></div>
+  <header class="top">
+    <div class="hero">
+      <div class="ttl">
+        <span class="eyebrow">מדעים · כיתה ח׳</span>
+        <h1>אטומים, חומרים ויונים</h1>
+        <p class="sub">כרטיסיות עם ציורים, מבחן, תרגול ומעבדת יונים. על כל הצלחה מקבלים נקודות!</p>
+      </div>
+      <div class="heroart" id="heroArt"></div>
+    </div>
+    <div class="pts" id="pts" aria-live="polite"></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-cards" aria-selected="true" data-panel="p-cards">כרטיסיות</button>
+    <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-panel="p-quiz">מבחן</button>
+    <button class="tab" role="tab" id="t-prac" aria-selected="false" data-panel="p-prac">תרגול</button>
+    <button class="tab" role="tab" id="t-ion" aria-selected="false" data-panel="p-ion">מעבדה</button>
+  </nav>
+
+  <!-- FLASHCARDS -->
+  <section class="panel" id="p-cards" role="tabpanel">
+    <div class="rules">
+      <h2>3 כללי זהב לפני שמתחילים</h2>
+      <ol>
+        <li><b>פרוטונים</b> = המספר האטומי. הם <b>אף פעם</b> לא משתנים.</li>
+        <li>רק <b>אלקטרונים</b> זזים: <b>מקבלים</b> אלקטרונים ← יון <b>שלילי</b>. <b>מאבדים</b> אלקטרונים ← יון <b>חיובי</b>.</li>
+        <li><b>אל-מתכת + אל-מתכת</b> = תרכובת מולקולרית. <b>מתכת + אל-מתכת</b> = תרכובת יונית (מלח).</li>
+      </ol>
+    </div>
+    <div class="chips" id="topicChips"></div>
+    <div class="progress"><span id="cardPos">1 / 20</span><div class="bar"><i id="knownBar"></i></div><span id="knownTxt">0 ידעתי</span></div>
+    <div class="stage">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="הפכו כרטיסייה">
+        <div class="face front"><span class="topic" id="fTopic"></span><span class="known-badge" id="fKnown" hidden>✓ ידעתי</span><div class="pic" id="fPic"></div><div class="term" id="fTerm"></div><div class="hint">הקישו כדי לראות את ההגדרה</div></div>
+        <div class="face back"><span class="topic" id="bTopic"></span><div class="def" id="bDef"></div><div class="hint">הקישו שוב כדי לחזור</div></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn nav" id="prev" aria-label="הקודם">→ הקודם</button>
+      <button class="btn bad" id="notYet">עוד לא</button>
+      <button class="btn good" id="know">ידעתי ✓</button>
+      <button class="btn nav" id="next" aria-label="הבא">הבא ←</button>
+    </div>
+    <div class="row">
+      <button class="link" id="shuffle">ערבוב</button>
+      <button class="link" id="onlyUnknown">רק מה שעוד לא ידעתי</button>
+      <button class="link" id="resetCards">איפוס</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="p-quiz" role="tabpanel" hidden>
+    <div class="progress"><span id="qPos">שאלה 1 מתוך 10</span><div class="bar"><i id="qBar"></i></div><span id="qScore">0 נכונות</span></div>
+    <div class="qbox" id="qbox"></div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="panel" id="p-prac" role="tabpanel" hidden>
+    <details class="ex" open>
+      <summary><h3>אטום הפלואור</h3><span>מבנה האטום</span></summary>
+      <div class="exbody">
+        <p style="margin:0">המספר האטומי של פלואור (<span class="f">F</span>) הוא 9. פלואור הוא אל-מתכת ששואף לקבל אלקטרון אחד, ואז הוא הופך ליון <span class="f">F<sup>−</sup></span>.</p>
+        <div class="field"><label for="q6a">א. כמה פרוטונים יש באטום פלואור ניטרלי?</label><input class="num" id="q6a" inputmode="numeric" data-ans="9"></div>
+        <div class="field"><label for="q6b">ב. כמה אלקטרונים יש באטום פלואור ניטרלי?</label><input class="num" id="q6b" inputmode="numeric" data-ans="9"></div>
+        <div class="field"><label for="q6c">ג. כמה אלקטרונים יש ביון הפלואור?</label><input class="num" id="q6c" inputmode="numeric" data-ans="10"></div>
+        <div class="field"><label>ד. החלקיק שנוצר הוא:</label><div class="seg" data-ans="anion" id="q6d"><button data-v="cation">קטיון (חיובי)</button><button data-v="anion">אניון (שלילי)</button></div></div>
+        <div class="trick">באטום ניטרלי: פרוטונים = אלקטרונים = המספר האטומי. קיבל אלקטרון? מוסיפים 1 לאלקטרונים בלבד.</div>
+        <div class="row" style="justify-content:flex-start"><button class="btn primary" data-check="q6">בדיקה</button><button class="link" data-show="a6">הצג פתרון</button></div>
+        <div class="answer" id="a6" hidden>יש 9 פרוטונים (כמו המספר האטומי) ו-9 אלקטרונים באטום הניטרלי. אחרי שקיבל אלקטרון יש לו 10 אלקטרונים מול 9 פרוטונים: עודף של אלקטרון אחד, ולכן הוא אניון במטען <span class="f">−1</span>.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary><h3>מיון חומרים</h3><span>יסוד, תרכובת, תערובת</span></summary>
+      <div class="exbody">
+        <p style="margin:0">בחרו לכל חומר את הקבוצה הנכונה:</p>
+        <div id="sortList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="row" style="justify-content:flex-start"><button class="btn primary" data-check="q7">בדיקה</button><button class="link" data-show="a7">הצג פתרון</button></div>
+        <div class="answer" id="a7" hidden>יסוד: גז חנקן <span class="f">N<sub>2</sub></span>. תרכובת מולקולרית: סוכר <span class="f">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></span>. תרכובת יונית: מלח בישול <span class="f">NaCl</span>. תערובת: מי ים.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary><h3>טבלת יונים</h3><span>השלמת חסר</span></summary>
+      <div class="exbody">
+        <div class="tablewrap"><table class="ions">
+          <thead><tr><th>שם החלקיק</th><th>סמל</th><th>מספר אטומי</th><th>פרוטונים (p<sup>+</sup>)</th><th>אלקטרונים (e<sup>−</sup>)</th><th>מטען</th></tr></thead>
+          <tbody>
+            <tr><td>אטום אלומיניום</td><td><span class="f">Al</span></td><td>13</td><td>13</td><td>13</td><td>0</td></tr>
+            <tr><td>יון אלומיניום</td><td><span class="f">Al<sup>3+</sup></span></td><td>13</td><td>13</td><td><input class="num" id="q8a" inputmode="numeric" data-ans="10" aria-label="אלקטרונים ביון אלומיניום"></td><td><input class="num" id="q8b" data-ans="+3" aria-label="מטען יון אלומיניום" placeholder="+?"></td></tr>
+            <tr><td>אטום חמצן</td><td><span class="f">O</span></td><td>8</td><td><input class="num" id="q8c" inputmode="numeric" data-ans="8" aria-label="פרוטונים באטום חמצן"></td><td>8</td><td>0</td></tr>
+            <tr><td>יון חמצן</td><td><span class="f">O<sup>2−</sup></span></td><td>8</td><td>8</td><td><input class="num" id="q8d" inputmode="numeric" data-ans="10" aria-label="אלקטרונים ביון חמצן"></td><td><input class="num" id="q8e" data-ans="-2" aria-label="מטען יון חמצן" placeholder="−?"></td></tr>
+          </tbody>
+        </table></div>
+        <div class="trick">מטען = פרוטונים פחות אלקטרונים. למשל ביון אלומיניום: 13 − 10 = <span class="f">+3</span>.</div>
+        <p class="note" style="text-align:right">במטען כתבו סימן ומספר, למשל <span class="f">+2</span> או <span class="f">-1</span>.</p>
+        <div class="row" style="justify-content:flex-start"><button class="btn primary" data-check="q8">בדיקה</button><button class="link" data-show="a8">הצג פתרון</button></div>
+        <div class="answer" id="a8" hidden>יון אלומיניום: 10 אלקטרונים (איבד 3 מתוך 13), מטען <span class="f">+3</span>. אטום חמצן: 8 פרוטונים, כי מספר הפרוטונים תמיד שווה למספר האטומי. יון חמצן: 10 אלקטרונים (קיבל 2), מטען <span class="f">−2</span>.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary><h3>מי צודק?</h3><span>יון חיובי מול שלילי</span></summary>
+      <div class="exbody">
+        <p style="margin:0"><b>אסף:</b> "כאשר אטום מאבד אלקטרונים הוא הופך ליון שלילי, כי הוא מוותר על חלק מהמינוסים שלו."</p>
+        <p style="margin:0"><b>נועה:</b> "אסף טועה. אטום שמאבד אלקטרונים הופך ליון חיובי, ואטום שמקבל אלקטרונים הופך ליון שלילי."</p>
+        <div class="seg" id="q9" data-ans="noa"><button data-v="asaf">אסף צודק</button><button data-v="noa">נועה צודקת</button></div>
+        <div class="row" style="justify-content:flex-start"><button class="btn primary" data-check="q9">בדיקה</button><button class="link" data-show="a9">הצג הסבר</button></div>
+        <div class="answer" id="a9" hidden>נועה צודקת. באטום ניטרלי מספר הפרוטונים (+) שווה למספר האלקטרונים (−). כשאטום מאבד אלקטרונים, נשארים יותר פרוטונים, ולכן הוא יון חיובי. כשהוא מקבל אלקטרונים יש עודף אלקטרונים, ולכן הוא יון שלילי.</div>
+      </div>
+    </details>
+
+    <div class="tip">
+      <h3>טיפ קטן למבחן</h3>
+      מוסיפים אלקטרונים (מינוס)? נהיים שליליים: <span class="f">F<sup>−</sup></span>, <span class="f">O<sup>2−</sup></span>.
+      מורידים אלקטרונים? נשאר עודף פרוטונים, ולכן נהיים חיוביים: <span class="f">Na<sup>+</sup></span>, <span class="f">Mg<sup>2+</sup></span>.
+    </div>
+  </section>
+
+  <!-- ION BUILDER -->
+  <section class="panel" id="p-ion" role="tabpanel" hidden>
+    <p class="sub">בחרו יסוד, הוסיפו או הורידו אלקטרונים, וראו מה קורה למטען. הפרוטונים בגרעין לא משתנים אף פעם.</p>
+    <div class="challenge" id="chal"></div>
+    <div class="chips" id="elChips"></div>
+    <div class="builder">
+      <div class="atomviz" id="atomviz"></div>
+      <div class="stats">
+        <div class="stat"><div class="k">פרוטונים</div><div class="v p" id="sP">11</div></div>
+        <div class="stat"><div class="k">אלקטרונים</div><div class="v e" id="sE">11</div></div>
+        <div class="stat"><div class="k">מטען</div><div class="v" id="sC">0</div></div>
+      </div>
+      <div class="verdict zero" id="verdict">אטום ניטרלי</div>
+      <div class="steps">
+        <button class="btn" id="eMinus">− הורדת אלקטרון</button>
+        <button class="btn" id="ePlus">+ הוספת אלקטרון</button>
+      </div>
+      <p class="note" id="elNote"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('atoms-review:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('atoms-review:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- illustrations ---------- */
+const RM=true; /* nothing moves: easier to focus */
+const sv=(inner,cls='ill')=>`<svg class="${cls}" viewBox="0 0 120 120" direction="ltr" aria-hidden="true" font-family="Rubik,sans-serif">${inner}</svg>`;
+const T=(x,y,t,size,fill='var(--on-color)')=>`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="${size}" font-weight="800" fill="${fill}">${t}</text>`;
+const P=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--plus)"/>`+(r>=6?T(x,y,'+',r*1.5):'');
+const N=(x,y,r=9,lab=false)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--neutral)"/>`+(lab?T(x,y,'0',r*1.1):'');
+const E=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--minus)"/>`+(r>=7?T(x,y,'−',r*1.5):'');
+const nuc=(cx,cy,s=1)=>[[-9,5,'n'],[2,-11,'p'],[9,4,'n'],[-6,-5,'p'],[6,-6,'n'],[0,5,'p']].map(([dx,dy,t])=>t==='p'?P(cx+dx*s,cy+dy*s,7*s):N(cx+dx*s,cy+dy*s,7*s)).join('');
+const orbitE=(rx,ry,rot,dur,start)=>`<g transform="rotate(${rot} 60 60)"><ellipse cx="60" cy="60" rx="${rx}" ry="${ry}" fill="none" stroke="var(--accent)" stroke-opacity=".45" stroke-width="2"/>`+(RM?E(60+rx,60,5):`<circle r="5" fill="var(--minus)"><animateMotion dur="${dur}s" begin="-${start}s" repeatCount="indefinite" path="M${60-rx},60 a${rx},${ry} 0 1,0 ${2*rx},0 a${rx},${ry} 0 1,0 -${2*rx},0"/></circle>`)+`</g>`;
+const arrow=(x1,y1,x2,y2,c='var(--fg)')=>{const a=Math.atan2(y2-y1,x2-x1),h=7;const p1=[x2-h*Math.cos(a-0.5),y2-h*Math.sin(a-0.5)],p2=[x2-h*Math.cos(a+0.5),y2-h*Math.sin(a+0.5)];return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><polygon points="${x2},${y2} ${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" fill="${c}"/>`};
+const ring=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--accent)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/>`;
+const glass=(fillTop)=>`<path d="M32,16 L38,106 Q38,110 42,110 L78,110 Q82,110 82,106 L88,16" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linejoin="round"/><path d="M${32+6*(fillTop-16)/94},${fillTop} L38.5,105 Q39,108.5 42,108.5 L78,108.5 Q81,108.5 81.5,105 L${88-6*(fillTop-16)/94},${fillTop}Z" fill="var(--water)"/>`;
+const ILL={
+ atom:()=>sv(orbitE(50,18,0,3,0)+orbitE(50,18,60,3.6,1.2)+orbitE(50,18,120,4.2,2.4)+nuc(60,60)),
+ nucleus:()=>sv(`<circle cx="56" cy="56" r="44" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="5"/><line x1="88" y1="88" x2="110" y2="110" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/>`+nuc(56,58,1.9)),
+ proton:()=>sv(`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--plus)" stroke-opacity=".3" stroke-width="6"/>`+P(60,60,34)),
+ neutron:()=>sv(`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--neutral)" stroke-opacity=".3" stroke-width="6"/>`+N(60,60,34,true)),
+ electron:()=>sv(ring(60,60,44)+nuc(60,60,.8)+`<g>${RM?'':'<animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="5s" repeatCount="indefinite"/>'}<path d="M60,16 A44,44 0 0,1 98,38" fill="none" stroke="var(--minus)" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>${E(104,60,12)}</g>`),
+ forces:()=>sv(T(60,10,'משיכה',11,'var(--muted)')+P(20,32,13)+E(100,32,13)+arrow(37,32,53,32)+arrow(83,32,67,32)+T(60,70,'דחייה',11,'var(--muted)')+P(20,94,13)+P(100,94,13)+arrow(53,94,38,94)+arrow(67,94,82,94)),
+ idcard:()=>sv(`<rect x="8" y="24" width="104" height="72" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><rect x="8" y="24" width="104" height="16" rx="8" fill="var(--accent)"/>`+ring(36,68,20)+nuc(36,68,.7)+T(84,62,'8',30,'var(--plus)')+T(84,84,'פרוטונים',10,'var(--muted)')),
+ pure:()=>sv(`<path d="M40,14 v34 L20,100 Q17,110 28,110 h64 Q103,110 100,100 L80,48 v-34" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linejoin="round"/><path d="M27,82 L93,82 L99,100 Q101,107 92,107 h-64 Q19,107 21,100Z" fill="var(--water)"/>`+[[36,92],[52,98],[66,90],[82,97],[46,86],[74,101]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--accent)"/>`).join('')),
+ element:()=>sv(`<rect x="10" y="10" width="100" height="100" rx="16" fill="var(--surface-2)"/>`+[[32,34],[78,30],[30,82],[72,74],[54,54]].map(([x,y],i)=>`<g transform="rotate(${i*35} ${x} ${y})"><circle cx="${x-7}" cy="${y}" r="9" fill="var(--minus)"/><circle cx="${x+7}" cy="${y}" r="9" fill="var(--minus)"/></g>`).join('')+T(90,98,'O₂',12,'var(--muted)')),
+ compound:()=>sv(`<rect x="10" y="10" width="100" height="100" rx="16" fill="var(--surface-2)"/>`+[[36,36,0],[80,50,40],[44,84,-20]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><circle cx="${x-15}" cy="${y}" r="8" fill="var(--plus)"/><circle cx="${x+15}" cy="${y}" r="8" fill="var(--plus)"/><circle cx="${x}" cy="${y}" r="10" fill="var(--neutral)"/></g>`).join('')),
+ molecular:()=>sv(`<line x1="60" y1="66" x2="28" y2="38" stroke="var(--muted)" stroke-width="6"/><line x1="60" y1="66" x2="92" y2="38" stroke="var(--muted)" stroke-width="6"/><circle cx="28" cy="38" r="16" fill="var(--surface)" stroke="var(--muted)" stroke-width="3"/>`+T(28,38,'H',15,'var(--fg)')+`<circle cx="92" cy="38" r="16" fill="var(--surface)" stroke="var(--muted)" stroke-width="3"/>`+T(92,38,'H',15,'var(--fg)')+`<circle cx="60" cy="70" r="27" fill="var(--plus)"/>`+T(60,70,'O',24)+T(60,108,'מולקולת מים',10,'var(--muted)')),
+ ionic:()=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=21+c*26,y=21+r*26;s+=(r+c)%2?`<circle cx="${x}" cy="${y}" r="12" fill="var(--cl)"/>`+T(x,y,'−',16):`<circle cx="${x}" cy="${y}" r="8" fill="var(--accent)"/>`+T(x,y,'+',12)}return sv(s)},
+ mixture:()=>sv(`<circle cx="36" cy="50" r="11" fill="var(--plus)"/><circle cx="58" cy="44" r="10" fill="var(--sand)"/><polygon points="78,36 92,60 66,58" fill="var(--good)"/><rect x="44" y="52" width="16" height="16" rx="3" fill="var(--accent)"/><circle cx="84" cy="62" r="8" fill="var(--minus)"/><path d="M12,62 h96 a48,44 0 0,1 -96,0z" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="3"/>`+T(60,84,'כל אחד נשאר',10,'var(--muted)')+T(60,96,'מה שהוא',10,'var(--muted)')),
+ homo:()=>{let d='';for(let y=44;y<104;y+=10)for(let x=44;x<78;x+=9)d+=`<circle cx="${x+(y%20?4:0)}" cy="${y}" r="1.8" fill="var(--accent)" opacity=".6"/>`;return sv(glass(36)+d)},
+ hetero:()=>{let d='';[[44,98],[52,94],[60,100],[68,95],[76,99],[48,104],[64,105],[72,104],[56,104]].forEach(([x,y])=>d+=`<circle cx="${x}" cy="${y}" r="3" fill="var(--sand-dark)"/>`);return sv(glass(36)+`<path d="M40,86 L80,86 L81.5,105 Q81,108.5 78,108.5 L42,108.5 Q39,108.5 38.5,105Z" fill="var(--sand)"/>`+d+`<circle cx="52" cy="60" r="3" fill="var(--sand-dark)"/><circle cx="68" cy="70" r="2.5" fill="var(--sand-dark)"/>`)},
+ ion:()=>sv(ring(48,66,30)+nuc(48,66,.8)+E(48,36,5)+E(22,80,5)+E(70,86,5)+arrow(74,48,96,28,'var(--minus)')+E(104,20,7)+arrow(108,102,86,90,'var(--minus)')+E(112,108,7)),
+ lock:()=>sv(ring(60,72,36)+nuc(60,72,1.2)+`<path d="M50,30 v-8 a10,10 0 0,1 20,0 v8" fill="none" stroke="var(--accent)" stroke-width="5"/><rect x="42" y="28" width="36" height="26" rx="5" fill="var(--accent)"/><circle cx="60" cy="40" r="4" fill="var(--on-color)"/>`+E(24,72,6)+E(96,72,6)+E(60,108,6)),
+ cation:()=>sv(ring(50,66,30)+nuc(50,66,.8)+E(50,36,5)+E(22,76,5)+E(74,82,5)+arrow(76,46,98,26,'var(--minus)')+E(106,18,7)+`<circle cx="22" cy="22" r="15" fill="var(--plus)"/>`+T(22,22,'+',22)),
+ anion:()=>sv(ring(50,66,30)+nuc(50,66,.8)+E(50,36,5)+E(22,76,5)+E(74,82,5)+E(106,18,7)+arrow(100,26,80,44,'var(--minus)')+`<circle cx="22" cy="22" r="15" fill="var(--minus)"/>`+T(22,22,'−',22)),
+ sugar:()=>sv(`<g stroke="var(--muted)" stroke-width="3" stroke-linejoin="round">${[[22,58],[62,58],[42,26]].map(([x,y])=>`<path d="M${x},${y+12} l18,-10 l18,10 v22 l-18,10 l-18,-10z" fill="var(--surface)"/><path d="M${x},${y+12} l18,10 l18,-10 M${x+18},${y+22} v22" fill="none"/>`).join('')}</g>`),
+ sea:()=>sv(`<circle cx="88" cy="30" r="14" fill="var(--sand)"/><path d="M0,60 q15,-12 30,0 t30,0 t30,0 t30,0 v60 h-120z" fill="var(--water)"/><path d="M0,80 q15,-12 30,0 t30,0 t30,0 t30,0" fill="none" stroke="var(--minus)" stroke-width="3" opacity=".6"/>`),
+ n2:()=>sv(`<circle cx="44" cy="60" r="24" fill="var(--minus)"/><circle cx="76" cy="60" r="24" fill="var(--minus)"/>`+T(44,60,'N',22)+T(76,60,'N',22)),
+ salt:()=>sv(`<path d="M38,40 h44 l6,64 q0,6 -6,6 h-44 q-6,0 -6,-6z" fill="var(--surface)" stroke="var(--muted)" stroke-width="3"/><path d="M40,40 q0,-22 20,-22 q20,0 20,22z" fill="var(--neutral)"/>`+[[52,28],[60,24],[68,28]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="var(--surface)"/>`).join('')+T(60,76,'NaCl',13,'var(--fg)')),
+ star:()=>`<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="currentColor"/></svg>`
+};
+const CARD_ILL=['atom','nucleus','proton','neutron','electron','forces','idcard','pure','element','compound','molecular','ionic','mixture','homo','hetero','ion','lock','cation','anion'];
+const Q_ILL=['neutron','idcard','molecular','cation','ionic','electron','lock','homo','element','forces'];
+
+/* ---------- points & confetti ---------- */
+let pts=store.get('pts',0);const awarded=new Set(store.get('awarded',[]));
+const LEVELS=[[0,'התחלה טובה'],[40,'צוות מחקר'],[100,'אלופי המעבדה'],[180,'מומחי אטומים']];
+function level(){let l=LEVELS[0][1];LEVELS.forEach(([m,n])=>{if(pts>=m)l=n});return l}
+function updatePts(){const el=document.getElementById('pts');if(el)el.innerHTML=`${ILL.star()}<span><b>${pts}</b> נקודות · ${level()}</span>`}
+function award(key,n){if(awarded.has(key))return;awarded.add(key);pts+=n;store.set('pts',pts);store.set('awarded',[...awarded]);updatePts();const b=document.getElementById('pts');if(b){const f=document.createElement('span');f.className='plus-pop';f.textContent='+'+n;b.appendChild(f);setTimeout(()=>f.remove(),1100)}}
+function confetti(){if(RM)return;const cv=document.createElement('canvas');cv.className='confetti';document.body.appendChild(cv);const ctx=cv.getContext('2d');const W=cv.width=innerWidth,H=cv.height=innerHeight;const cs=getComputedStyle(document.documentElement);const cols=['--accent','--plus','--minus','--good','--sand'].map(v=>cs.getPropertyValue(v).trim());const ps=Array.from({length:130},()=>({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:Math.random()*6+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));let t=0;(function f(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.15;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(++t<110)requestAnimationFrame(f);else cv.remove()})()}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tab')];
+function openTab(id){tabs.forEach(t=>{const on=t.dataset.panel===id;t.setAttribute('aria-selected',on);$(t.dataset.panel).hidden=!on});store.set('tab',id)}
+tabs.forEach(t=>t.addEventListener('click',()=>openTab(t.dataset.panel)));
+const savedTab=store.get('tab','p-cards'); if($(savedTab)) openTab(savedTab);
+
+/* ---------- flashcards ---------- */
+const F=s=>`<span class="f">${s}</span>`;
+const CARDS=[
+ ['atom','אטום','<b>אבן הבניין</b> הבסיסית של כל החומרים בעולם.','כמו לבני לגו: מכל החלקים הקטנים בונים את כל מה שיש בעולם.'],
+ ['atom','גרעין האטום','נמצא <b>במרכז</b> האטום. קטן מאוד, אבל מכיל <b>כמעט את כל המסה</b> של האטום. מורכב מ<b>פרוטונים</b> ו<b>ניוטרונים</b>.','הגרעין הוא "הלב הכבד" של האטום: קטן, אבל כל המשקל אצלו.'],
+ ['atom',`פרוטון ${F('p<sup>+</sup>')}`,'חלקיק שנמצא <b>בגרעין</b> האטום. מטען חשמלי <b>חיובי</b>.','<b>P</b>roton = <b>P</b>ositive. <b>פ</b>רוטון = <b>פ</b>לוס, שניהם מתחילים בפ\'.'],
+ ['atom',`ניוטרון ${F('n<sup>0</sup>')}`,'חלקיק שנמצא <b>בגרעין</b> האטום. <b>אין לו מטען</b> חשמלי, הוא ניטרלי.','<b>N</b>eutron = <b>N</b>eutral. ניוטרון = ניטרלי.'],
+ ['atom',`אלקטרון ${F('e<sup>−</sup>')}`,'חלקיק קטן מאוד שנע במהירות עצומה <b>מחוץ לגרעין</b>, בענן האלקטרונים. מטען חשמלי <b>שלילי</b>.','האלקטרונים "מסתובבים בחוץ" ולכן הם היחידים שיכולים לעבור מאטום לאטום.'],
+ ['atom','כוחות משיכה ודחייה','בין מטענים <b>מנוגדים</b> (חיובי ושלילי) פועל כוח <b>משיכה</b>, והוא מחזיק את האלקטרונים סביב הגרעין. בין מטענים <b>זהים</b> פועל כוח <b>דחייה</b>.','כמו מגנטים: הפוכים נמשכים, דומים נדחים.'],
+ ['atom','המספר האטומי','"<b>תעודת הזהות</b>" של האטום: <b>מספר הפרוטונים</b> בגרעין. באטום ניטרלי הוא שווה גם למספר האלקטרונים.','מספר אטומי = מספר פרוטונים. באטום ניטרלי: פרוטונים = אלקטרונים.'],
+ ['matter','חומר טהור','חומר בעל <b>הרכב אחיד וקבוע</b> ותכונות קבועות, כמו נקודת רתיחה וצבע. מתחלק ל<b>יסודות</b> ול<b>תרכובות</b>.','טהור = "רק דבר אחד". יש שני סוגים: יסוד או תרכובת.'],
+ ['matter','יסוד',`חומר שבנוי מ<b>סוג אחד בלבד</b> של אטומים. למשל: חמצן ${F('O<sub>2</sub>')}, זהב ${F('Au')}, נתרן ${F('Na')}.`,`יסוד = סמל אחד בלבד. גם ${F('O<sub>2</sub>')} הוא יסוד, כי יש בו רק חמצן.`],
+ ['matter','תרכובת','חומר טהור שמורכב מ<b>שני סוגי אטומים שונים או יותר</b>, הקשורים זה לזה ב<b>קשר כימי</b>.','תרכובת = "מורכבת" מכמה סוגים שונים של אטומים, שנקשרו יחד.'],
+ ['matter','תרכובת מולקולרית',`חיבור של <b>אל-מתכות בלבד</b> (צד ימין של הטבלה המחזורית ומימן). בנויה מיחידות עצמאיות שנקראות <b>מולקולות</b>, כמו מים ${F('H<sub>2</sub>O')} ופחמן דו-חמצני ${F('CO<sub>2</sub>')}. <b>לא מוליכה</b> חשמל.`,'אל-מתכת + אל-מתכת = מולקולה. אין מתכת? אין חשמל.'],
+ ['matter','תרכובת יונית (מלחים)','שילוב של <b>מתכת ואל-מתכת</b>, המוחזקות יחד ב<b>סריג יוני</b> עצום של מטענים. <b>מוליכה חשמל</b> במצב נוזל או בתמיסה מימית.',`מתכת + אל-מתכת = מלח, כמו מלח בישול ${F('NaCl')}. מלח במים מוליך חשמל.`],
+ ['matter','תערובת','כמה חומרים יחד ש<b>לא נקשרו בקשר כימי</b>. כל חומר <b>שומר על התכונות שלו</b>, ואפשר להפריד ביניהם ב<b>אמצעים פיזיים</b>. למשל: סלט פירות, אוויר, מי ברז, מים ושמן.','תערובת = סלט פירות: כל פרי נשאר מה שהוא, ואפשר להוציא אותו.'],
+ ['matter','תערובת הומוגנית (תמיסה)','תערובת <b>אחידה לגמרי</b>, שבה <b>אי אפשר להבחין</b> בעין בין החומרים. למשל: מים ומלח מומס.','הומו = "אותו דבר". כל התערובת נראית אותו הדבר.'],
+ ['matter','תערובת הטרוגנית','תערובת <b>לא אחידה</b>, שבה <b>רואים היטב</b> את החומרים השונים. למשל: מים וחול, מים ובוץ.','הטרו = "שונה". רואים חלקים שונים בעין.'],
+ ['ions','יון','אטום (או קבוצת אטומים) ש<b>קיבל או איבד אלקטרונים</b>, ולכן יש לו מטען חשמלי. מספר הפרוטונים <b>שונה</b> ממספר האלקטרונים.','יון = אטום שהאלקטרונים שלו "לא מאוזנים" מול הפרוטונים.'],
+ ['ions','מה משתנה כשנוצר יון?','<b>רק האלקטרונים</b> זזים (נמסרים או נקלטים). הפרוטונים שבגרעין <b>לעולם לא משתנים!</b>','הגרעין "נעול". אם בשאלה משנים פרוטונים, זו תשובה לא נכונה.'],
+ ['ions','יון חיובי (קטיון)',`אטום, בדרך כלל <b>מתכת</b>, ש<b>איבד</b> אלקטרונים. יש לו פחות אלקטרונים מפרוטונים, ולכן מטען <b>חיובי</b>. למשל: ${F('Na<sup>+</sup>')}, ${F('Mg<sup>2+</sup>')}, ${F('Al<sup>3+</sup>')}.`,'מאבדים מינוס ← נשאר פלוס. ב-ca<b>t</b>ion יש <b>t</b> שנראית כמו <b>+</b>.'],
+ ['ions','יון שלילי (אניון)',`אטום, בדרך כלל <b>אל-מתכת</b>, ש<b>קיבל</b> אלקטרונים. יש לו עודף אלקטרונים, ולכן מטען <b>שלילי</b>. למשל: ${F('Cl<sup>−</sup>')}, ${F('O<sup>2−</sup>')}, ${F('N<sup>3−</sup>')}.`,'מקבלים מינוס ← נהיים מינוס. <b>A</b>nion = <b>A N</b>egative <b>ION</b>.']
+];
+const TOPICS={all:'הכול',atom:'מבנה האטום',matter:'סוגי חומרים',ions:'יונים'};
+let topic='all', order=[], idx=0, onlyUnknown=false;
+let known=new Set(store.get('known',[]));
+const chipWrap=$('topicChips');
+Object.entries(TOPICS).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=v;b.dataset.k=k;b.setAttribute('aria-pressed',k===topic);b.onclick=()=>{topic=k;[...chipWrap.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));build(false)};chipWrap.appendChild(b)});
+function build(shuffle){
+  order=CARDS.map((c,i)=>i).filter(i=>(topic==='all'||CARDS[i][0]===topic)&&(!onlyUnknown||!known.has(i)));
+  if(!order.length){onlyUnknown=false;$('onlyUnknown').textContent='רק מה שעוד לא ידעתי';order=CARDS.map((c,i)=>i).filter(i=>topic==='all'||CARDS[i][0]===topic)}
+  if(shuffle){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
+  idx=0;render();
+}
+function render(){
+  const card=$('card');card.classList.remove('flipped');
+  const i=order[idx],c=CARDS[i];
+  (()=>{ $('fTopic').textContent=$('bTopic').textContent=TOPICS[c[0]];$('fTerm').innerHTML=c[1];$('fPic').innerHTML=ILL[CARD_ILL[i]]();$('bDef').innerHTML=`<div>${c[2]}</div>`+(c[3]?`<div class="trick">${c[3]}</div>`:'');$('fKnown').hidden=!known.has(i)})();
+  $('cardPos').textContent=`${idx+1} / ${order.length}`;
+  const pool=CARDS.map((c,i)=>i).filter(i=>topic==='all'||CARDS[i][0]===topic);
+  const k=pool.filter(i=>known.has(i)).length;
+  $('knownBar').style.width=(k/pool.length*100)+'%';$('knownTxt').textContent=`${k}/${pool.length} ידעתי`;
+}
+function step(d){idx=(idx+d+order.length)%order.length;render()}
+$('card').addEventListener('click',()=>$('card').classList.toggle('flipped'));
+$('card').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('card').classList.toggle('flipped')}});
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('know').onclick=()=>{known.add(order[idx]);store.set('known',[...known]);award('card'+order[idx],5);if(known.size===CARDS.length&&!awarded.has('allcards')){award('allcards',10);confetti()}step(1)};
+$('notYet').onclick=()=>{known.delete(order[idx]);store.set('known',[...known]);step(1)};
+$('shuffle').onclick=()=>build(true);
+$('onlyUnknown').onclick=()=>{onlyUnknown=!onlyUnknown;$('onlyUnknown').textContent=onlyUnknown?'הצג את כל הכרטיסיות':'רק מה שעוד לא ידעתי';build(false)};
+$('resetCards').onclick=()=>{known.clear();store.set('known',[]);onlyUnknown=false;$('onlyUnknown').textContent='רק מה שעוד לא ידעתי';build(false)};
+let sx=null;$('card').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('card').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){e.preventDefault();step(dx>0?1:-1)}sx=null});
+build(false);
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['מהו המטען החשמלי של הניוטרון, הנמצא בגרעין האטום?',['מטען חיובי','מטען שלילי','אין לו מטען חשמלי (ניטרלי)','מטען משתנה לפי סוג האטום'],2,'הניוטרון חסר מטען חשמלי, הוא ניטרלי.'],
+ [`המספר האטומי של החמצן (${F('O')}) הוא 8. מה זה אומר?`,['יש לו 8 ניוטרונים בגרעין','יש לו 8 פרוטונים בגרעין האטום','יש לו בסך הכול 8 אלקטרונים ופרוטונים יחד','הוא שוקל 8 גרם למול'],1,'המספר האטומי הוא מספר הפרוטונים בגרעין.'],
+ ['איזו מהתרכובות הבאות היא תרכובת מולקולרית?',[F('NaCl'),F('H<sub>2</sub>O'),F('MgCl<sub>2</sub>'),F('NaBr')],1,`מים ${F('H<sub>2</sub>O')} בנויים ממימן וחמצן, ששניהם אל-מתכות, ולכן זו תרכובת מולקולרית. השאר הם מתכת + אל-מתכת.`],
+ [`אטום מגנזיום (${F('Mg')}) איבד שני אלקטרונים. מה נכון לגבי החלקיק שנוצר?`,['נוצר יון שלילי, אניון','נוצר יון חיובי במטען +2','האטום הפך ליסוד ניטרלי לגמרי','מספר הפרוטונים שלו ירד בשניים'],1,'איבוד שני אלקטרונים משאיר עודף של שני פרוטונים, ולכן נוצר קטיון במטען +2.'],
+ [`מה מאפיין תרכובת יונית כמו מלח בישול (${F('NaCl')}) במצב נוזל או בתמיסה מימית?`,['היא לא מוליכה חשמל בכלל','היא מוליכה זרם חשמלי','היא הופכת לתערובת הטרוגנית','היא מתפרקת למולקולות ללא מטען'],1,'תרכובת יונית מוליכה חשמל כשהיא נוזלית או מומסת במים.'],
+ ['מהו המטען החשמלי של האלקטרון?',['חיובי','שלילי','ניטרלי','תלוי במיקום שלו באטום'],1,'לאלקטרון מטען שלילי, ולפרוטון מטען חיובי.'],
+ ['מה לעולם לא משתנה כשאטום הופך ליון?',['מספר האלקטרונים','המטען החשמלי','מספר הפרוטונים בגרעין','מספר החלקיקים הטעונים'],2,'ביצירת יון רק האלקטרונים זזים. הפרוטונים שבגרעין נשארים כמו שהם.'],
+ ['מלח שמומס לגמרי במים הוא דוגמה ל:',['יסוד','תרכובת יונית טהורה','תערובת הומוגנית (תמיסה)','תערובת הטרוגנית'],2,'התערובת אחידה לגמרי ואי אפשר להבחין בעין בין המלח למים, ולכן זו תערובת הומוגנית.'],
+ ['איזה מהבאים הוא יסוד?',[F('H<sub>2</sub>O'),'מי ברז',F('Au'),F('CO<sub>2</sub>')],2,`זהב ${F('Au')} בנוי מסוג אחד בלבד של אטומים.`],
+ ['כוח משיכה פועל בין:',['שני פרוטונים','שני אלקטרונים','פרוטון לאלקטרון','ניוטרון לאלקטרון'],2,'כוח משיכה פועל בין מטענים מנוגדים: הפרוטון חיובי והאלקטרון שלילי. בין מטענים זהים יש דחייה.']
+];
+let qi=0,qs=0,answered=false,ql=Q.map((_,i)=>i),began=Date.now();
+function qStart(list){ql=list;qi=0;qs=0;began=Date.now();qRender()}
+/* Practice only one topic of the quiz. */
+function goSkill(s){openTab('p-quiz');qStart(Q.map((_,i)=>i).filter(i=>TRACK_DATA.items['q'+i].s===s))}
+function qRender(){
+  const box=$('qbox');
+  $('qBar').style.width=(qi/ql.length*100)+'%';$('qScore').textContent=`${qs} נכונות`;
+  if(qi>=ql.length){
+    $('qPos').textContent='סיום';
+    
+    const msg=qs===ql.length?'מושלם! מוכנים למבחן.':qs>=ql.length*.7?'יפה מאוד! כדאי לעבור שוב על הטעויות.':'כדאי לחזור לכרטיסיות ולנסות שוב.';
+    box.innerHTML=`<div class="score">${qs}/${ql.length}</div><p style="text-align:center;margin:0;font-weight:600">${msg}</p><button class="btn primary" id="qRestart">מבחן חדש</button>`;
+    $('qRestart').onclick=()=>qStart(Q.map((_,i)=>i));window.Recap&&Recap.show(box,{title:'מבחן',since:began,goSkill});return;
+  }
+  const [t,opts,ans,ex]=Q[ql[qi]];answered=false;
+  $('qPos').textContent=`שאלה ${qi+1} מתוך ${ql.length}`;
+  box.innerHTML=`<div class="qnum">שאלה ${qi+1}</div><div class="qhead"><div class="qtext">${t}</div><div class="qpic">${ILL[Q_ILL[ql[qi]]]()}</div></div><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'אבגד'[i]}.</b><span>${o}</span></button>`).join('')}</div><div id="qEx"></div>${qi?'<button class="btn recap-end" id="qStop">סיימתי להיום</button>':''}`;
+  if(qi)$('qStop').onclick=()=>{ql=ql.slice(0,qi);qRender()};
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(answered)return;answered=true;const i=+b.dataset.i,ok=i===ans;window.Track&&Track.answer('q'+ql[qi],ok);if(ok){qs++;award('q'+ql[qi],10)}
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===ans)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    $('qEx').innerHTML=`<div class="explain ${ok?'ok':'no'}"><strong>${ok?['נכון!','מעולה!','בול!','כל הכבוד!'][qi%4]+' +10':'לא נורא, עכשיו יודעים.'}</strong>${ex}</div><div style="margin-top:12px"><button class="btn primary" id="qNext" style="width:100%">${qi===ql.length-1?'לתוצאה':'לשאלה הבאה'}</button></div>`;
+    $('qScore').textContent=`${qs} נכונות`;
+    $('qNext').onclick=()=>{qi++;qRender()};
+  });
+}
+qRender();
+
+/* ---------- practice ---------- */
+document.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{seg.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('right','wrong')})})));
+const SORT=[['סוכר',F('C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>'),'mol','sugar'],['מי ים','','mix','sea'],['גז חנקן',F('N<sub>2</sub>'),'el','n2'],['מלח בישול',F('NaCl'),'ion','salt']];
+const CATS={el:'יסוד',mol:'תרכובת מולקולרית',ion:'תרכובת יונית',mix:'תערובת'};
+$('sortList').innerHTML=SORT.map(([n,f,a,pic],i)=>`<div class="sortitem"><div class="top">${ILL[pic]()}<span class="name">${n} ${f}</span></div><div class="seg" id="s${i}" data-ans="${a}">${Object.entries(CATS).map(([k,v])=>`<button data-v="${k}">${v}</button>`).join('')}</div></div>`).join('');
+$('sortList').querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{seg.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('right','wrong')})})));
+const norm=v=>v.replace(/[−–]/g,'-').replace(/\s/g,'').replace(/^(\d)/,'+$1').replace(/^\+?(\d+)([+-])$/,'$2$1');
+function checkInput(el){const v=el.value.trim();el.classList.remove('right','wrong');if(!v)return false;const a=el.dataset.ans;const ok=a.match(/^[+-]/)?norm(v)===a:v===a;el.classList.add(ok?'right':'wrong');return ok}
+function checkSeg(seg){const sel=seg.querySelector('[aria-pressed="true"]');seg.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));if(!sel)return false;const ok=sel.dataset.v===seg.dataset.ans;sel.classList.add(ok?'right':'wrong');return ok}
+const all=a=>a.reduce((x,y)=>x&&y,true);
+const checks={
+  q6:()=>all([...['q6a','q6b','q6c'].map(id=>checkInput($(id))),checkSeg($('q6d'))]),
+  q7:()=>all(SORT.map((s,i)=>checkSeg($('s'+i)))),
+  q8:()=>all(['q8a','q8b','q8c','q8d','q8e'].map(id=>checkInput($(id)))),
+  q9:()=>{const ok=checkSeg($('q9'));$('a9').hidden=false;return ok}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{const k=b.dataset.check,ok=checks[k]();let m=b.parentNode.querySelector('.cheer');if(!m){m=document.createElement('span');m.className='cheer';b.parentNode.appendChild(m)}m.textContent=ok?'הכול נכון! +15':'יש עוד מה לתקן. נסו שוב';m.style.color=ok?'var(--good)':'var(--bad)';if(ok&&!awarded.has(k)){award(k,15);confetti()}});
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const a=$(b.dataset.show);a.hidden=!a.hidden});
+
+/* ---------- ion builder ---------- */
+const EL=[['Na','נתרן',11,'מתכת','נוטה לאבד אלקטרון אחד והופך ל-⁦Na⁺⁩'],['Mg','מגנזיום',12,'מתכת','נוטה לאבד 2 אלקטרונים והופך ל-⁦Mg²⁺⁩'],['Al','אלומיניום',13,'מתכת','נוטה לאבד 3 אלקטרונים והופך ל-⁦Al³⁺⁩'],['N','חנקן',7,'אל-מתכת','נוטה לקבל 3 אלקטרונים והופך ל-⁦N³⁻⁩'],['O','חמצן',8,'אל-מתכת','נוטה לקבל 2 אלקטרונים והופך ל-⁦O²⁻⁩'],['F','פלואור',9,'אל-מתכת','נוטה לקבל אלקטרון אחד והופך ל-⁦F⁻⁩'],['Cl','כלור',17,'אל-מתכת','נוטה לקבל אלקטרון אחד והופך ל-⁦Cl⁻⁩']];
+let el=EL[0],eCount=el[2];
+const elChips=$('elChips');
+EL.forEach(e=>{const b=document.createElement('button');b.className='chip';b.innerHTML=`${e[1]} <span class="f">${e[0]}</span>`;b.setAttribute('aria-pressed',e===el);b.onclick=()=>{el=e;eCount=e[2];[...elChips.children].forEach((c,i)=>c.setAttribute('aria-pressed',EL[i]===e));ionRender()};elChips.appendChild(b)});
+const sup=n=>{const m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(n).split('').map(c=>m[c]).join('')};
+function ionRender(){
+  const p=el[2],e=eCount,c=p-e;
+  $('sP').textContent=p;$('sE').textContent=e;$('sC').textContent=c>0?'+'+c:c<0?'−'+(-c):'0';
+  const v=$('verdict');
+  const sym=el[0]+(c===0?'':(Math.abs(c)===1?'':sup(Math.abs(c)))+(c>0?'⁺':'⁻'));
+  if(c===0){v.className='verdict zero';v.textContent=`אטום ${el[1]} ניטרלי (${el[0]})`}
+  else if(c>0){v.className='verdict pos';v.innerHTML=`יון חיובי (קטיון) <span class="f">${sym}</span>`}
+  else{v.className='verdict neg';v.innerHTML=`יון שלילי (אניון) <span class="f">${sym}</span>`}
+  $('elNote').textContent=`${el[1]} (${el[3]}), מספר אטומי ${p}. ${el[4]}.`;
+  $('eMinus').disabled=e<=0;$('ePlus').disabled=e>=p+4;
+  // draw: shells 2,8,8,...
+  const shells=[];let left=e;[2,8,8,18].forEach(cap=>{if(left>0){const n=Math.min(cap,left);shells.push(n);left-=n}});
+  const R=[46,76,106,130];const cs=getComputedStyle(document.documentElement);
+  let s=`<svg viewBox="-150 -150 300 300" direction="ltr" role="img" aria-label="מודל האטום">`;
+  R.slice(0,Math.max(shells.length,1)).forEach(r=>s+=`<circle r="${r}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>`);
+  s+=`<circle r="28" fill="var(--plus-soft)" stroke="var(--plus)" stroke-width="2"/><text y="-2" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="18" fill="var(--plus)" direction="ltr">${p}p⁺</text><text y="16" text-anchor="middle" font-family="Assistant,sans-serif" font-size="11" fill="var(--muted)">${el[0]}</text>`;
+  shells.forEach((n,si)=>{for(let k=0;k<n;k++){const a=(k/n)*Math.PI*2-Math.PI/2+si*.35;s+=`<circle cx="${(R[si]*Math.cos(a)).toFixed(1)}" cy="${(R[si]*Math.sin(a)).toFixed(1)}" r="7" fill="var(--minus)"/>`}});
+  s+='</svg>';$('atomviz').innerHTML=s;
+}
+function fly(dir){if(RM)return;const d=document.createElement('div');d.className='fly '+dir;$('atomviz').appendChild(d);setTimeout(()=>d.remove(),850)}
+$('eMinus').onclick=()=>{if(eCount>0){eCount--;fly('out');ionRender();chalCheck()}};
+$('ePlus').onclick=()=>{eCount++;fly('in');ionRender();chalCheck()};
+const CHAL=[['Mg','מגנזיום','Mg²⁺',10],['O','חמצן','O²⁻',10],['Na','נתרן','Na⁺',10],['F','פלואור','F⁻',10],['Al','אלומיניום','Al³⁺',10],['N','חנקן','N³⁻',10]];
+let ci=store.get('chal',0)%CHAL.length;
+function chalRender(done){const [sym,name,ion]=CHAL[ci];const box=$('chal');box.className='challenge'+(done?' done':'');
+ box.innerHTML=done?`<span class="lbl">אתגר ${ci+1} מתוך ${CHAL.length} · הצלחת!</span><span class="goal">יצרת את היון <span class="f">${ion}</span>. כל הכבוד!</span><button class="btn primary" id="chalNext">לאתגר הבא</button>`
+ :`<span class="lbl">אתגר ${ci+1} מתוך ${CHAL.length}</span><span class="goal">הפכו את ה${name} ליון <span class="f">${ion}</span></span><span class="note" style="text-align:right">רמז: בחרו ${name} למטה, ואז הוסיפו או הורידו אלקטרונים.</span>`;
+ if(done)$('chalNext').onclick=()=>{ci=(ci+1)%CHAL.length;store.set('chal',ci);chalRender(false)}}
+function chalCheck(){const [sym,,,target]=CHAL[ci];if(el[0]===sym&&eCount===target&&!$('chal').classList.contains('done')){award('chal'+ci,10);confetti();chalRender(true)}}
+ionRender();chalRender(false);
+$('heroArt').innerHTML=ILL.atom();updatePts();
+{const m=location.hash.match(/^#skill=(\w+)$/);if(m)goSkill(m[1])}
+})();
+</script>
+</body>
+</html>

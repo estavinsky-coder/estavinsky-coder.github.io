@@ -51,7 +51,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 .pick{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .pick button,.pick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:156px;padding:14px 10px;border:0;background:var(--n);color:var(--note-ink);font-size:23px;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;box-shadow:0 8px 12px -6px #0b143f55}
 .pick button:hover,.pick a:hover,.page:hover{outline:3px solid var(--ink)}
-.pick b{font-size:70px;line-height:1}
+.pick.many{gap:12px}.pick.many button{min-height:76px;padding:8px;font-size:24px}
 .pick svg{width:64px;height:64px}
 .ic{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .list{display:grid;gap:14px}
@@ -60,8 +60,6 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 .item a:first-child::after{content:"";position:absolute;inset:0}
 .item:hover{border-color:var(--ink)}
 .item small{font-size:17px;color:var(--mute)}
-.wide{display:flex;align-items:center;gap:14px;min-height:76px;margin:0 0 18px;padding:12px 16px;background:#fff0a3;color:var(--note-ink);font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 8px 12px -6px #0b143f55}
-.wide svg{width:44px;height:44px;flex:none}
 .msg{padding:36px 0;text-align:center}
 .msg button{display:block;min-height:52px;margin:14px auto 0;padding:0 22px;border:0;background:var(--blue-n);color:var(--note-ink);font-weight:700}
 @media(max-width:699px){.bar{flex-wrap:wrap}#small{order:-1;flex:1 0 100%}}
@@ -71,7 +69,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 [data-easy] body{background:var(--bg);letter-spacing:.03em;word-spacing:.16em;line-height:1.9}
 [data-easy] .wrap{background:none;padding-inline:20px}
 [data-easy] h1{font-size:38px}
-[data-easy] :is(.pick button,.pick a,.item a:first-child,.wide){font-size:26px;box-shadow:none}
+[data-easy] :is(.pick button,.pick a,.item a:first-child){font-size:26px;box-shadow:none}
 [data-easy] :is(.item small,.where,.tool){font-size:20px}
 </style>
 <script>try{if(localStorage.getItem("site:easy")==="1")document.documentElement.dataset.easy=""}catch{}</script>
@@ -95,13 +93,9 @@ const COLORS=["blue","pink","plum","teal","orange"];
 const FIXED={5:"pink",7:"orange",8:"teal",9:"blue"};
 /* A subject keeps its colour in every grade. */
 const SUBJECT={"מתמטיקה":"plum","מדעים":"teal","אנגלית":"orange","היסטוריה":"pink","ביולוגיה":"teal","לשון":"blue"};
-const PROGRESS=[7]; /* grades with a page that ends with a summary the child can send */
 const $=id=>document.getElementById(id),view=$("view");
 const svg=d=>`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
 const ICON={
-  kid:svg('<circle cx="32" cy="30" r="15"/><path d="M15 26q4-16 17-16t17 16M49 26h9M26 34q6 6 12 0M14 58q3-11 18-11t18 11"/>'),
-  parent:svg('<circle cx="22" cy="20" r="10"/><circle cx="46" cy="32" r="7"/><path d="M5 56q1-20 17-20 9 0 13 7M33 56q1-12 13-12t13 12"/>'),
-  progress:svg('<path d="M8 8v48h48M18 46V34M30 46V26M42 46V16"/>'),
   "מתמטיקה":svg('<path d="M8 20h20M18 10v20M38 20h18M10 40l16 16M26 40L10 56M38 48h18M47 40v.1M47 56v.1"/>'),
   "מדעים":svg('<ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="2"/>'),
   "אנגלית":svg('<path d="M6 48L17 16l11 32M10 37h14M38 16v32h9q9 0 9-9t-9-8h-9M47 31q7 0 7-8t-7-7h-9"/>'),
@@ -111,7 +105,7 @@ const ICON={
   screen:svg('<rect x="8" y="10" width="48" height="34"/><path d="M22 56h20M32 44v12M28 20v14l12-7z"/>'),
   print:svg('<path d="M18 24V8h28v16M18 46H8V24h48v22H46M18 38h28v18H18zM25 47h14"/>'),
   other:svg('<path d="M32 16q-10-8-24-6v40q14-2 24 6 10-8 24-6V10q-14-2-24 6zM32 16v40"/>')};
-let pages=[],who=null,grade=null,subject=null,kind=null;
+let pages=[],who="kid",grade=null,subject=null,kind=null;
 
 const nameOf=g=>FIXED[g]||COLORS[g%COLORS.length];
 const uniq=a=>[...new Set(a)];
@@ -129,27 +123,24 @@ function el(tag,props={},...kids){
 }
 function big(icon,text,color,onclick){
   const b=el("button",{color,onclick});b.innerHTML=icon;b.append(el("span",{textContent:text}));
-  if(text.includes("/ה"))b.ariaLabel=text.replace(/(\S+)\/ה/,"$1 או $1ה"); /* read aloud without the slash */
   return b;
 }
 /* One screen: where I am (optional), one question, and its answers. */
 function screen(question,where,...kids){
   const h=el("h1",{textContent:question,tabIndex:-1});
   view.replaceChildren(...(where?[el("p",{className:"where"},el("span",{textContent:where}))]:[]),h,...kids);
-  const first=!who;
+  const first=!grade;
   $("wrap").classList.toggle("first",first);$("big").hidden=$("hello").hidden=!first;$("small").hidden=first;$("back").hidden=first;
   hush();
 }
 const grades=()=>uniq(pages.map(p=>p.grade)).sort((a,b)=>a-b);
 function draw(){
-  if(!who)return screen("מי נכנס לאתר?","",el("div",{className:"pick"},big(ICON.kid,"תלמיד/ה","blue",()=>go("kid")),big(ICON.parent,"הורה","orange",()=>go("parent"))));
   if(!grade)return screen("באיזו כיתה לומדים?","",el("div",{className:"pick many"},...grades().map(g=>
-    el("button",{color:nameOf(g),ariaLabel:"כיתה "+NAMES[g],onclick:()=>go(who,g)},el("b",{textContent:NAMES[g]})))));
+    el("button",{color:nameOf(g),textContent:"כיתה "+NAMES[g],onclick:()=>go(who,g)}))));
   const mine=pages.filter(p=>p.grade===grade),subjects=uniq(mine.map(p=>p.subject));
   if(!subject){
-    const out=[el("div",{className:"pick"},...subjects.map(s=>big(ICON[s]||ICON.other,s,SUBJECT[s]||"blue",()=>go(who,grade,s))))];
-    if(who==="parent"&&PROGRESS.includes(grade)){const a=el("p",{className:"wide"});a.innerHTML=ICON.progress;a.append(el("span",{textContent:"רוצים לדעת איך הולך? אפשר לבקש סיכום אחרי התרגול."}));out.unshift(a)}
-    return screen(who==="parent"?"מה רוצים לראות?":"מה לומדים היום?","כיתה "+NAMES[grade],...out);
+    const out=el("div",{className:"pick"},...subjects.map(s=>big(ICON[s]||ICON.other,s,SUBJECT[s]||"blue",()=>go(who,grade,s))));
+    return screen("מה לומדים היום?","כיתה "+NAMES[grade],out);
   }
   const list=mine.filter(p=>p.subject===subject),prints=list.filter(p=>local(p.pdf)),where=`כיתה ${NAMES[grade]} · ${subject}`;
   /* Ask "screen or print" only when there is something to print. */
@@ -161,12 +152,12 @@ function draw(){
   screen(paper?"דפי תרגול להדפסה":"לומדים ומתרגלים",where,el("div",{className:"list"},...(paper?sheets:list).map(p=>
     el("div",{className:"item",color:SUBJECT[subject]||"blue"},el("a",{href:paper?p.pdf:p.url,textContent:p.title,dir:"auto"}),el("small",{textContent:paper?"דף סיכום":p.type})))));
 }
-/* Addresses: #kid, #kid/7, #kid/7/<subject>, #kid/7/<subject>/screen or /print. The old address #7 still opens grade 7. */
+/* Addresses: #kid/7, #kid/7/<subject>, #kid/7/<subject>/screen or /print. The old address #7 still opens grade 7. */
 function route(move){
   let p;try{p=location.hash.slice(1).split("/").map(decodeURIComponent)}catch{p=[]}
   if(/^\d+$/.test(p[0]))p=["kid",...p];
-  who=["kid","parent"].includes(p[0])?p[0]:null;
-  grade=who&&pages.some(x=>x.grade===+p[1])?+p[1]:null;
+  /* Links saved from the old parent entrance open the same class. */
+  grade=["kid","parent"].includes(p[0])&&pages.some(x=>x.grade===+p[1])?+p[1]:null;
   subject=grade&&pages.some(x=>x.grade===grade&&x.subject===p[2])?p[2]:null;
   kind=subject&&(p[3]==="screen"||p[3]==="print"&&pages.some(x=>x.grade===grade&&x.subject===subject&&local(x.pdf)))?p[3]:null;
   draw();
@@ -191,7 +182,7 @@ async function load(){
   }
   route();
 }
-$("back").onclick=()=>kind?go(who,grade,subject):subject?go(who,grade):grade?go(who):go();
+$("back").onclick=()=>kind?go(who,grade,subject):subject?go(who,grade):go();
 for(const id of["small","big"])$(id).onclick=e=>{e.preventDefault();go()};
 addEventListener("hashchange",()=>{if(pages.length)route(true)});
 
@@ -208,7 +199,7 @@ function voices(){$("say").hidden=!voice()}
 if(synth){voices();synth.addEventListener?.("voiceschanged",voices)}
 $("say").onclick=()=>{
   if(synth.speaking){hush();return}
-  const text=[...$("wrap").querySelectorAll(".hello:not([hidden]),.where,h1,.wide,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
+  const text=[...$("wrap").querySelectorAll(".hello:not([hidden]),.where,h1,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
   const u=new SpeechSynthesisUtterance(text);u.voice=voice();u.lang="he-IL";u.rate=.9;synth.speak(u);
 };
 load();

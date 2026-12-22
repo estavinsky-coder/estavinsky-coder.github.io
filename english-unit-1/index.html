@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English Vocabulary — Unit 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Heebo:wght@400;500;700;800&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/icon.png?v=2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -116,72 +118,14 @@ textarea{min-height:90px;resize:vertical}
 .pop{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-
-/* Blocks theme: solid pastel blocks, big modern headings, flat (no outlines, no 3D shadows) */
-:root{
-  --bg:#fbf7f2; --card:#ffffff; --ink:#2f3b35; --muted:#6c7570; --line:#ece6dc; --on:#2f3b35;
-  --accent:#2f3b35; --radius:26px;
-  --k-definition:#c9ddf6; --k-rule:#fde3b8; --k-formula:#e2d8f8; --k-example:#c8ecd8; --k-fact:#c4e9ea; --k-text:#f9d3e0;
-  --m-learn:#c9ddf6; --m-cards:#fde3b8; --m-quiz:#f9d3e0; --m-summary:#c8ecd8; --m-review:#e2d8f8;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1e1d1b; --card:#2a2926; --ink:#f1ece4; --muted:#b5afa5; --line:#3a3833; --on:#1e1d1b; --accent:#f1ece4;
-    --k-definition:#9fbbe0; --k-rule:#e8c890; --k-formula:#c1b2e6; --k-example:#9fd4b6; --k-fact:#98cfd1; --k-text:#e6aec2;
-    --m-learn:#9fbbe0; --m-cards:#e8c890; --m-quiz:#e6aec2; --m-summary:#9fd4b6; --m-review:#c1b2e6;
-  }
-}
-body{font-family:Heebo,"Segoe UI",Arial,sans-serif;background-image:none}
-b,strong,h1,h2,h3,.btn,.mission,.kind,.stat,nav button,.face,.feedback,.box .lbl{font-family:Heebo,"Segoe UI",Arial,sans-serif}
-header{background:var(--bg);backdrop-filter:none;border-bottom:none}
-h1{font-weight:800}
-.stat{font-weight:700}
-.progress{height:10px}
-.progress>div{background:var(--ink)}
-nav button{font-weight:700;border-radius:16px}
-nav button.on{background:var(--ink);color:var(--bg)}
-
-main{counter-reset:ch}
-.card{border:none;box-shadow:none;border-radius:var(--radius)}
-.chunk{counter-increment:ch;border:none;box-shadow:none;background:var(--kc);color:#24302a}
-.chunk .kind{background:rgba(255,255,255,.6);color:#24302a;font-weight:700;letter-spacing:.02em}
-.chunk .kind::before{content:counter(ch, decimal-leading-zero) " · "}
-.chunk h2{font-weight:800;font-size:1.65em;line-height:1.25;color:#1c2722}
-.chunk b{background:rgba(255,255,255,.65);color:#1c2722;font-weight:700}
-.chunk .pic{background:rgba(255,255,255,.7);border-radius:22px;padding:8px}
-.chunk .box{border:none;border-radius:20px;background:rgba(255,255,255,.62);color:#24302a}
-.chunk .box .lbl{color:#24302a;font-weight:700}
-.chunk .opt{background:rgba(255,255,255,.8);color:#24302a}
-.chunk .opt.good{background:#e3f6ea} .chunk .opt.bad{background:#fde6ea}
-.chunk .feedback span{color:#24302a}
-.chunk .btn.ghost{background:rgba(255,255,255,.7);color:#24302a}
-
-.box{border:none;border-radius:20px}
-.btn{box-shadow:none;border-radius:16px;font-weight:700}
-.btn:active{transform:scale(.97);box-shadow:none}
-.btn:not([style*="--b"]){background:var(--ink);color:var(--bg)}
-.btn[style*="var(--bad)"]{background:#f6c6cf !important;color:#5e2030}
-.btn[style*="var(--good)"]{background:#bfe8cf !important;color:#1f4a34}
-.btn.ghost{background:var(--card);border:none;box-shadow:none;color:var(--ink)}
-.opt{border:none;border-radius:18px;background:var(--card)}
-.opt.good{outline:3px solid #8fd1a9} .opt.bad{outline:3px solid #eea3b3} .opt.sel{outline:3px solid var(--ink)}
-.opt:hover:not(:disabled){outline:3px solid var(--line)}
-input.fill,textarea{border:none;background:var(--card);border-radius:18px}
-.mission{box-shadow:none;border-radius:26px;font-weight:700}
-.bubble{border:none}
-.face{background:var(--m-cards);color:#2f3b35;font-weight:700}
-.face.back{background:var(--m-summary)}
-.badge{border:none;background:var(--m-review);color:#2f3b35}
-.boss{background:var(--m-quiz);border:none;box-shadow:none;color:#2f3b35}
-.boss .opt{background:rgba(255,255,255,.8);color:#24302a}
-.bubble{font-weight:400}
-.boss .btn:not(.ghost),.chunk .btn:not(.ghost){background:#2f3b35 !important;color:#fbf7f2 !important}
-.boss .opt.good{background:#e3f6ea} .boss .opt.bad{background:#fde6ea}
 </style>
+<link rel="stylesheet" href="/theme/notebook.css">
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
 </head>
 <body>
 <header>
   <div class="hrow">
+    <a class="brand" href="/">→ יאללה לומדים</a>
     <h1 id="title" dir="auto"></h1>
     <span class="stat" id="level"></span>
     <span class="stat" id="points">⭐ 0</span>
@@ -201,6 +145,7 @@ input.fill,textarea{border:none;background:var(--card);border-radius:18px}
   <button class="btn" id="breakDone"></button>
 </div></div>
 
+<script>window.TRACK_DATA={"page": "english-unit-1", "title": "אנגלית ט׳, Unit 1", "skills": {"nouns": "שמות עצם", "verbs": "פעלים", "phrases": "צירופים עם מילות יחס, go ו-take", "adj": "שמות תואר"}, "causes": {}, "items": {"q0": {"s": "nouns"}, "q1": {"s": "nouns"}, "q3": {"s": "nouns"}, "q4": {"s": "nouns"}, "q11": {"s": "nouns"}, "q12": {"s": "nouns"}, "q14": {"s": "nouns"}, "q2": {"s": "verbs"}, "q8": {"s": "verbs"}, "q5": {"s": "phrases"}, "q6": {"s": "phrases"}, "q9": {"s": "phrases"}, "q15": {"s": "phrases"}, "q17": {"s": "phrases"}, "q7": {"s": "adj"}, "q10": {"s": "adj"}, "q13": {"s": "adj"}, "q16": {"s": "adj"}}};</script><script src="/track/recap.js"></script>
 <script id="lesson-data" type="application/json">{"title": "English Vocabulary — Unit 1", "subject": "english", "grade": "", "lang": "mixed", "adhd": false, "tone": "mature", "intro": "30 מילים מיחידה 1, מחולקות ל־5 קבוצות לפי סוג המילה. קודם לומדים קבוצה־קבוצה, אחר כך כרטיסיות ובוחן מסכם.", "chunks": [{"title": "שמות עצם: profession → prediction", "kind": "definition", "emoji": "💼", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg' font-family='Heebo,Arial,sans-serif' font-size='15' fill='#3a3550'><g stroke='#3a3550' stroke-width='3'><rect x='6' y='12' width='82' height='34' rx='10' fill='#aecbf5'/><rect x='140' y='12' width='94' height='34' rx='10' fill='#d6c2f6'/><rect x='6' y='63' width='82' height='34' rx='10' fill='#aecbf5'/><rect x='140' y='63' width='94' height='34' rx='10' fill='#d6c2f6'/><rect x='6' y='114' width='82' height='34' rx='10' fill='#aecbf5'/><rect x='140' y='114' width='94' height='34' rx='10' fill='#d6c2f6'/><path d='M94 29h38m-8-6 8 6-8 6M94 80h38m-8-6 8 6-8 6M94 131h38m-8-6 8 6-8 6' fill='none'/><\/g><g text-anchor='middle'><text x='47' y='34'>invent<\/text><text x='187' y='34'>invention<\/text><text x='47' y='85'>predict<\/text><text x='187' y='85'>prediction<\/text><text x='47' y='136'>instruct<\/text><text x='187' y='136'>instruction<\/text><text x='113' y='22' font-size='12'>+ion<\/text><text x='113' y='73' font-size='12'>+ion<\/text><text x='113' y='124' font-size='12'>+ion<\/text><\/g><\/svg>", "body": "<ul dir='ltr'><li><b>a profession<\/b> – מקצוע<\/li><li><b>concentration<\/b> – ריכוז<\/li><li><b>confirmation<\/b> – אישור<\/li><li><b>instruction<\/b> – הוראה<\/li><li><b>invention<\/b> – המצאה<\/li><li><b>prediction<\/b> – תחזית / נבואה<\/li><\/ul>", "example": "<div dir='ltr' style='text-align:left'>Teaching is a hard <b>profession<\/b>.<br>Read the <b>instructions<\/b> before you start.<br>We are waiting for <b>confirmation<\/b> of the date.<\/div>", "hook": "הסיומת <bdi dir='ltr'>-tion<\/bdi> הופכת פועל לשם עצם. אם מכירים את הפועל, מנחשים את שם העצם:<div dir='ltr' style='text-align:left'>invent → invention<br>predict → prediction<br>confirm → confirmation<br>concentrate → concentration<\/div>", "predict": {"q": "נחשו לפני שלומדים: מה פירוש <bdi dir='ltr'>a prediction<\/bdi>?", "options": ["תחזית", "הוראה", "המצאה"], "answer": 0}, "check": {"q": "The teacher gave us clear ___ for the test.", "options": ["instructions", "inventions", "predictions"], "answer": 0, "explain": "<bdi dir='ltr'>instructions<\/bdi> = הוראות. המורה נותנת הוראות למבחן."}}, {"title": "שמות עצם: factory → scenery", "kind": "fact", "emoji": "🏭", "body": "<ul dir='ltr'><li><b>a factory<\/b> – מפעל<\/li><li><b>discovery<\/b> – תגלית<\/li><li><b>industry<\/b> – תעשייה<\/li><li><b>inquiry (enquiry)<\/b> – בירור<\/li><li><b>salary<\/b> – משכורת / שכר<\/li><li><b>scenery<\/b> – נוף<\/li><\/ul>", "example": "<div dir='ltr' style='text-align:left'>My father works in a car <b>factory<\/b>.<br>The <b>scenery<\/b> in the Galilee is beautiful.<br>She asked for a higher <b>salary<\/b>.<\/div>", "hook": "<b>factory<\/b> הוא מקום אחד, <b>industry<\/b> הוא כל התחום: הרבה מפעלים יחד הם תעשייה (<bdi dir='ltr'>the car industry<\/bdi>).", "fun": "<bdi dir='ltr'>Inquiry<\/bdi> ו־<bdi dir='ltr'>Enquiry<\/bdi> הן אותה מילה. <bdi dir='ltr'>enquiry<\/bdi> נפוצה יותר באנגלית בריטית. שתי הכתיבות נכונות.", "why": "<b>invention<\/b> היא משהו חדש שאדם יצר (הטלפון). <b>discovery<\/b> היא משהו שכבר היה קיים, ומישהו מצא אותו (פניצילין, אמריקה). לכן קולומבוס עשה <bdi dir='ltr'>discovery<\/bdi>, ואדיסון עשה <bdi dir='ltr'>invention<\/bdi>.", "check": {"q": "The workers at the ___ make cars.", "options": ["factory", "scenery", "salary"], "answer": 0, "explain": "<bdi dir='ltr'>factory<\/bdi> = מפעל, המקום שבו מייצרים."}}, {"title": "פעלים: to adjust → to prevent", "kind": "rule", "emoji": "🔧", "body": "<ul dir='ltr'><li><b>to adjust<\/b> – להתאים<\/li><li><b>to consist<\/b> – להיות מורכב<\/li><li><b>to interest<\/b> – לעניין<\/li><li><b>to invent<\/b> – להמציא<\/li><li><b>to plant<\/b> – לשתול<\/li><li><b>to prevent<\/b> – למנוע<\/li><\/ul>", "example": "<div dir='ltr' style='text-align:left'>A football team <b>consists of<\/b> eleven players.<br>History really <b>interests<\/b> me.<br>Seat belts <b>prevent<\/b> injuries.<\/div>", "hook": "שימו לב למילת היחס שבאה אחרי הפועל:<div dir='ltr' style='text-align:left'>consist <b>of<\/b> – מורכב מ־<br>prevent someone <b>from<\/b> doing – למנוע ממישהו לעשות<\/div>", "predict": {"q": "נחשו: מה פירוש <bdi dir='ltr'>to prevent<\/bdi>?", "options": ["למנוע", "להמציא", "להתאים"], "answer": 0}, "check": {"q": "Water ___ of hydrogen and oxygen.", "options": ["consists", "adjusts", "plants"], "answer": 0, "explain": "<bdi dir='ltr'>consist of<\/bdi> = להיות מורכב מ־. מים מורכבים ממימן וחמצן."}}, {"title": "צירופים: go / take", "kind": "formula", "emoji": "🧩", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg' font-family='Heebo,Arial,sans-serif' font-size='14' fill='#3a3550'><g stroke='#3a3550' stroke-width='3' fill='none'><path d='M120 80 62 32M120 80l58-48M120 80 62 128M120 80l58 48'/><\/g><g stroke='#3a3550' stroke-width='3'><rect x='4' y='14' width='112' height='32' rx='10' fill='#fde4a6'/><rect x='124' y='14' width='112' height='32' rx='10' fill='#fde4a6'/><rect x='4' y='114' width='112' height='32' rx='10' fill='#fde4a6'/><rect x='124' y='114' width='112' height='32' rx='10' fill='#fde4a6'/><circle cx='120' cy='80' r='26' fill='#d6c2f6'/><\/g><g text-anchor='middle'><text x='60' y='35'>advantage of<\/text><text x='180' y='35'>for granted<\/text><text x='60' y='135'>over<\/text><text x='180' y='135'>up<\/text><text x='120' y='86' font-size='16' font-weight='700'>take<\/text><\/g><\/svg>", "body": "<ul dir='ltr'><li><b>to go into something<\/b> – להתחיל בפעילות / להיכנס לתחום<\/li><li><b>to go over something<\/b> – לעבור על משהו / לבחון<\/li><li><b>to take advantage of something<\/b> – לנצל משהו<\/li><li><b>to take for granted<\/b> – לקחת כמובן מאליו<\/li><li><b>to take over something<\/b> – להשתלט על משהו<\/li><li><b>to take up something<\/b> – לדון בנושא / להתחיל לעסוק במשהו<\/li><\/ul>", "example": "<div dir='ltr' style='text-align:left'>Let's <b>go over<\/b> the words before the test.<br>She <b>took up<\/b> tennis last year.<br>Don't <b>take<\/b> your parents <b>for granted<\/b>.<\/div>", "hook": "המילה הקטנה משנה את המשמעות:<div dir='ltr' style='text-align:left'>take <b>over<\/b> – לקחת שליטה מלמעלה (להשתלט)<br>go <b>over<\/b> – לעבור על הכול מלמעלה (לבדוק)<\/div>", "check": {"q": "Before the test, let's ___ the vocabulary list again.", "options": ["go over", "take over", "take up"], "answer": 0, "explain": "<bdi dir='ltr'>go over<\/bdi> = לעבור על משהו, לבדוק אותו."}}, {"title": "שמות תואר: acceptable → unable", "kind": "example", "emoji": "✅", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg' font-family='Heebo,Arial,sans-serif' font-size='14' fill='#3a3550'><g stroke='#3a3550' stroke-width='3'><rect x='6' y='6' width='76' height='30' rx='9' fill='#b7e4c7'/><rect x='140' y='6' width='94' height='30' rx='9' fill='#a9dfe3'/><rect x='6' y='44' width='76' height='30' rx='9' fill='#b7e4c7'/><rect x='140' y='44' width='94' height='30' rx='9' fill='#a9dfe3'/><rect x='6' y='82' width='76' height='30' rx='9' fill='#b7e4c7'/><rect x='140' y='82' width='94' height='30' rx='9' fill='#a9dfe3'/><rect x='6' y='122' width='76' height='30' rx='9' fill='#f7bcd3'/><rect x='140' y='122' width='94' height='30' rx='9' fill='#f7bcd3'/><path d='M88 21h44m-7-5 7 5-7 5M88 59h44m-7-5 7 5-7 5M88 97h44m-7-5 7 5-7 5M88 137h44m-7-5 7 5-7 5' fill='none'/><\/g><g text-anchor='middle'><text x='44' y='26'>rely<\/text><text x='187' y='26'>reliable<\/text><text x='44' y='64'>suit<\/text><text x='187' y='64'>suitable<\/text><text x='44' y='102'>accept<\/text><text x='187' y='102'>acceptable<\/text><text x='44' y='142'>un + able<\/text><text x='187' y='142'>unable<\/text><\/g><\/svg>", "body": "<ul dir='ltr'><li><b>acceptable<\/b> – מקובל<\/li><li><b>capable<\/b> – מסוגל<\/li><li><b>probable<\/b> – סביר / מסתבר<\/li><li><b>reliable<\/b> – אמין<\/li><li><b>suitable<\/b> – מתאים<\/li><li><b>unable<\/b> – לא מסוגל<\/li><\/ul>", "example": "<div dir='ltr' style='text-align:left'>My old car is not <b>reliable<\/b> — it breaks down every week.<br>Jeans are not <b>suitable<\/b> for a wedding.<br>He was <b>unable<\/b> to come.<\/div>", "hook": "<bdi dir='ltr'>-able<\/bdi> = אפשר / מסוגל. <bdi dir='ltr'>un-<\/bdi> = לא.<div dir='ltr' style='text-align:left'>rely → reliable (אפשר לסמוך עליו)<br>able → unable (לא מסוגל)<\/div>", "why": "שני מבנים שכדאי לזכור:<div dir='ltr' style='text-align:left'>capable <b>of<\/b> doing – She is capable of winning.<br>unable <b>to<\/b> do – He is unable to swim.<\/div>", "check": {"q": "This old car always breaks down. It isn't ___.", "options": ["reliable", "probable", "acceptable"], "answer": 0, "explain": "<bdi dir='ltr'>reliable<\/bdi> = אמין, אפשר לסמוך עליו."}}], "flashcards": [{"front": "a profession", "back": "מקצוע"}, {"front": "concentration", "back": "ריכוז"}, {"front": "confirmation", "back": "אישור"}, {"front": "instruction", "back": "הוראה"}, {"front": "invention", "back": "המצאה"}, {"front": "prediction", "back": "תחזית / נבואה"}, {"front": "a factory", "back": "מפעל"}, {"front": "discovery", "back": "תגלית"}, {"front": "industry", "back": "תעשייה"}, {"front": "inquiry (enquiry)", "back": "בירור"}, {"front": "salary", "back": "משכורת / שכר"}, {"front": "scenery", "back": "נוף"}, {"front": "to adjust", "back": "להתאים"}, {"front": "to consist", "back": "להיות מורכב"}, {"front": "to interest", "back": "לעניין"}, {"front": "to invent", "back": "להמציא"}, {"front": "to plant", "back": "לשתול"}, {"front": "to prevent", "back": "למנוע"}, {"front": "to go into something", "back": "להתחיל בפעילות / להיכנס לתחום"}, {"front": "to go over something", "back": "לעבור על משהו / לבחון"}, {"front": "to take advantage of something", "back": "לנצל משהו"}, {"front": "to take for granted", "back": "לקחת כמובן מאליו"}, {"front": "to take over something", "back": "להשתלט על משהו"}, {"front": "to take up something", "back": "לדון בנושא / להתחיל לעסוק במשהו"}, {"front": "acceptable", "back": "מקובל"}, {"front": "capable", "back": "מסוגל"}, {"front": "probable", "back": "סביר / מסתבר"}, {"front": "reliable", "back": "אמין"}, {"front": "suitable", "back": "מתאים"}, {"front": "unable", "back": "לא מסוגל"}], "quiz": [{"type": "mc", "q": "What does <b>salary<\/b> mean?", "options": ["משכורת", "נוף", "מפעל"], "answer": 0, "explain": "<bdi dir='ltr'>salary<\/bdi> = משכורת / שכר."}, {"type": "tf", "q": "<bdi dir='ltr'>scenery<\/bdi> פירושו נוף.", "answer": true, "explain": "נכון. <bdi dir='ltr'>The scenery is beautiful<\/bdi> = הנוף יפה."}, {"type": "match", "q": "התאימו כל פועל לפירוש שלו", "pairs": [["to adjust", "להתאים"], ["to plant", "לשתול"], ["to prevent", "למנוע"], ["to invent", "להמציא"], ["to consist", "להיות מורכב"]], "explain": "חמשת הפעלים מקבוצה 3."}, {"type": "mc", "q": "Columbus made an important ___ in 1492.", "options": ["discovery", "invention", "instruction"], "answer": 0, "explain": "אמריקה כבר הייתה קיימת — קולומבוס מצא אותה. זו <bdi dir='ltr'>discovery<\/bdi> (תגלית), לא <bdi dir='ltr'>invention<\/bdi>."}, {"type": "fill", "q": "The company pays a good ___ . (משכורת)", "answers": ["salary", "Salary", "a salary"], "explain": "<bdi dir='ltr'>salary<\/bdi> = משכורת."}, {"type": "match", "q": "התאימו כל צירוף לפירוש שלו", "pairs": [["take over", "להשתלט"], ["take advantage of", "לנצל"], ["take for granted", "לקחת כמובן מאליו"], ["go over", "לעבור על / לבחון"], ["go into", "להיכנס לתחום"]], "explain": "צירופי <bdi dir='ltr'>go<\/bdi> ו־<bdi dir='ltr'>take<\/bdi> מקבוצה 4."}, {"type": "mc", "q": "A football team consists ___ eleven players.", "options": ["of", "in", "from"], "answer": 0, "explain": "תמיד <bdi dir='ltr'>consist of<\/bdi>."}, {"type": "tf", "q": "<bdi dir='ltr'>unable<\/bdi> פירושו &quot;מסוגל&quot;.", "answer": false, "explain": "<bdi dir='ltr'>un-<\/bdi> = לא. <bdi dir='ltr'>unable<\/bdi> = לא מסוגל. &quot;מסוגל&quot; = <bdi dir='ltr'>capable<\/bdi>."}, {"type": "fill", "q": "Edison ___ the light bulb. (המציא)", "answers": ["invented", "Invented"], "explain": "<bdi dir='ltr'>to invent → invented<\/bdi>. הנורה היא <bdi dir='ltr'>invention<\/bdi>."}, {"type": "mc", "q": "She decided to ___ photography as a new hobby.", "options": ["take up", "take over", "go over"], "answer": 0, "explain": "<bdi dir='ltr'>take up<\/bdi> = להתחיל לעסוק במשהו."}, {"type": "match", "q": "התאימו כל שם תואר לפירוש שלו", "pairs": [["acceptable", "מקובל"], ["capable", "מסוגל"], ["probable", "סביר"], ["reliable", "אמין"], ["suitable", "מתאים"]], "explain": "שמות התואר עם <bdi dir='ltr'>-able<\/bdi> מקבוצה 5."}, {"type": "tf", "q": "<bdi dir='ltr'>Inquiry<\/bdi> ו־<bdi dir='ltr'>Enquiry<\/bdi> הן שתי כתיבות של אותה מילה.", "answer": true, "explain": "נכון. שתיהן = בירור."}, {"type": "fill", "q": "The weather ___ for tomorrow is rain. (תחזית)", "answers": ["prediction", "Prediction", "forecast"], "explain": "<bdi dir='ltr'>prediction<\/bdi> = תחזית. (גם <bdi dir='ltr'>forecast<\/bdi> נכון באנגלית, אבל הוא לא ברשימה.)"}, {"type": "mc", "q": "This T-shirt is not ___ for a job interview.", "options": ["suitable", "probable", "capable"], "answer": 0, "explain": "<bdi dir='ltr'>suitable<\/bdi> = מתאים."}, {"type": "mc", "q": "What does <b>concentration<\/b> mean?", "options": ["ריכוז", "אישור", "בירור"], "answer": 0, "explain": "<bdi dir='ltr'>concentration<\/bdi> = ריכוז. אישור = <bdi dir='ltr'>confirmation<\/bdi>, בירור = <bdi dir='ltr'>inquiry<\/bdi>."}, {"type": "fill", "q": "Many people ___ their health for granted. (לוקחים)", "answers": ["take", "Take"], "explain": "<bdi dir='ltr'>take for granted<\/bdi> = לקחת כמובן מאליו."}, {"type": "mc", "q": "The dark clouds mean that rain is ___ today.", "options": ["probable", "reliable", "acceptable"], "answer": 0, "explain": "<bdi dir='ltr'>probable<\/bdi> = סביר, צפוי לקרות."}, {"type": "mc", "q": "A big company tried to ___ our small business.", "options": ["take over", "go into", "take up"], "answer": 0, "explain": "<bdi dir='ltr'>take over<\/bdi> = להשתלט על משהו."}], "summary": ["<bdi dir='ltr'>-tion<\/bdi> הופכת פועל לשם עצם: <bdi dir='ltr'>invent → invention<\/bdi>, <bdi dir='ltr'>predict → prediction<\/bdi>.", "<bdi dir='ltr'>invention<\/bdi> = משהו חדש שיצרו. <bdi dir='ltr'>discovery<\/bdi> = משהו קיים שמצאו.", "<bdi dir='ltr'>factory<\/bdi> = מפעל אחד. <bdi dir='ltr'>industry<\/bdi> = כל התחום.", "מילות יחס קבועות: <bdi dir='ltr'>consist of<\/bdi>, <bdi dir='ltr'>prevent from<\/bdi>, <bdi dir='ltr'>capable of<\/bdi>, <bdi dir='ltr'>unable to<\/bdi>.", "<bdi dir='ltr'>take over<\/bdi> = להשתלט, <bdi dir='ltr'>take up<\/bdi> = להתחיל לעסוק, <bdi dir='ltr'>go over<\/bdi> = לעבור על.", "<bdi dir='ltr'>-able<\/bdi> = אפשר / מסוגל. <bdi dir='ltr'>un-<\/bdi> = לא."], "teachBack": {"prompt": "הסבירו במילים שלכם מה ההבדל בין <bdi dir='ltr'>invention<\/bdi> ל־<bdi dir='ltr'>discovery<\/bdi>, ותנו דוגמה לכל אחת.", "model": "<bdi dir='ltr'>invention<\/bdi> היא משהו חדש שאדם יצר ולא היה קיים קודם, למשל הטלפון. <bdi dir='ltr'>discovery<\/bdi> היא משהו שכבר היה קיים, ומישהו גילה אותו, למשל הפניצילין או אמריקה."}}</script>
 <script>
 (function(){
@@ -529,20 +474,24 @@ function cards(onlyIdx){
 
 /* ---------- quiz: boss level, interleaved ---------- */
 function quiz(onlyIdx){
-  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0;
+  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0, total=list.length; const began=Date.now();
   const show=()=>{ view.innerHTML='';
-    if(k>=list.length){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
-      endScreen(right===list.length?'party':'happy', T.score+': '+right+' / '+list.length, ()=>go('quiz'), ['summary',T.toSummary]); return; }
+    if(k>=total){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
+      endScreen(right===total?'party':'happy', total<list.length?'סיימנו להיום':T.done, ()=>go('quiz'), ['summary',T.toSummary]);
+      window.Recap&&Recap.show(view,{title:'חידון',since:began,goSkill}); return; }
     const i=list[k];
-    view.appendChild(el('p',{class:'hint'},'📝 '+(k+1)+' / '+list.length+'  '+'❤️'.repeat(list.length-k)));
+    view.appendChild(el('p',{class:'hint'},'📝 '+(k+1)+' / '+list.length+'  <span class="bossbar"><i style="width:'+100*(list.length-k)/list.length+'%"></i></span>'));
     const c=el('div',{class:'card boss'});
     if(L.adhd && k===0 && !onlyIdx) c.appendChild(say('wow', T.bossLine));
     const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-quiz)'},k===list.length-1?T.finish:T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    c.appendChild(qBlock(L.quiz[i],ok=>{ if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
-    c.appendChild(row); view.appendChild(c); };
+    c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
+    c.appendChild(row); view.appendChild(c);
+    if(k && window.Recap) view.appendChild(el('button',{class:'btn ghost recap-end',onclick:()=>{ total=k; show(); }},'סיימתי להיום')); };
   show();
 }
+/* Practice only one topic of the quiz. */
+function goSkill(s){ const list=L.quiz.map((_,i)=>i).filter(i=>TRACK_DATA.items['q'+i].s===s); if(list.length) go('quiz',list); }
 function easyFirst(){ const idx=L.quiz.map((_,i)=>i); const head=idx.slice(0,2); return head.concat(shuffle(idx.slice(2))); }
 
 /* ---------- review: interleave weak cards + wrong questions ---------- */
@@ -554,7 +503,7 @@ function review(){
     const [t,i]=items[k]; view.appendChild(el('p',{class:'hint'},T.mixed+'  '+(k+1)+' / '+items.length));
     const c=el('div',{class:'card'}); const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-review)'},T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
+    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
     else { const fc=L.flashcards[i]; c.appendChild(el('p',{},'<b>'+fc.front+'</b>'));
       const reveal=el('button',{class:'btn ghost'},HE?'הראו תשובה':'Show answer'); c.appendChild(reveal);
       reveal.onclick=()=>{ reveal.replaceWith(el('div',{class:'box example'},fc.back));
@@ -587,6 +536,7 @@ function endScreen(mood,text,againFn,next){
 /* ---------- init ---------- */
 $('#title').innerHTML=L.title; stats(); progress();
 go(L.adhd ? 'home' : 'learn');
+{ const m=location.hash.match(/^#skill=(\w+)$/); if(m) goSkill(m[1]); }
 })();
 </script>
 </body>

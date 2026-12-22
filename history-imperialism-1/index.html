@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>המרוץ האימפריאליסטי – חלק 1 🏁</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Heebo:wght@400;500;700;800&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/icon.png?v=2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -116,72 +118,14 @@ textarea{min-height:90px;resize:vertical}
 .pop{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-
-/* Blocks theme: solid pastel blocks, big modern headings, flat (no outlines, no 3D shadows) */
-:root{
-  --bg:#fbf7f2; --card:#ffffff; --ink:#2f3b35; --muted:#6c7570; --line:#ece6dc; --on:#2f3b35;
-  --accent:#2f3b35; --radius:26px;
-  --k-definition:#c9ddf6; --k-rule:#fde3b8; --k-formula:#e2d8f8; --k-example:#c8ecd8; --k-fact:#c4e9ea; --k-text:#f9d3e0;
-  --m-learn:#c9ddf6; --m-cards:#fde3b8; --m-quiz:#f9d3e0; --m-summary:#c8ecd8; --m-review:#e2d8f8;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1e1d1b; --card:#2a2926; --ink:#f1ece4; --muted:#b5afa5; --line:#3a3833; --on:#1e1d1b; --accent:#f1ece4;
-    --k-definition:#9fbbe0; --k-rule:#e8c890; --k-formula:#c1b2e6; --k-example:#9fd4b6; --k-fact:#98cfd1; --k-text:#e6aec2;
-    --m-learn:#9fbbe0; --m-cards:#e8c890; --m-quiz:#e6aec2; --m-summary:#9fd4b6; --m-review:#c1b2e6;
-  }
-}
-body{font-family:Heebo,"Segoe UI",Arial,sans-serif;background-image:none}
-b,strong,h1,h2,h3,.btn,.mission,.kind,.stat,nav button,.face,.feedback,.box .lbl{font-family:Heebo,"Segoe UI",Arial,sans-serif}
-header{background:var(--bg);backdrop-filter:none;border-bottom:none}
-h1{font-weight:800}
-.stat{font-weight:700}
-.progress{height:10px}
-.progress>div{background:var(--ink)}
-nav button{font-weight:700;border-radius:16px}
-nav button.on{background:var(--ink);color:var(--bg)}
-
-main{counter-reset:ch}
-.card{border:none;box-shadow:none;border-radius:var(--radius)}
-.chunk{counter-increment:ch;border:none;box-shadow:none;background:var(--kc);color:#24302a}
-.chunk .kind{background:rgba(255,255,255,.6);color:#24302a;font-weight:700;letter-spacing:.02em}
-.chunk .kind::before{content:counter(ch, decimal-leading-zero) " · "}
-.chunk h2{font-weight:800;font-size:1.65em;line-height:1.25;color:#1c2722}
-.chunk b{background:rgba(255,255,255,.65);color:#1c2722;font-weight:700}
-.chunk .pic{background:rgba(255,255,255,.7);border-radius:22px;padding:8px}
-.chunk .box{border:none;border-radius:20px;background:rgba(255,255,255,.62);color:#24302a}
-.chunk .box .lbl{color:#24302a;font-weight:700}
-.chunk .opt{background:rgba(255,255,255,.8);color:#24302a}
-.chunk .opt.good{background:#e3f6ea} .chunk .opt.bad{background:#fde6ea}
-.chunk .feedback span{color:#24302a}
-.chunk .btn.ghost{background:rgba(255,255,255,.7);color:#24302a}
-
-.box{border:none;border-radius:20px}
-.btn{box-shadow:none;border-radius:16px;font-weight:700}
-.btn:active{transform:scale(.97);box-shadow:none}
-.btn:not([style*="--b"]){background:var(--ink);color:var(--bg)}
-.btn[style*="var(--bad)"]{background:#f6c6cf !important;color:#5e2030}
-.btn[style*="var(--good)"]{background:#bfe8cf !important;color:#1f4a34}
-.btn.ghost{background:var(--card);border:none;box-shadow:none;color:var(--ink)}
-.opt{border:none;border-radius:18px;background:var(--card)}
-.opt.good{outline:3px solid #8fd1a9} .opt.bad{outline:3px solid #eea3b3} .opt.sel{outline:3px solid var(--ink)}
-.opt:hover:not(:disabled){outline:3px solid var(--line)}
-input.fill,textarea{border:none;background:var(--card);border-radius:18px}
-.mission{box-shadow:none;border-radius:26px;font-weight:700}
-.bubble{border:none}
-.face{background:var(--m-cards);color:#2f3b35;font-weight:700}
-.face.back{background:var(--m-summary)}
-.badge{border:none;background:var(--m-review);color:#2f3b35}
-.boss{background:var(--m-quiz);border:none;box-shadow:none;color:#2f3b35}
-.boss .opt{background:rgba(255,255,255,.8);color:#24302a}
-.bubble{font-weight:400}
-.boss .btn:not(.ghost),.chunk .btn:not(.ghost){background:#2f3b35 !important;color:#fbf7f2 !important}
-.boss .opt.good{background:#e3f6ea} .boss .opt.bad{background:#fde6ea}
 </style>
+<link rel="stylesheet" href="/theme/notebook.css">
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
 </head>
 <body>
 <header>
   <div class="hrow">
+    <a class="brand" href="/">→ יאללה לומדים</a>
     <h1 id="title" dir="auto"></h1>
     <span class="stat" id="level"></span>
     <span class="stat" id="points">⭐ 0</span>
@@ -201,6 +145,7 @@ input.fill,textarea{border:none;background:var(--card);border-radius:18px}
   <button class="btn" id="breakDone"></button>
 </div></div>
 
+<script>window.TRACK_DATA={"page": "history-imperialism-1", "title": "היסטוריה ט׳, אימפריאליזם 1", "skills": {"race": "המעצמות והמרוץ", "why": "המניעים והאנשים"}, "causes": {}, "items": {"q0": {"s": "race"}, "q1": {"s": "race"}, "q5": {"s": "race"}, "q7": {"s": "race"}, "q2": {"s": "why"}, "q3": {"s": "why"}, "q4": {"s": "why"}, "q6": {"s": "why"}, "q8": {"s": "why"}}};</script><script src="/track/recap.js"></script>
 <script id="lesson-data" type="application/json">{"title": "המרוץ האימפריאליסטי – חלק 1 🏁", "subject": "history", "grade": "9", "lang": "he", "adhd": true, "focusMinutes": 10, "tone": "teen", "mascotName": "היסטוריק", "intro": "קומץ מדינות קטנות באירופה השתלטו על רוב אסיה ואפריקה. איך, ולמה? עמ׳ 10–15.", "chunks": [{"title": "מה זה אימפריאליזם?", "kind": "definition", "emoji": "🇪🇺➡️🌍", "body": "<b>אימפריאליזם<\/b> = שיטה שבה מדינה מגדילה את שטחה בהשתלטות על ארצות אחרות ועל תושביהן, כדי להגביר את <b>כוחה<\/b> ואת <b>עושרה<\/b>.", "hook": "אימפריה = מדינה ששולטת על עמים אחרים. ״איזם״ = הרצון להיות כזאת.", "check": {"q": "מה המטרה של אימפריאליזם, לפי הספר?", "options": ["להגביר כוח פוליטי ועושר כלכלי", "לעזור לעמים אחרים להתפתח", "לטייל בעולם"], "answer": 0, "explain": "השליטה נועדה לחזק את המדינה השולטת – בכוח ובכסף."}}, {"title": "הוותיקים והחדשים", "kind": "fact", "emoji": "⛵🆕🏃", "body": "מהמאה ה-15: <b>ספרד, פורטוגל, בריטניה, צרפת<\/b> הקימו מושבות (קולוניות).<br>במאה ה-19 הצטרפו: <b>איטליה, גרמניה, בלגיה<\/b>, ואפילו ארה״ב ויפן.", "hook": "ותיקים = ארבע ממלכות ים. חדשים = מדינות שרק התאחדו או התחזקו.", "fun": "גרמניה ואיטליה הגיעו מאוחר למסיבה, ולכן ניסו לתפוס הכי הרבה כיבוד."}, {"title": "איך נראה השלטון?", "kind": "rule", "emoji": "👤⬆️👥⬇️", "body": "<b>מיעוט אירופי<\/b> שלט ברוב מקומי.<br>לתושבים לא היו זכויות אזרח, וכל התנגדות דוכאה בכוח.<br>המעצמה ניצלה <b>חומרי גלם<\/b> ו<b>עבודה זולה<\/b>.", "hook": "שלטון מפלה ומנצל = מ״מ: מפלה + מנצל.", "check": {"q": "מה נכון לגבי התושבים המקומיים במושבות?", "options": ["היו להם זכויות אזרח מלאות", "לא היו להם זכויות אזרח", "הם בחרו את המושל"], "answer": 1, "explain": "השלטון היה מפלה: בלי זכויות אזרח."}}, {"title": "מרוץ תחרות", "kind": "text", "emoji": "🏃‍♂️💨🗺️", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='122' width='232' height='28' rx='8' fill='#b7e4c7' stroke='#3a3550' stroke-width='3'/><line x1='214' y1='40' x2='214' y2='150' stroke='#3a3550' stroke-width='3' stroke-dasharray='6 5'/><text x='214' y='32' font-size='14' font-weight='bold' fill='#3a3550' text-anchor='middle'>אפריקה<\/text><circle cx='40' cy='95' r='18' fill='#aecbf5' stroke='#3a3550' stroke-width='3'/><circle cx='34' cy='92' r='3' fill='#3a3550'/><circle cx='46' cy='92' r='3' fill='#3a3550'/><path d='M33 101 q7 6 14 0' stroke='#3a3550' stroke-width='3' fill='none'/><circle cx='90' cy='100' r='18' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><circle cx='84' cy='97' r='3' fill='#3a3550'/><circle cx='96' cy='97' r='3' fill='#3a3550'/><ellipse cx='90' cy='107' rx='4' ry='5' fill='#3a3550'/><circle cx='140' cy='95' r='18' fill='#fde4a6' stroke='#3a3550' stroke-width='3'/><circle cx='134' cy='92' r='3' fill='#3a3550'/><circle cx='146' cy='92' r='3' fill='#3a3550'/><path d='M133 104 q7 -6 14 0' stroke='#3a3550' stroke-width='3' fill='none'/><path d='M130 86 l7 4 M150 86 l-7 4' stroke='#3a3550' stroke-width='3'/><circle cx='185' cy='100' r='18' fill='#d6c2f6' stroke='#3a3550' stroke-width='3'/><circle cx='179' cy='97' r='3' fill='#3a3550'/><circle cx='191' cy='97' r='3' fill='#3a3550'/><path d='M178 106 q7 6 14 0' stroke='#3a3550' stroke-width='3' fill='none'/><text x='40' y='70' font-size='16' text-anchor='middle'>🇬🇧<\/text><text x='90' y='75' font-size='16' text-anchor='middle'>🇫🇷<\/text><text x='140' y='70' font-size='16' text-anchor='middle'>🇩🇪<\/text><text x='185' y='75' font-size='16' text-anchor='middle'>🇧🇪<\/text><text x='60' y='24' font-size='15' font-weight='bold' fill='#3a3550' text-anchor='middle'>מי יגיע ראשון?<\/text><\/svg>", "body": "כל פעם שמדינה אחת התרחבה, האחרות מיהרו <b>להדביק<\/b>. עד תחילת המאה ה-20, רוב אסיה ואפריקה היו בידי קומץ מעצמות.", "hook": "״מרוץ״ – כי כולם פחדו להישאר אחרונים.", "fun": "מלך בלגיה, לאופולד השני, אמר בערך: ״אסור לבזבז זמן, לפני שאחרים יתפסו את המקומות הטובים.״ גרסת המאה ה-19 ל״שמור לי מקום!״", "predict": {"q": "נחשו: איזו מעצמה הקימה את האימפריה הגדולה ביותר?", "options": ["בריטניה", "בלגיה", "איטליה"], "answer": 0}}, {"title": "מניע 1: פוליטי-לאומי", "kind": "definition", "emoji": "👑📈", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='14' width='100' height='132' rx='16' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><rect x='130' y='14' width='100' height='132' rx='16' fill='#fde4a6' stroke='#3a3550' stroke-width='3'/><text x='60' y='78' font-size='42' text-anchor='middle'>👑<\/text><text x='180' y='78' font-size='42' text-anchor='middle'>🏭<\/text><text x='60' y='108' font-size='15' font-weight='bold' fill='#3a3550' text-anchor='middle'>פוליטי-<\/text><text x='60' y='126' font-size='15' font-weight='bold' fill='#3a3550' text-anchor='middle'>לאומי<\/text><text x='180' y='108' font-size='15' font-weight='bold' fill='#3a3550' text-anchor='middle'>כלכלי<\/text><text x='180' y='126' font-size='14' font-weight='normal' fill='#3a3550' text-anchor='middle'>חומרי גלם<\/text><\/svg>", "body": "מנהיגי אירופה האמינו: יותר מושבות = יותר <b>יוקרה<\/b> ומעמד.<br>בונוס: מאבקים על אפריקה ואסיה ״שחררו לחץ״ ומנעו <b>מלחמה בתוך אירופה<\/b>.", "hook": "כמו מספר עוקבים: יותר מושבות = יותר ״לייקים״ לאומה.", "why": "למה מאבק רחוק מנע מלחמה באירופה? כי התחרות עברה ״החוצה״, אל שטחים רחוקים, במקום להתפוצץ על אדמת אירופה."}, {"title": "מניע 2: כלכלי", "kind": "rule", "emoji": "🏭➡️🌴💰", "body": "המהפכה התעשייתית: מפעלים צריכים <b>חומרי גלם<\/b> בשפע ובזול, וגם עבודה זולה.<br>תעשיינים וסוחרים <b>לחצו על הממשלות<\/b>. המושבות גם נתנו משרות לאנשי מנהל וצבא.", "hook": "מפעל רעב 🏭 = מחפש מושבה.", "example": "גם היום: הסוללה בטלפון שלך צריכה קובלט, שהרבה ממנו נכרה בקונגו.", "check": {"q": "מי לחץ על הממשלות לכבוש מושבות?", "options": ["תעשיינים וסוחרים", "מורים ורופאים", "התושבים המקומיים"], "answer": 0, "explain": "בעלי העסקים רצו להרחיב עסקים ולהרוויח."}}, {"title": "ססיל רודז מסביר", "kind": "example", "emoji": "🇬🇧🦵🌍", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><path d='M70 20 L130 16 L150 40 L172 52 L160 86 L140 96 L132 128 L112 144 L100 114 L84 92 L60 76 L46 54 L56 32 Z' fill='#b7e4c7' stroke='#3a3550' stroke-width='3' stroke-linejoin='round'/><line x1='196' y1='86' x2='104' y2='22' stroke='#3a3550' stroke-width='5' stroke-linecap='round'/><line x1='196' y1='86' x2='112' y2='140' stroke='#3a3550' stroke-width='5' stroke-linecap='round'/><line x1='200' y1='86' x2='200' y2='54' stroke='#3a3550' stroke-width='5'/><line x1='176' y1='62' x2='228' y2='58' stroke='#3a3550' stroke-width='5' stroke-linecap='round'/><circle cx='200' cy='38' r='15' fill='#ffcdaa' stroke='#3a3550' stroke-width='3'/><circle cx='194' cy='35' r='3' fill='#3a3550'/><circle cx='206' cy='35' r='3' fill='#3a3550'/><path d='M193 44 q7 6 14 0' stroke='#3a3550' stroke-width='3' fill='none'/><rect x='188' y='16' width='24' height='8' rx='3' fill='#3a3550'/><text x='80' y='14' font-size='13' font-weight='bold' fill='#3a3550' text-anchor='middle'>קהיר<\/text><text x='70' y='152' font-size='13' font-weight='bold' fill='#3a3550' text-anchor='middle'>קייפטאון<\/text><\/svg>", "body": "רודז, מקימי השלטון הבריטי באפריקה, ראה מובטלים בלונדון. לדעתו, מושבות הן פתרון ל<b>בעיה הסוציאלית<\/b>: אדמה לעודף אוכלוסייה ושווקים לסחורות, כדי למנוע <b>מלחמת אזרחים<\/b>.", "hook": "בקריקטורה רודז הוא ענק עם רגל בקהיר ורגל בקייפטאון: כל אפריקה מתחתיו.", "fun": "המושבה רודזיה נקראה על שמו. ככה זה כשאתה גם כובש וגם ממציא את השם.", "check": {"q": "לפי רודז, איזו בעיה בבריטניה האימפריאליזם פותר?", "options": ["הבעיה הסוציאלית: עוני ואבטלה", "מחסור במים", "מזג אוויר גשום"], "answer": 0, "explain": "הוא חשש שעוני ואבטלה יובילו למלחמת אזרחים."}}, {"title": "מניע 3: מוסרי-תרבותי – ״להביא תרבות״", "kind": "definition", "emoji": "🎩📚", "body": "האירופים טענו שהם עושים <b>צעד מוסרי<\/b>: מביאים תרבות ״נעלה״ לעמים שנחשבו בעיניהם נחשלים.<br>המילה ״ילידים״ ביטאה זלזול.", "hook": "קיפלינג, ״משא האדם הלבן״ (1899): הכיבוש כ״משא״ ושליחות על כתפי האירופים.", "why": "למה צריך הצדקה בכלל? כדי לשכנע את הציבור באירופה שזה ״נעלה״ ולא רק בשביל כסף."}, {"title": "מניע 3, המשך: דרוויניזם חברתי", "kind": "rule", "emoji": "🧬❌", "body": "דרווין חקר בעלי חיים: בטבע <b>החזק שורד<\/b>. אחרים העתיקו את זה לבני אדם, וטענו שעמים בהירי עור ״נעלים״. זה <b>דרוויניזם חברתי<\/b>: גזענות שהתחפשה למדע.", "hook": "דרווין = חיות 🦁. דרוויניזם חברתי = העתקה שגויה לבני אדם.", "predict": {"q": "נחשו: דרווין עצמו חקר...", "options": ["התפתחות בעלי חיים", "מלחמות באפריקה", "כלכלה"], "answer": 0}, "check": {"q": "מה טען הדרוויניזם החברתי?", "options": ["שכל העמים שווים", "שיש עמים ״נעלים״ שזכאים לשלוט", "שצריך לשמור על הטבע"], "answer": 1, "explain": "זו גישה גזענית שנתנה צידוק ״כאילו מדעי״ לשליטה."}}, {"title": "מניע 4: דתי – מיסיונרים", "kind": "fact", "emoji": "⛪✈️🌍", "body": "<b>מיסיונר<\/b> = שליח כנסייה שרצה להפיץ את הנצרות.<br><b>ליווינגסטון<\/b> נשלח לאפריקה ב-1841: להפיץ נצרות, להילחם ב<b>סחר העבדים<\/b> ולגלות את מקורות הנילוס.", "hook": "Missio בלטינית = שליחות.", "fun": "העיתונאי סטנלי חיפש אותו ומצא אותו ב-1871: ״ד״ר ליווינגסטון, אני מניח?״. לא היה קשה לנחש, הוא היה האירופי היחיד בסביבה.", "check": {"q": "מה לא הייתה אחת המטרות של ליווינגסטון?", "options": ["להפיץ נצרות", "להילחם בסחר העבדים", "לבנות מפעלים"], "answer": 2, "explain": "המטרות: נצרות, מלחמה בסחר העבדים, ומקורות הנילוס."}}], "flashcards": [{"front": "אימפריאליזם", "back": "השתלטות על ארצות אחרות כדי להגביר כוח ועושר", "emoji": "🌍"}, {"front": "מושבה / קולוניה", "back": "שטח מעבר לים שנשלט בידי מעצמה", "emoji": "🏳️"}, {"front": "המעצמות הוותיקות", "back": "ספרד, פורטוגל, בריטניה, צרפת", "emoji": "⛵"}, {"front": "המעצמות החדשות", "back": "איטליה, גרמניה, בלגיה (וגם ארה״ב ויפן)", "emoji": "🆕"}, {"front": "המרוץ האימפריאליסטי", "back": "תחרות בין המעצמות מי ישתלט על יותר שטחים", "emoji": "🏁"}, {"front": "4 המניעים", "back": "פוליטי-לאומי, כלכלי, מוסרי-תרבותי, דתי", "emoji": "4️⃣"}, {"front": "המניע הפוליטי-לאומי", "back": "יוקרה ומעמד; מניעת מלחמה בתוך אירופה", "emoji": "👑"}, {"front": "המניע הכלכלי", "back": "חומרי גלם, עבודה זולה, לחץ של תעשיינים", "emoji": "🏭"}, {"front": "ססיל רודז", "back": "מושבות יפתרו את הבעיה הסוציאלית בבריטניה", "emoji": "🦵"}, {"front": "״משא האדם הלבן״", "back": "שיר של קיפלינג (1899): הכיבוש כשליחות", "emoji": "🎩"}], "quiz": [{"type": "tf", "q": "אימפריאליזם = מדינה שמשתלטת על ארצות ועמים אחרים.", "answer": true, "explain": "נכון, זו ההגדרה."}, {"type": "mc", "q": "מי הקימה את האימפריה הגדולה ביותר?", "options": ["בריטניה", "בלגיה", "יפן"], "answer": 0, "explain": "בריטניה – הגדולה מכולן."}, {"type": "match", "q": "התאימו מניע להסבר", "pairs": [["פוליטי-לאומי", "יוקרה ומעמד"], ["כלכלי", "חומרי גלם ועבודה זולה"], ["מוסרי", "״להביא תרבות״"], ["דתי", "להפיץ נצרות"]], "explain": "אלה ארבעת המניעים שבתרשים של הספר."}, {"type": "fill", "q": "שליח כנסייה שמפיץ נצרות נקרא ___", "answers": ["מיסיונר", "מסיונר", "מיסיונרים", "missionary"], "explain": "מיסיונר, מהמילה missio = שליחות."}, {"type": "mc", "q": "מה חשש ססיל רודז שיקרה בבריטניה בלי מושבות?", "options": ["מלחמת אזרחים", "רעידת אדמה", "שהמלכה תתפטר"], "answer": 0, "explain": "הוא ראה עוני ואבטלה וחשש להתפרצות."}, {"type": "tf", "q": "גרמניה ואיטליה היו בין המעצמות הוותיקות מהמאה ה-15.", "answer": false, "explain": "הן הצטרפו רק במחצית השנייה של המאה ה-19."}, {"type": "fill", "q": "השיר ״משא האדם ה___״ של קיפלינג", "answers": ["לבן", "הלבן"], "explain": "״משא האדם הלבן״, 1899."}, {"type": "mc", "q": "מלך בלגיה אמר ״אסור לבזבז זמן לפני שאחרים יתפסו את המקומות הטובים״. איזה הסבר זה?", "options": ["תחרות בין המעצמות", "הפצת הדת", "שיפור חיי התושבים"], "answer": 0, "explain": "זה בדיוק ״המרוץ״: הפחד שאחרים יקדימו."}, {"type": "match", "q": "התאימו אדם לתפקיד", "pairs": [["ליווינגסטון", "מיסיונר ומגלה ארצות"], ["סטנלי", "עיתונאי שמצא אותו"], ["קיפלינג", "משורר"], ["דרווין", "מדען"]], "explain": "כל אחד מופיע בעמ׳ 12–14."}], "summary": ["אימפריאליזם = השתלטות על ארצות אחרות בשביל כוח ועושר.", "ותיקים: ספרד, פורטוגל, בריטניה, צרפת. חדשים: איטליה, גרמניה, בלגיה.", "מרוץ: כולם מיהרו לפני שאחרים יתפסו. בריטניה – הגדולה ביותר.", "4 מניעים: פוליטי-לאומי 👑, כלכלי 🏭, מוסרי-תרבותי 🎩 (״משא האדם הלבן״, דרוויניזם חברתי), דתי ⛪ (מיסיונרים)."], "teachBack": {"prompt": "הסבירו לחבר בשתי דקות: למה מדינות אירופה רצו מושבות, ואיך הן הצדיקו את זה?", "model": "ארבעה מניעים: פוליטי-לאומי (יוקרה ומעמד), כלכלי (חומרי גלם ועבודה זולה), מוסרי-תרבותי (״להביא תרבות״, דרוויניזם חברתי), ודתי (מיסיונרים שהפיצו נצרות)."}}</script>
 <script>
 (function(){
@@ -529,20 +474,24 @@ function cards(onlyIdx){
 
 /* ---------- quiz: boss level, interleaved ---------- */
 function quiz(onlyIdx){
-  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0;
+  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0, total=list.length; const began=Date.now();
   const show=()=>{ view.innerHTML='';
-    if(k>=list.length){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
-      endScreen(right===list.length?'party':'happy', T.score+': '+right+' / '+list.length, ()=>go('quiz'), ['summary',T.toSummary]); return; }
+    if(k>=total){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
+      endScreen(right===total?'party':'happy', total<list.length?'סיימנו להיום':T.done, ()=>go('quiz'), ['summary',T.toSummary]);
+      window.Recap&&Recap.show(view,{title:'חידון',since:began,goSkill}); return; }
     const i=list[k];
-    view.appendChild(el('p',{class:'hint'},'📝 '+(k+1)+' / '+list.length+'  '+'❤️'.repeat(list.length-k)));
+    view.appendChild(el('p',{class:'hint'},'📝 '+(k+1)+' / '+list.length+'  <span class="bossbar"><i style="width:'+100*(list.length-k)/list.length+'%"></i></span>'));
     const c=el('div',{class:'card boss'});
     if(L.adhd && k===0 && !onlyIdx) c.appendChild(say('wow', T.bossLine));
     const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-quiz)'},k===list.length-1?T.finish:T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    c.appendChild(qBlock(L.quiz[i],ok=>{ if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
-    c.appendChild(row); view.appendChild(c); };
+    c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
+    c.appendChild(row); view.appendChild(c);
+    if(k && window.Recap) view.appendChild(el('button',{class:'btn ghost recap-end',onclick:()=>{ total=k; show(); }},'סיימתי להיום')); };
   show();
 }
+/* Practice only one topic of the quiz. */
+function goSkill(s){ const list=L.quiz.map((_,i)=>i).filter(i=>TRACK_DATA.items['q'+i].s===s); if(list.length) go('quiz',list); }
 function easyFirst(){ const idx=L.quiz.map((_,i)=>i); const head=idx.slice(0,2); return head.concat(shuffle(idx.slice(2))); }
 
 /* ---------- review: interleave weak cards + wrong questions ---------- */
@@ -554,7 +503,7 @@ function review(){
     const [t,i]=items[k]; view.appendChild(el('p',{class:'hint'},T.mixed+'  '+(k+1)+' / '+items.length));
     const c=el('div',{class:'card'}); const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-review)'},T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
+    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
     else { const fc=L.flashcards[i]; c.appendChild(el('p',{},'<b>'+fc.front+'</b>'));
       const reveal=el('button',{class:'btn ghost'},HE?'הראו תשובה':'Show answer'); c.appendChild(reveal);
       reveal.onclick=()=>{ reveal.replaceWith(el('div',{class:'box example'},fc.back));
@@ -587,6 +536,7 @@ function endScreen(mood,text,againFn,next){
 /* ---------- init ---------- */
 $('#title').innerHTML=L.title; stats(); progress();
 go(L.adhd ? 'home' : 'learn');
+{ const m=location.hash.match(/^#skill=(\w+)$/); if(m) goSkill(m[1]); }
 })();
 </script>
 </body>

@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ביולוגיה 1: מדנ&quot;א, תאים והנדסה גנטית 🧬</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Heebo:wght@400;500;700;800&family=Rubik:wght@500;700;800&family=JetBrains+Mono:wght@700;800&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/icon.png?v=2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -122,143 +124,14 @@ textarea{min-height:90px;resize:vertical}
 .pop{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-
-/* Blocks theme: solid pastel blocks, big modern headings, flat (no outlines, no 3D shadows) */
-:root{
-  --bg:#fbf7f2; --card:#ffffff; --ink:#2f3b35; --muted:#6c7570; --line:#ece6dc; --on:#2f3b35;
-  --accent:#2f3b35; --radius:26px;
-  --k-definition:#c9ddf6; --k-rule:#fde3b8; --k-formula:#e2d8f8; --k-example:#c8ecd8; --k-fact:#c4e9ea; --k-text:#f9d3e0;
-  --m-learn:#c9ddf6; --m-cards:#fde3b8; --m-quiz:#f9d3e0; --m-summary:#c8ecd8; --m-review:#e2d8f8;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1e1d1b; --card:#2a2926; --ink:#f1ece4; --muted:#b5afa5; --line:#3a3833; --on:#1e1d1b; --accent:#f1ece4;
-    --k-definition:#9fbbe0; --k-rule:#e8c890; --k-formula:#c1b2e6; --k-example:#9fd4b6; --k-fact:#98cfd1; --k-text:#e6aec2;
-    --m-learn:#9fbbe0; --m-cards:#e8c890; --m-quiz:#e6aec2; --m-summary:#9fd4b6; --m-review:#c1b2e6;
-  }
-}
-body{font-family:Heebo,"Segoe UI",Arial,sans-serif;background-image:none}
-b,strong,h1,h2,h3,.btn,.mission,.kind,.stat,nav button,.face,.feedback,.box .lbl{font-family:Heebo,"Segoe UI",Arial,sans-serif}
-header{background:var(--bg);backdrop-filter:none;border-bottom:none}
-h1{font-weight:800}
-.stat{font-weight:700}
-.progress{height:10px}
-.progress>div{background:var(--ink)}
-nav button{font-weight:700;border-radius:16px}
-nav button.on{background:var(--ink);color:var(--bg)}
-
-main{counter-reset:ch}
-.card{border:none;box-shadow:none;border-radius:var(--radius)}
-.chunk{counter-increment:ch;border:none;box-shadow:none;background:var(--kc);color:#24302a}
-.chunk .kind{background:rgba(255,255,255,.6);color:#24302a;font-weight:700;letter-spacing:.02em}
-.chunk .kind::before{content:counter(ch, decimal-leading-zero) " · "}
-.chunk h2{font-weight:800;font-size:1.65em;line-height:1.25;color:#1c2722}
-.chunk b{background:rgba(255,255,255,.65);color:#1c2722;font-weight:700}
-.chunk .pic{background:rgba(255,255,255,.7);border-radius:22px;padding:8px}
-.chunk .box{border:none;border-radius:20px;background:rgba(255,255,255,.62);color:#24302a}
-.chunk .box .lbl{color:#24302a;font-weight:700}
-.chunk .opt{background:rgba(255,255,255,.8);color:#24302a}
-.chunk .opt.good{background:#e3f6ea} .chunk .opt.bad{background:#fde6ea}
-.chunk .feedback span{color:#24302a}
-.chunk .btn.ghost{background:rgba(255,255,255,.7);color:#24302a}
-
-.box{border:none;border-radius:20px}
-.btn{box-shadow:none;border-radius:16px;font-weight:700}
-.btn:active{transform:scale(.97);box-shadow:none}
-.btn:not([style*="--b"]){background:var(--ink);color:var(--bg)}
-.btn[style*="var(--bad)"]{background:#f6c6cf !important;color:#5e2030}
-.btn[style*="var(--good)"]{background:#bfe8cf !important;color:#1f4a34}
-.btn.ghost{background:var(--card);border:none;box-shadow:none;color:var(--ink)}
-.opt{border:none;border-radius:18px;background:var(--card)}
-.opt.good{outline:3px solid #8fd1a9} .opt.bad{outline:3px solid #eea3b3} .opt.sel{outline:3px solid var(--ink)}
-.opt:hover:not(:disabled){outline:3px solid var(--line)}
-input.fill,textarea{border:none;background:var(--card);border-radius:18px}
-.mission{box-shadow:none;border-radius:26px;font-weight:700}
-.bubble{border:none}
-.face{background:var(--m-cards);color:#2f3b35;font-weight:700}
-.face.back{background:var(--m-summary)}
-.badge{border:none;background:var(--m-review);color:#2f3b35}
-.boss{background:var(--m-quiz);border:none;box-shadow:none;color:#2f3b35}
-.boss .opt{background:rgba(255,255,255,.8);color:#24302a}
-.bubble{font-weight:400}
-.boss .btn:not(.ghost),.chunk .btn:not(.ghost){background:#2f3b35 !important;color:#fbf7f2 !important}
-.boss .opt.good{background:#e3f6ea} .boss .opt.bad{background:#fde6ea}
-
-/* Mature theme ("studio"), tone "mature" only (body.t-mature): clean cards, ink + lime accent,
-   outline chunk numbers, marker highlights, line-art pictures (svg classes: ac = accent stroke,
-   acf = accent fill, bgf = background fill, mt = muted stroke). */
-body.t-mature{
-  --bg:#f3f3ef; --card:#ffffff; --ink:#14161b; --muted:#5b616d; --line:#e2e2dc; --on:#14161b;
-  --acc:#b8e62e; --acc-ink:#14161b; --acc2:#5b5bd6; --soft:#f6f6f2; --mark:#fde9a0; --radius:18px;
-  --k-definition:#5b5bd6; --k-rule:#e8890c; --k-formula:#9b4dd6; --k-example:#0f9f74; --k-fact:#0891b2; --k-text:#e0446a;
-  font-family:Heebo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)
-}
-@media (prefers-color-scheme: dark){
-  body.t-mature{
-    --bg:#0d0e12; --card:#16181e; --ink:#eceef2; --muted:#9aa0ab; --line:#272a33; --on:#0d0e12;
-    --acc:#c6f432; --acc-ink:#0d0e12; --acc2:#9a9bff; --soft:#1d2028; --mark:rgba(253,224,140,.28);
-    --k-definition:#9a9bff; --k-rule:#ffb44d; --k-formula:#c99bff; --k-example:#4fd6a8; --k-fact:#5cd3ee; --k-text:#ff7d9c;
-  }
-}
-body.t-mature::before{background:var(--bg)}
-body.t-mature h1,body.t-mature h2,body.t-mature h3,body.t-mature .face{font-family:Rubik,Heebo,"Segoe UI",sans-serif}
-body.t-mature header{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-body.t-mature h1{font-weight:800;letter-spacing:-.01em}
-body.t-mature .progress{height:4px;background:var(--line)}
-body.t-mature .progress>div{background:linear-gradient(90deg,var(--k-text),var(--k-rule),var(--k-example),var(--k-fact),var(--k-definition),var(--k-formula))}
-body.t-mature nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
-body.t-mature nav button{border-radius:10px;color:var(--muted);font-weight:700}
-body.t-mature nav button.on{background:var(--ink);color:var(--bg)}
-body.t-mature .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink)}
-body.t-mature .iconbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-body.t-mature .card,body.t-mature .boss{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;color:var(--ink)}
-body.t-mature .chunk{--cbg:color-mix(in srgb,var(--kc) 14%,var(--card));--pbg:color-mix(in srgb,var(--card) 62%,var(--cbg));background:var(--cbg);color:var(--ink);border:1px solid color-mix(in srgb,var(--kc) 28%,var(--card));position:relative;overflow:hidden}
-body.t-mature .chunk::after{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--kc)}
-body.t-mature .chunk .kind{background:transparent !important;color:var(--muted);padding:0;margin-bottom:4px;font-weight:700;font-size:.8em;letter-spacing:.05em;display:flex;align-items:center;gap:12px}
-body.t-mature .chunk .kind::before{content:counter(ch, decimal-leading-zero);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:2.5em;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--kc)}
-body.t-mature .chunk h2{color:var(--ink);font-weight:800;font-size:1.6em;letter-spacing:-.01em}
-body.t-mature .chunk b,body.t-mature .card b,body.t-mature .chunk .box b{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 2px;border-radius:0}
-body.t-mature .sticker{display:none}
-body.t-mature .chunk .pic{background:var(--pbg);border-radius:14px;padding:12px;color:var(--ink)}
-body.t-mature .pic .ac{stroke:var(--kc)} body.t-mature .pic .acf{fill:var(--kc)} body.t-mature .pic .bgf{fill:var(--pbg)} body.t-mature .pic .mt{stroke:var(--muted)}
-body.t-mature .pic text{fill:var(--ink);stroke:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
-body.t-mature .box{background:var(--soft);} body.t-mature .box,body.t-mature .chunk .box{color:var(--ink);border:none;border-inline-start:3px solid var(--bc);border-radius:12px}
-body.t-mature .box.example{--bc:var(--acc2)} body.t-mature .box.hook{--bc:var(--kc)} body.t-mature .box.fun{--bc:var(--muted)} body.t-mature .box.why{--bc:var(--acc)}
-body.t-mature .box .lbl,body.t-mature .chunk .box .lbl{color:var(--muted);font-size:.8em;letter-spacing:.05em;font-weight:700}
-body.t-mature .opt,body.t-mature .chunk .opt,body.t-mature .boss .opt{background:var(--card);color:var(--ink);border:1px solid var(--line);outline:none;border-radius:12px}
-body.t-mature .opt:hover:not(:disabled){outline:none;border-color:var(--ink)}
-body.t-mature .opt.good,body.t-mature .chunk .opt.good,body.t-mature .boss .opt.good{background:var(--good-bg);border-color:var(--good-line);outline:2px solid var(--good-line)}
-body.t-mature .opt.bad,body.t-mature .chunk .opt.bad,body.t-mature .boss .opt.bad{background:var(--bad-bg);border-color:var(--bad-line);outline:2px solid var(--bad-line)}
-body.t-mature .opt.sel{outline:2px solid var(--ink)}
-body.t-mature .feedback{border-radius:12px} body.t-mature .chunk .feedback span,body.t-mature .feedback span{color:var(--ink)}
-body.t-mature .btn:not(.ghost),body.t-mature .boss .btn:not(.ghost),body.t-mature .chunk .btn:not(.ghost){background:var(--ink) !important;color:var(--bg) !important;border-radius:12px}
-body.t-mature .btn.ghost,body.t-mature .chunk .btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px}
-body.t-mature .btn[style*="var(--bad)"]{background:var(--bad-bg) !important;color:var(--bad) !important}
-body.t-mature .btn[style*="var(--m-cards)"]{background:var(--soft) !important;color:var(--ink) !important;border:1px solid var(--line)}
-body.t-mature .btn[style*="var(--good)"]{background:var(--acc) !important;color:var(--acc-ink) !important}
-body.t-mature .face{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:inset 0 -6px 0 var(--acc2);border-radius:20px;font-weight:800}
-body.t-mature .face.back{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);box-shadow:none}
-body.t-mature input.fill,body.t-mature textarea{background:var(--soft);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
-body.t-mature .bubble{background:transparent;padding:0;font-weight:400}
-body.t-mature li::marker{color:var(--acc2)}
-body.t-mature .q>p>b,body.t-mature .bubble b,body.t-mature .card .bubble b{background:none;padding:0}
-
-body.t-mature .chunk .box{background:var(--pbg)}
-body.t-mature .chunk .opt{background:color-mix(in srgb,var(--card) 85%,var(--cbg))}
-body.t-mature .chunk li::marker{color:var(--kc)}
-body.t-mature main>.card:not(.chunk):not(.boss){background:color-mix(in srgb,var(--k-rule) 12%,var(--card));border-color:color-mix(in srgb,var(--k-rule) 26%,var(--card))}
-body.t-mature .boss{background:color-mix(in srgb,var(--k-text) 11%,var(--card));border-color:color-mix(in srgb,var(--k-text) 26%,var(--card))}
-body.t-mature .boss .opt{background:color-mix(in srgb,var(--card) 85%,var(--k-text) 3%)}
-body.t-mature .face{background:color-mix(in srgb,var(--k-formula) 16%,var(--card));border-color:color-mix(in srgb,var(--k-formula) 30%,var(--card));box-shadow:inset 0 -6px 0 var(--k-formula)}
-body.t-mature .face.back{background:color-mix(in srgb,var(--k-example) 24%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k-example) 40%,var(--card));box-shadow:inset 0 -6px 0 var(--k-example)}
-body.t-mature .btn[style*="var(--good)"]{background:color-mix(in srgb,var(--k-example) 35%,var(--card)) !important;color:var(--ink) !important}
-body.t-mature .btn[style*="var(--m-cards)"]{background:color-mix(in srgb,var(--k-rule) 22%,var(--card)) !important;border:none}
-body.t-mature nav button.on{background:var(--ink);color:var(--bg)}
 </style>
+<link rel="stylesheet" href="/theme/notebook.css">
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
 </head>
 <body>
 <header>
   <div class="hrow">
+    <a class="brand" href="/">→ יאללה לומדים</a>
     <h1 id="title" dir="auto"></h1>
     <span class="stat" id="level"></span>
     <span class="stat" id="points">⭐ 0</span>
@@ -278,6 +151,7 @@ body.t-mature nav button.on{background:var(--ink);color:var(--bg)}
   <button class="btn" id="breakDone"></button>
 </div></div>
 
+<script>window.TRACK_DATA={"page": "biology-9-dna", "title": "ביולוגיה ט׳, דנ״א ותאים", "skills": {"dna": "דנ״א וחלבונים", "cells": "חלוקת תאים", "eng": "שיבוט והנדסה גנטית"}, "causes": {}, "items": {"q0": {"s": "dna"}, "q1": {"s": "dna"}, "q2": {"s": "dna"}, "q3": {"s": "dna"}, "q4": {"s": "dna"}, "q5": {"s": "cells"}, "q6": {"s": "cells"}, "q7": {"s": "eng"}, "q8": {"s": "eng"}}};</script><script src="/track/recap.js"></script>
 <script id="lesson-data" type="application/json">{"title": "ביולוגיה 1: מדנ\"א, תאים והנדסה גנטית 🧬", "subject": "biology", "grade": "9", "lang": "he", "adhd": true, "focusMinutes": 10, "tone": "teen", "mascotName": "גני", "intro": "איך 4 אותיות בתא שלכם הופכות לשיער, לשרירים ולאינסולין — ואיך מעתיקים כבשה.", "chunks": [{"title": "דנ\"א = ספר מתכונים", "kind": "definition", "emoji": "📖🧬⬅️🍰", "body": "ה<b>דנ\"א<\/b> בגרעין הוא ספר מתכונים.<br>כל <b>גן<\/b> = מתכון ל<b>חלבון<\/b> אחד.<br>החלבונים עושים כמעט את כל העבודה בגוף.", "hook": "גן = מתכון, חלבון = העוגה 🍰", "predict": {"q": "כמה \"אותיות\" שונות יש בשפה של הדנ\"א?", "options": ["4", "26", "1000"], "answer": 0}}, {"title": "4 האותיות והזוגות", "kind": "fact", "emoji": "🅰️🤝🆃 🅲🤝🅶", "body": "בדנ\"א יש 4 בסיסים: <b>A, T, C, G<\/b>.<br>תמיד בזוגות: <b>A–T<\/b> ו-<b>C–G<\/b>.<br>ב-RNA אין T — במקומו <b>U<\/b>.", "hook": "אפל-טאבלט 🍎📱, כוס-גביע 🏆 (A–T, C–G)", "check": {"q": "מה הרצף המשלים ל-ATG בדנ\"א?", "options": ["TAC", "UAC", "ATG"], "answer": 0, "explain": "A↔T, T↔A, G↔C."}}, {"title": "שלב 1: שעתוק", "kind": "rule", "emoji": "📸📄", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><ellipse cx='62' cy='80' rx='54' ry='56' fill='#d6c2f6' stroke='#3a3550' stroke-width='4'/><path d='M40 50 q10 10 0 20 q-10 10 0 20 q10 10 0 20 M60 50 q10 10 0 20 q-10 10 0 20 q10 10 0 20' stroke='#3a3550' stroke-width='3' fill='none'/><text x='62' y='152' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">גרעין · דנ\"א<\/text><path d='M120 80 L150 80' stroke='#3a3550' stroke-width='4'/><path d='M142 71 L152 80 L142 89' stroke='#3a3550' stroke-width='4' fill='none'/><rect x='160' y='42' width='66' height='78' rx='8' fill='#fde4a6' stroke='#3a3550' stroke-width='4' transform='rotate(6 193 81)'/><circle cx='187' cy='72' r='3' fill='#3a3550'/><circle cx='199' cy='72' r='3' fill='#3a3550'/><path d='M186 78 Q193 85 200 78' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='193' y='152' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">mRNA = צילום<\/text><\/svg>", "body": "בגרעין מעתיקים את הגן למולקולת <b>mRNA<\/b> — זה ה<b>שעתוק<\/b>.<br>ה-mRNA יוצא מהגרעין לציטופלסמה.", "hook": "ספר יקר לא מוציאים מהספרייה — מצלמים דף 📸", "why": "למה צריך עותק? הדנ\"א נשאר מוגן בגרעין, והעותק יוצא אל הריבוזומים שנמצאים בחוץ."}, {"title": "שלב 2: תרגום", "kind": "example", "emoji": "👨‍🍳📿", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><ellipse cx='70' cy='70' rx='48' ry='34' fill='#aecbf5' stroke='#3a3550' stroke-width='4'/><circle cx='64' cy='62' r='3' fill='#3a3550'/><circle cx='76' cy='62' r='3' fill='#3a3550'/><path d='M63 68 Q70 75 77 68' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><rect x='10' y='104' width='220' height='16' rx='6' fill='#fde4a6' stroke='#3a3550' stroke-width='3'/><text x='70' y='117' font-size='12' text-anchor='middle' fill='#3a3550'>AUG GCU UUC ...<\/text><circle cx='140' cy='60' r='10' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><circle cx='162' cy='54' r='10' fill='#b7e4c7' stroke='#3a3550' stroke-width='3'/><circle cx='184' cy='48' r='10' fill='#ffcdaa' stroke='#3a3550' stroke-width='3'/><circle cx='206' cy='42' r='10' fill='#a9dfe3' stroke='#3a3550' stroke-width='3'/><text x='120' y='148' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">ריבוזום משרשר חומצות אמינו<\/text><\/svg>", "body": "ב<b>ריבוזום<\/b> קוראים את ה-mRNA, 3 אותיות בכל פעם — <b>קודון<\/b>.<br>כל קודון = חומצת אמינו אחת.<br>שרשרת חומצות אמינו = <b>חלבון<\/b>.", "hook": "3 אותיות = חרוז אחד בשרשרת 📿", "fun": "הריבוזום הוא השף היחיד שקורא מתכון בשלשות ולא מתבלבל.", "check": {"q": "איפה מתרחש התרגום?", "options": ["בגרעין", "בריבוזום", "בכרומוזום"], "answer": 1, "explain": "שעתוק בגרעין, תרגום בריבוזום."}}, {"title": "מוטציה נקודתית", "kind": "definition", "emoji": "✏️❌🔤", "body": "<b>מוטציה נקודתית<\/b> = שינוי של <b>אות אחת<\/b> ברצף הדנ\"א.<br>היא יכולה לשנות חומצת אמינו אחת — ולפעמים לקלקל את כל החלבון.", "example": "<b>אנמיה חרמשית<\/b>: אות אחת שהשתנתה בגן ההמוגלובין ← כדוריות אדומות בצורת חרמש שתוקעות כלי דם.", "fun": "ההבדל בין \"בואו נאכל, סבתא\" ל\"בואו נאכל סבתא\" — סימן אחד 😬", "why": "למה לפעמים אין שום השפעה? כי כמה קודונים שונים מקודדים לאותה חומצת אמינו."}, {"title": "מיטוזה", "kind": "rule", "emoji": "🧫⬅️👯", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><circle cx='40' cy='70' r='30' fill='#b7e4c7' stroke='#3a3550' stroke-width='4'/><circle cx='34' cy='66' r='3' fill='#3a3550'/><circle cx='46' cy='66' r='3' fill='#3a3550'/><path d='M33 72 Q40 79 47 72' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='40' y='124' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">46<\/text><path d='M76 70 L100 70' stroke='#3a3550' stroke-width='4'/><path d='M92 61 L102 70 L92 79' stroke='#3a3550' stroke-width='4' fill='none'/><circle cx='140' cy='70' r='26' fill='#b7e4c7' stroke='#3a3550' stroke-width='4'/><circle cx='134' cy='66' r='3' fill='#3a3550'/><circle cx='146' cy='66' r='3' fill='#3a3550'/><path d='M133 72 Q140 79 147 72' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='200' cy='70' r='26' fill='#b7e4c7' stroke='#3a3550' stroke-width='4'/><circle cx='194' cy='66' r='3' fill='#3a3550'/><circle cx='206' cy='66' r='3' fill='#3a3550'/><path d='M193 72 Q200 79 207 72' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='140' y='124' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">46<\/text><text x='200' y='124' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">46<\/text><text x='120' y='152' font-size='14' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">מיטוזה: 2 תאומים זהים<\/text><\/svg>", "body": "תא אחד ← <b>2 תאים זהים<\/b>, עם כל הכרומוזומים (46).<br>משמשת ל<b>גדילה ותיקון<\/b> — למשל ריפוי של פצע.", "hook": "מיטוזה = מכונת צילום 🖨️"}, {"title": "מיוזה", "kind": "fact", "emoji": "🧫⬅️🥚🐟", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><circle cx='34' cy='70' r='28' fill='#ffcdaa' stroke='#3a3550' stroke-width='4'/><circle cx='28' cy='66' r='3' fill='#3a3550'/><circle cx='40' cy='66' r='3' fill='#3a3550'/><path d='M27 72 Q34 79 41 72' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='34' y='122' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">46<\/text><path d='M66 70 L86 70' stroke='#3a3550' stroke-width='4'/><path d='M78 61 L88 70 L78 79' stroke='#3a3550' stroke-width='4' fill='none'/><circle cx='110' cy='70' r='17' fill='#ffcdaa' stroke='#3a3550' stroke-width='3'/><circle cx='104' cy='67' r='3' fill='#3a3550'/><circle cx='116' cy='67' r='3' fill='#3a3550'/><path d='M103 73 Q110 80 117 73' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='110' y='122' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">23<\/text><circle cx='148' cy='70' r='17' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><circle cx='142' cy='67' r='3' fill='#3a3550'/><circle cx='154' cy='67' r='3' fill='#3a3550'/><path d='M141 73 Q148 80 155 73' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='148' y='122' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">23<\/text><circle cx='186' cy='70' r='17' fill='#fde4a6' stroke='#3a3550' stroke-width='3'/><circle cx='180' cy='67' r='3' fill='#3a3550'/><circle cx='192' cy='67' r='3' fill='#3a3550'/><path d='M179 73 Q186 80 193 73' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='186' y='122' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">23<\/text><circle cx='224' cy='70' r='17' fill='#a9dfe3' stroke='#3a3550' stroke-width='3'/><circle cx='218' cy='67' r='3' fill='#3a3550'/><circle cx='230' cy='67' r='3' fill='#3a3550'/><path d='M217 73 Q224 80 231 73' stroke='#3a3550' stroke-width='3' fill='none' stroke-linecap='round'/><text x='224' y='122' font-size='13' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">23<\/text><text x='120' y='152' font-size='14' text-anchor='middle' fill='#3a3550' font-weight=\"bold\">מיוזה: 4 בני דודים שונים<\/text><\/svg>", "body": "תא אחד ← <b>4 תאי מין<\/b> (זרע או ביצית).<br>בכל אחד <b>חצי<\/b> מהכרומוזומים (23), וכל אחד שונה.", "hook": "מיטוזה = 2 תאומים 👯 · מיוזה = 4 בני דודים 👨‍👩‍👧‍👦", "why": "למה חצי? כדי שבהפריה 23 מאבא + 23 מאמא = 46 שוב.", "predict": {"q": "כמה כרומוזומים יש בתא זרע של אדם?", "options": ["46", "23", "92"], "answer": 1}}, {"title": "שיבוט", "kind": "example", "emoji": "🐑⬅️🐑🐑", "body": "<b>שיבוט<\/b> = יצירת יצור <b>זהה גנטית<\/b> לאחר.<br>לוקחים <b>גרעין<\/b> מתא גוף ומכניסים לביצית שהוציאו ממנה את הגרעין שלה.", "example": "הכבשה <b>דולי<\/b> (1996) — היונק הראשון ששובט מתא של יונק בוגר.", "check": {"q": "למי זהה הגנים של המשובט?", "options": ["לבעלת הביצית", "למי שתרם את הגרעין", "לאם הפונדקאית"], "answer": 1, "explain": "הדנ\"א נמצא בגרעין — והגרעין הגיע מהתורם."}}, {"title": "הנדסה גנטית", "kind": "text", "emoji": "✂️🧬🦠💉", "body": "<b>הנדסה גנטית<\/b> = העברת <b>גן<\/b> מיצור אחד ליצור אחר.<br>למשל: גן ה<b>אינסולין<\/b> של אדם מוכנס לחיידק, והחיידק מייצר אינסולין לחולי סוכרת.", "hook": "גזור-הדבק של גנים ✂️📋", "fun": "חיידק שעובד במשמרות במפעל תרופות — ולא מבקש העלאה.", "why": "למה זה עובד? כי הקוד הגנטי זהה כמעט בכל היצורים — חיידק \"קורא\" מתכון אנושי בלי בעיה."}], "flashcards": [{"front": "מה זה גן?", "back": "קטע דנ\"א = מתכון לחלבון", "emoji": "🧬"}, {"front": "זוגות הבסיסים בדנ\"א", "back": "A–T ו-C–G", "emoji": "🤝"}, {"front": "מה מחליף את T ב-RNA?", "back": "U", "emoji": "🔤"}, {"front": "שעתוק — מה ואיפה?", "back": "דנ\"א ← mRNA, בגרעין", "emoji": "📸"}, {"front": "תרגום — מה ואיפה?", "back": "mRNA ← חלבון, בריבוזום", "emoji": "👨‍🍳"}, {"front": "מה זה קודון?", "back": "3 אותיות = חומצת אמינו אחת", "emoji": "📿"}, {"front": "מוטציה נקודתית", "back": "שינוי של אות אחת בדנ\"א", "emoji": "✏️"}, {"front": "מיטוזה: כמה תאים, כמה כרומוזומים?", "back": "2 זהים, 46 בכל אחד", "emoji": "👯"}, {"front": "מיוזה: כמה תאים, כמה כרומוזומים?", "back": "4 שונים, 23 בכל אחד", "emoji": "🥚"}, {"front": "שיבוט", "back": "יצירת יצור זהה גנטית (דולי)", "emoji": "🐑"}, {"front": "הנדסה גנטית", "back": "העברת גן ליצור אחר (אינסולין בחיידק)", "emoji": "✂️"}], "quiz": [{"type": "tf", "q": "כל גן הוא מתכון לחלבון.", "answer": true, "explain": "נכון — זה הרעיון של \"מדנ\"א לחלבון\"."}, {"type": "mc", "q": "איזה בסיס נמצא מול A בדנ\"א?", "options": ["T", "G", "C"], "answer": 0, "explain": "A תמיד עם T."}, {"type": "match", "q": "התאימו שלב למקום", "pairs": [["שעתוק", "גרעין"], ["תרגום", "ריבוזום"], ["מיוזה", "יצירת תאי מין"], ["מיטוזה", "גדילה ותיקון"]], "explain": "שעתוק בגרעין, תרגום בריבוזום; מיטוזה לגדילה, מיוזה לתאי מין."}, {"type": "fill", "q": "3 אותיות ב-mRNA שמקודדות לחומצת אמינו אחת נקראות ___", "answers": ["קודון", "קודונים", "codon"], "explain": "קודון = שלישיית בסיסים."}, {"type": "mc", "q": "החליפו אות אחת בגן ההמוגלובין. איך קוראים לזה?", "options": ["מוטציה נקודתית", "שיבוט", "מיוזה"], "answer": 0, "explain": "שינוי של אות אחת = מוטציה נקודתית (כמו באנמיה חרמשית)."}, {"type": "mc", "q": "תא עור עם 46 כרומוזומים עובר מיטוזה. מה מתקבל?", "options": ["2 תאים עם 46", "4 תאים עם 23", "2 תאים עם 23"], "answer": 0, "explain": "מיטוזה = 2 עותקים זהים ומלאים."}, {"type": "tf", "q": "במיוזה כל ארבעת התאים זהים זה לזה.", "answer": false, "explain": "במיוזה התאים שונים — לכן אחים לא זהים."}, {"type": "fill", "q": "הכבשה המשובטת המפורסמת נקראה ___", "answers": ["דולי", "dolly", "דוֹלִי"], "explain": "דולי, 1996."}, {"type": "mc", "q": "מה עושים בהנדסה גנטית לייצור אינסולין?", "options": ["מכניסים גן אינסולין אנושי לחיידק", "משבטים אדם", "גורמים למוטציה באדם"], "answer": 0, "explain": "החיידק מקבל את הגן ומייצר את החלבון."}], "summary": ["גן = מתכון, חלבון = העוגה 🍰", "A–T, C–G; ב-RNA יש U במקום T", "שעתוק בגרעין 📸 ← תרגום בריבוזום 📿 (קודון = 3 אותיות)", "מוטציה נקודתית = אות אחת השתנתה (אנמיה חרמשית)", "מיטוזה = 2 תאומים (46) 👯 · מיוזה = 4 בני דודים (23)", "שיבוט = עותק גנטי (דולי) 🐑 · הנדסה גנטית = גזור-הדבק גן ✂️"], "teachBack": {"prompt": "אח שלך שואל: \"איך החיידק יודע לייצר אינסולין של בני אדם?\" — תסבירו במשפט-שניים.", "model": "מכניסים לחיידק את הגן האנושי לאינסולין (הנדסה גנטית). החיידק משעתק אותו ל-mRNA ומתרגם בריבוזום לחלבון — כי הקוד הגנטי זהה כמעט אצל כל היצורים."}}</script>
 <script>
 (function(){
@@ -629,20 +503,24 @@ function cards(onlyIdx){
 
 /* ---------- quiz: boss level, interleaved ---------- */
 function quiz(onlyIdx){
-  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0;
+  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0, total=list.length; const began=Date.now();
   const show=()=>{ view.innerHTML='';
-    if(k>=list.length){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
-      endScreen(right===list.length?'party':'happy', T.score+': '+right+' / '+list.length, ()=>go('quiz'), ['summary',T.toSummary]); return; }
+    if(k>=total){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
+      endScreen(right===total?'party':'happy', total<list.length?'סיימנו להיום':T.done, ()=>go('quiz'), ['summary',T.toSummary]);
+      window.Recap&&Recap.show(view,{title:'חידון',since:began,goSkill}); return; }
     const i=list[k];
-    view.appendChild(el('p',{class:'hint'}, CALM ? (HE?'שאלה ':'Question ')+(k+1)+' / '+list.length : '📝 '+(k+1)+' / '+list.length+'  '+'❤️'.repeat(list.length-k)));
+    view.appendChild(el('p',{class:'hint'}, CALM ? (HE?'שאלה ':'Question ')+(k+1)+' / '+list.length : '📝 '+(k+1)+' / '+list.length+'  <span class="bossbar"><i style="width:'+100*(list.length-k)/list.length+'%"></i></span>'));
     const c=el('div',{class:'card boss'});
     if(L.adhd && k===0 && !onlyIdx) c.appendChild(say('wow', T.bossLine));
     const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-quiz)'},k===list.length-1?T.finish:T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    c.appendChild(qBlock(L.quiz[i],ok=>{ if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
-    c.appendChild(row); view.appendChild(c); };
+    c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
+    c.appendChild(row); view.appendChild(c);
+    if(k && window.Recap) view.appendChild(el('button',{class:'btn ghost recap-end',onclick:()=>{ total=k; show(); }},'סיימתי להיום')); };
   show();
 }
+/* Practice only one topic of the quiz. */
+function goSkill(s){ const list=L.quiz.map((_,i)=>i).filter(i=>TRACK_DATA.items['q'+i].s===s); if(list.length) go('quiz',list); }
 function easyFirst(){ const idx=L.quiz.map((_,i)=>i); const head=idx.slice(0,2); return head.concat(shuffle(idx.slice(2))); }
 
 /* ---------- review: interleave weak cards + wrong questions ---------- */
@@ -654,7 +532,7 @@ function review(){
     const [t,i]=items[k]; view.appendChild(el('p',{class:'hint'},T.mixed+'  '+(k+1)+' / '+items.length));
     const c=el('div',{class:'card'}); const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-review)'},T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
+    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
     else { const fc=L.flashcards[i]; c.appendChild(el('p',{},'<b>'+fc.front+'</b>'));
       const reveal=el('button',{class:'btn ghost'},HE?'הראו תשובה':'Show answer'); c.appendChild(reveal);
       reveal.onclick=()=>{ reveal.replaceWith(el('div',{class:'box example'},fc.back));
@@ -688,6 +566,7 @@ function endScreen(mood,text,againFn,next){
 $('#title').innerHTML=L.title; stats(); progress();
 if(CALM) ['#level','#points','#streak'].forEach(s=>{ $(s).style.display='none'; });
 go(L.adhd ? 'home' : 'learn');
+{ const m=location.hash.match(/^#skill=(\w+)$/); if(m) goSkill(m[1]); }
 })();
 </script>
 </body>

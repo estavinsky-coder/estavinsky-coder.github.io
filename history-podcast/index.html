@@ -1,0 +1,118 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פודקאסט: המרוץ האימפריאליסטי</title>
+<link rel="icon" href="/icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
+<style>
+:root{--bg:#f6efe2;--card:#fffaf1;--ink:#2e2433;--soft:#6f6274;--accent:#d61f5c;--accent2:#e9822b;--n:#fbd7e3;--o:#ffe2c4;--line:#e6dccb;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1720;--card:#2a222e;--ink:#f3ece6;--soft:#b6a9b8;--accent:#ff5a8c;--accent2:#ffa45c;--n:#4a2a37;--o:#4a3626;--line:#3b3140;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1720;--card:#2a222e;--ink:#f3ece6;--soft:#b6a9b8;--accent:#ff5a8c;--accent2:#ffa45c;--n:#4a2a37;--o:#4a3626;--line:#3b3140;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 190px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,"Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:3px solid var(--accent);padding:14px 16px 12px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-family:"Secular One",Assistant,sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);margin:0;line-height:1.15}
+h1 span{color:var(--accent)}
+.sub{color:var(--soft);font-size:16px;margin:2px 0 10px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;border:0;cursor:pointer;border-radius:999px;min-height:48px;min-width:48px;color:var(--ink);background:var(--line)}
+#play{background:var(--accent);color:#fff;font-weight:700;padding:0 22px;font-size:20px}
+.speed{padding:0 14px;font-weight:600}
+.bar{flex:1;min-width:120px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+#warn{display:none;margin-top:10px;font-size:16px;background:var(--o);padding:8px 12px;border-radius:12px}
+main{padding:16px 16px 60px}
+.ch{font-family:"Secular One",Assistant,sans-serif;color:var(--accent);font-size:22px;margin:26px 0 8px}
+.ln{display:flex;gap:10px;margin:10px 0;cursor:pointer;align-items:flex-start}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;border:3px solid var(--ink)}
+.N .av{background:var(--n)}.O .av{background:var(--o)}
+.bub{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;transition:transform .2s,border-color .2s}
+.who{font-weight:700;font-size:15px;color:var(--soft)}
+.ln.on .bub{border-color:var(--accent);transform:scale(1.02);box-shadow:0 4px 0 var(--accent)}
+.ln.done .bub{opacity:.65}
+details#vs{margin-top:10px;font-size:16px}details#vs summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details#vs label{display:inline-block;margin:6px 0}select{font:inherit;font-size:16px;max-width:60vw;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+button.t{padding:0 14px;font-size:16px}.hint{color:var(--soft);font-size:14px;margin-top:6px}
+footer{color:var(--soft);font-size:15px;text-align:center;padding:10px 16px 30px}
+
+.wrap .hrow{margin-bottom:4px}#play{color:var(--accent-ink)}.hint,.who{font-size:16px}.ln.done .bub{opacity:1}.ln.on .bub{transform:none;box-shadow:none;border-width:3px;background:var(--tip)}
+@media(max-width:600px){header{position:static}.ctrl{position:static}}</style>
+<link rel="stylesheet" href="/theme/custom.css"><link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
+</head><body>
+<header><div class="wrap">
+<div class="hrow"><a class="brand" href="/">→ יאללה לומדים</a></div>
+<h1>🎙️ היסטוריה <span>בהליכה</span></h1>
+<div class="sub">נועה ועומר על המרוץ האימפריאליסטי · כ-7 דקות</div>
+<div class="ctrl">
+<button id="play" aria-label="נגן">▶ נגן</button>
+<button id="back" aria-label="שורה קודמת">⏮</button>
+<button id="fwd" aria-label="שורה הבאה">⏭</button>
+<button id="speed" class="speed" aria-label="מהירות">×1</button>
+<div class="bar"><i id="prog"></i></div>
+</div>
+<details id="vs"><summary>⚙️ בחירת קולות</summary>
+<label>👩 נועה: <select id="selN"></select></label> <button class="t" data-w="N">נסה</button><br>
+<label>🧑 עומר: <select id="selO"></select></label> <button class="t" data-w="O">נסה</button>
+<div class="hint">טיפ: בחרו קול אישה לנועה וקול גבר לעומר. במחשב, דפדפן Edge נותן את הקולות הכי טבעיים (Hila ו-Avri).</div>
+</details>
+<div id="warn">לא נמצא קול בעברית במכשיר הזה. אפשר לקרוא את התסריט, או לפתוח בטלפון (באייפון ובאנדרואיד בדרך כלל יש קול עברי).</div>
+</div></header>
+<main class="wrap" id="list"></main>
+<footer><div id="vq"></div>הקולות הם קולות ההקראה של המכשיר שלך. לחצו על כל שורה כדי לקפוץ אליה.</footer>
+<script>
+const L=[["ch", "פרק 1: המרוץ"], ["N", "היי, ברוכים הבאים ל״היסטוריה בהליכה״. אני נועה."], ["O", "ואני עומר. היום: איך כמה מדינות קטנות באירופה השתלטו כמעט על כל אפריקה וחלק גדול מאסיה."], ["N", "רגע, נתחיל מהמילה הקשה. מה זה בכלל אימפריאליזם?"], ["O", "אימפריאליזם זה כשמדינה מגדילה את השטח שלה, בכך שהיא משתלטת על ארצות אחרות ועל האנשים שגרים בהן. המטרה: יותר כוח ויותר כסף."], ["N", "אז אימפריה זו מדינה ששולטת על עמים אחרים, ואימפריאליזם זה הרצון להיות כזאת."], ["O", "בדיוק. והשטחים שנשלטו נקראים מושבות, או קולוניות."], ["N", "ומי התחיל?"], ["O", "הוותיקים, כבר מהמאה החמש עשרה: ספרד, פורטוגל, בריטניה וצרפת. במאה התשע עשרה הצטרפו החדשים: איטליה, גרמניה ובלגיה. ואפילו ארצות הברית ויפן."], ["N", "ואיך נראה השלטון הזה?"], ["O", "מיעוט קטן של אירופים שלט במיליוני תושבים. לתושבים לא היו זכויות אזרח, וכל התנגדות דוכאה בכוח. בקיצור: שלטון מפלה ומנצל."], ["N", "למה קוראים לזה מרוץ?"], ["O", "כי כל פעם שמדינה אחת התרחבה, כל השאר מיהרו להדביק אותה. מלך בלגיה אמר, בערך: אסור לבזבז זמן, לפני שאחרים יתפסו את המקומות הטובים."], ["N", "כמו שמירת מקום בקולנוע, רק עם יבשות."], ["O", "וכמובן, המנצחת הגדולה הייתה בריטניה, עם האימפריה הכי גדולה."], ["ch", "פרק 2: למה הם רצו את זה?"], ["N", "אוקיי, אבל למה? מה הניע אותם?"], ["O", "בספר יש ארבעה מניעים. הראשון: פוליטי־לאומי. יותר מושבות זה יותר יוקרה ויותר מעמד. כמו מספר עוקבים, רק למדינות."], ["N", "והשני?"], ["O", "כלכלי. המהפכה התעשייתית. המפעלים באירופה היו צריכים חומרי גלם בכמויות, ובזול, וגם עבודה זולה. התעשיינים והסוחרים לחצו על הממשלות לכבוש."], ["N", "ושמעתי שיש עוד בונוס."], ["O", "כן. כשהמעצמות נאבקו על שטחים רחוקים, זה הוריד את המתח ביניהן, ועזר למנוע מלחמה בתוך אירופה עצמה."], ["N", "ומה עם ססיל רודז?"], ["O", "רודז היה מראשי השלטון הבריטי באפריקה. הוא ראה מובטלים רעבים בלונדון, ואמר: מושבות יפתרו את הבעיה הסוציאלית. אדמה לעודף האוכלוסייה, ושווקים לסחורות. אחרת, הוא חשש, תפרוץ מלחמת אזרחים."], ["N", "ובקריקטורה המפורסמת הוא ענק, עם רגל אחת בקהיר ורגל אחת בקייפטאון."], ["ch", "פרק 3: איך הם הצדיקו את זה?"], ["N", "אבל אי אפשר רק להגיד ״אנחנו רוצים כסף״. מה עם שני המניעים האחרים?"], ["O", "המניע השלישי: מוסרי־תרבותי. הם טענו שהם מביאים תרבות ״נעלה״ לעמים שנחשבו בעיניהם נחשלים. המשורר קיפלינג קרא לזה ״משא האדם הלבן״."], ["N", "ואיך זה התחבר לגזענות?"], ["O", "גזענות שהתחפשה למדע. דרווין חקר בעלי חיים ומצא שבטבע החזק שורד. אחרים העתיקו את זה לבני אדם, וטענו שיש עמים נעלים. זה נקרא דרוויניזם חברתי."], ["N", "והמניע הרביעי: דת."], ["O", "נכון. מיסיונרים, שליחי הכנסייה, רצו להפיץ את הנצרות. המפורסם הוא ליווינגסטון. הוא גם נלחם בסחר העבדים וחיפש את מקורות הנילוס."], ["N", "ואז העיתונאי סטנלי מצא אותו, ואמר: ״דוקטור ליווינגסטון, אני מניח?״"], ["O", "כשאתה האירופי היחיד ביער, זה ניחוש די בטוח."], ["ch", "פרק 4: מה קרה באפריקה?"], ["N", "בוא נעבור לאפריקה עצמה. איך הם נכנסו?"], ["O", "בהתחלה היו להם רק תחנות מסחר בחוף, בעיקר לסחר בעבדים. מאמצע המאה התשע עשרה הם חדרו פנימה, בשביל שמן דקלים, כותנה וגומי."], ["N", "ואיך השתלטו בפועל?"], ["O", "שתי דרכים. חוזה או חרב. או שחתמו הסכם עם ראש השבט, ואם הוא סירב, כיבוש צבאי."], ["N", "והמלך לובנגולה חתם על מסמך שלא הבין, וגילה שוויתר על כל המכרות שלו."], ["O", "והתושבים התנגדו. הזולו מרדו ב-1877, ובסודן היה מרד בהנהגת אלמהדי ב-1883. המרידות דוכאו באכזריות."], ["N", "ומלחמת הבורים?"], ["O", "זה היה לבנים נגד לבנים. הבורים, מתיישבים ממוצא הולנדי, נגד הבריטים. על יהלומים וזהב. בור בהולנדית זה איכר."], ["N", "ומי נשארה עצמאית?"], ["O", "רק שתיים: אתיופיה וליבריה. הניצחון של אתיופיה על איטליה הפך לסמל גאווה לכל אפריקה."], ["N", "והכי קשה: קונגו."], ["O", "מלך בלגיה, לאופולד השני, הפך את קונגו לאחוזה פרטית שלו. התושבים סבלו מניצול ויחס מחפיר."], ["ch", "פרק 5: ברלין, פשודה וניהול"], ["N", "ואיך המעצמות לא רבו ביניהן?"], ["O", "הן ניסו. ב-1885, בהסכם ברלין, קבעו: מי שמשתלט על אזור חייב להודיע לאחרות. בלי אף נציג אפריקאי, אגב."], ["N", "ובכל זאת כמעט הייתה מלחמה."], ["O", "ב-1898, בפשודה שבסודן, בריטניה וצרפת היו על סף מלחמה על מקורות הנילוס. בסוף צרפת נסוגה."], ["N", "ואיך ניהלו את המושבות?"], ["O", "כל מעצמה הקימה משרד מושבות, שמינה מושל לכל מושבה. והם שרטטו גבולות חדשים בלי להתחשב בשבטים. שבטים שלמים נחתכו לשניים."], ["N", "ובריטניה מול צרפת?"], ["O", "בריטניה שלטה בעזרת המנהיגים המסורתיים, ולימדה גם בשפות המקומיות. צרפת רצתה ״לתרבת״: מנהיגים עם השכלה צרפתית, ובית ספר צרפתי לגמרי."], ["ch", "פרק 6: השורה התחתונה"], ["N", "אז היה בזה משהו טוב?"], ["O", "היו שינויים: מסילות ברזל, כבישים, ערים כמו דקר וניירובי, וחיסונים שהורידו את תמותת התינוקות. אבל גם ניצול, הפרדה גזעית, ושכונות עוני."], ["N", "ויש פתגם אפריקני שמסכם את זה."], ["O", "כשבאו הלבנים, לנו הייתה האדמה ולהם התנ״ך. עכשיו לנו התנ״ך ולהם האדמה."], ["N", "וואו. ומה יצא מכל זה בסוף?"], ["O", "התושבים הבינו שהאירופים לא יחילו עליהם חופש ושוויון. וזה הזרע של תנועות השחרור הלאומיות."], ["N", "אז לסיכום: אימפריאליזם זה השתלטות בשביל כוח וכסף. ארבעת המניעים: פוליטי־לאומי, כלכלי, מוסרי־תרבותי ודתי."], ["O", "ובאפריקה: חוזה או חרב, ברלין ופשודה, גבולות בסרגל, וקדמה שהגיעה עם מחיר כבד."], ["N", "זהו להיום. עכשיו לכו לדף הלימוד ותנצחו בחידון הגדול!"]];
+const list=document.getElementById('list');const rows=[];let nextIsCh=false;
+L.forEach(l=>{if(l[0]==='ch'){const h=document.createElement('div');h.className='ch';h.textContent=l[1];list.appendChild(h);nextIsCh=true;return;}
+ const d=document.createElement('div');d.className='ln '+l[0];
+ d.innerHTML='<div class="av">'+(l[0]==='N'?'👩':'🧑')+'</div><div class="bub"><div class="who">'+(l[0]==='N'?'נועה':'עומר')+'</div></div>';
+ d.querySelector('.bub').appendChild(document.createTextNode(l[1]));d.onclick=()=>go(rows.indexOf(d));
+ d._t=l[1];d._w=l[0];d._ch=nextIsCh&&rows.length>0;nextIsCh=false;list.appendChild(d);rows.push(d);});
+const synth=window.speechSynthesis;let idx=0,playing=false,rate=1,voices=[],vN=null,vO=null,timer=null,token=0;
+const GOOD=/natural|online|neural|enhanced|premium|google/i,FEM=/hila|carmit|female|woman/i,MAL=/avri|asaf|male|man\b/i;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function score(v){return (GOOD.test(v.name)?10:0)+(v.localService?0:2);}
+function fill(sel,cur){sel.innerHTML='';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name;if(v===cur)o.selected=true;sel.appendChild(o);});}
+function pick(){if(!synth)return;voices=synth.getVoices().filter(v=>/^(he|iw)/i.test(v.lang)).sort((a,b)=>score(b)-score(a));
+ const byName=n=>voices.find(v=>v.name===n);
+ vN=byName(store.get('pod_vN'))||voices.find(v=>FEM.test(v.name)&&GOOD.test(v.name))||voices.find(v=>FEM.test(v.name))||voices[0]||null;
+ vO=byName(store.get('pod_vO'))||voices.find(v=>v!==vN&&MAL.test(v.name)&&GOOD.test(v.name))||voices.find(v=>v!==vN&&MAL.test(v.name))||voices.find(v=>v!==vN)||vN;
+ fill(selN,vN);fill(selO,vO);
+ document.getElementById('vq').textContent=voices.length<2&&voices.length?'במכשיר הזה יש רק קול עברי אחד, ולכן לשני הדוברים יהיה אותו קול.':'';}
+const selN=document.getElementById('selN'),selO=document.getElementById('selO');
+selN.onchange=()=>{vN=voices.find(v=>v.name===selN.value);store.set('pod_vN',selN.value)};
+selO.onchange=()=>{vO=voices.find(v=>v.name===selO.value);store.set('pod_vO',selO.value)};
+document.querySelectorAll('button.t').forEach(b=>b.onclick=()=>{stop();speakText(b.dataset.w==='N'?'שלום, אני נועה.':'שלום, אני עומר.',b.dataset.w,()=>{});});
+if(synth){pick();synth.onvoiceschanged=pick;}
+let AC=null;function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
+ [[523,0],[784,.18]].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.03);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.65);});}catch(e){}}
+function sentences(t){return t.match(/[^.?!:]+[.?!:]*["״”]?\s*/g)||[t];}
+function speakText(text,who,done){const my=++token;const parts=sentences(text).map(x=>x.trim()).filter(Boolean);let i=0;
+ const v=who==='N'?vN:vO;
+ const next=()=>{if(my!==token)return;if(i>=parts.length){done();return;}
+  const p=parts[i++];const u=new SpeechSynthesisUtterance(p);u.lang='he-IL';if(v)u.voice=v;
+  u.rate=rate*(who==='N'?1.02:0.97);u.pitch=(vN===vO&&who==='O')?0.95:1;
+  u.onend=()=>{if(my!==token)return;timer=setTimeout(next,/[?]$/.test(p)?380:/[,،]$/.test(p)?200:280);};
+  u.onerror=u.onend;synth.speak(u);};
+ next();}
+function mark(){rows.forEach((r,i)=>{r.classList.toggle('on',i===idx);r.classList.toggle('done',i<idx)});document.getElementById('prog').style.width=(idx/rows.length*100)+'%';}
+function play(first){if(!synth)return;clearTimeout(timer);synth.cancel();
+ if(idx>=rows.length){stop();idx=0;mark();return;}
+ const r=rows[idx];mark();r.scrollIntoView({behavior:'smooth',block:'center'});
+ const start=()=>speakText(r._t,r._w,()=>{if(!playing)return;const prev=rows[idx];idx++;
+   const n=rows[idx];let gap=n&&n._w!==prev._w?650:400;
+   if(n&&n._ch){gap=2200;timer=setTimeout(()=>{if(playing)chime();},500);}
+   timer=setTimeout(()=>{if(playing)play();},gap);});
+ if(!first&&r._ch){chime();timer=setTimeout(start,1400);}else start();}
+function stop(){playing=false;token++;clearTimeout(timer);if(synth)synth.cancel();document.getElementById('play').textContent='▶ נגן';}
+function go(i){idx=Math.max(0,Math.min(rows.length-1,i));if(playing){token++;play(true);}else mark();}
+document.getElementById('play').onclick=()=>{if(!synth){document.getElementById('warn').style.display='block';return;}
+ if(!voices.length)pick();if(!voices.length)document.getElementById('warn').style.display='block';
+ if(playing){stop();}else{playing=true;document.getElementById('play').textContent='⏸ עצור';play(true);}};
+document.getElementById('back').onclick=()=>go(idx-1);
+document.getElementById('fwd').onclick=()=>go(idx+1);
+const sp=[1,1.15,0.9];document.getElementById('speed').onclick=e=>{rate=sp[(sp.indexOf(rate)+1)%sp.length];e.target.textContent='×'+rate;if(playing){token++;play(true);}};
+mark();
+</script></body></html>

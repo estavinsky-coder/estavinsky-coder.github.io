@@ -1,0 +1,24 @@
+/* Notebook look for pages with their own layout (not built from the study-page template). Load after the page's own <style>, before easy.css. */
+html:root:root:root{
+  --bg:#fdfdf9;--grid:#d6e1f4;--margin:#e2564f;--card:#fff;--surface:#fff;--surface-2:#eef4fd;
+  --ink:#1d2f7a;--text:#1d2f7a;--fg:#1d2f7a;--muted:#525d92;--soft:#525d92;--line:#b9c6e6;
+  --accent:#2f4fb5;--brand:#2f4fb5;--accent-ink:#fff;--brand-ink:#fff;--accent-soft:#dfeaff;--accent2:#2f4fb5;
+  --good:#0c6b4e;--good-bg:#dff5ea;--good-soft:#dff5ea;--bad:#a8324a;--bad-bg:#ffe6ea;--bad-soft:#ffe6ea;
+  --tip:#fff8d6;--tip-line:#e8d27a;--mark:#ffe14d;--n:#ffc9d9;--o:#ffd9a0;
+  --display:Rubik,system-ui,sans-serif;--body:Rubik,system-ui,sans-serif;--r:0px;color-scheme:light}
+html[data-theme="dark"]:root:root:root{
+  --bg:#131a35;--grid:#1e2849;--margin:#b5524f;--card:#1d2648;--surface:#1d2648;--surface-2:#26315a;
+  --ink:#e6ebff;--text:#e6ebff;--fg:#e6ebff;--muted:#aab4de;--soft:#aab4de;--line:#3a4675;
+  --accent:#a9bdff;--brand:#a9bdff;--accent-ink:#131a35;--brand-ink:#131a35;--accent-soft:#2b3768;--accent2:#a9bdff;
+  --good:#7fe0b8;--good-bg:#173f3c;--good-soft:#173f3c;--bad:#ffabb9;--bad-bg:#452338;--bad-soft:#452338;
+  --tip:#2f3154;--tip-line:#5d5a3a;--mark:#7a6410;--n:#4a2a37;--o:#4a3626;color-scheme:dark}
+html body{font-family:Rubik,system-ui,"Segoe UI",Arial,sans-serif;line-height:1.65;background:
+  repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 26px),var(--bg)}
+html body :is(h1,h2,h3,b,strong,button,.ch){font-family:Rubik,system-ui,sans-serif}
+html body :is(h1,.ch){font-weight:700}
+html body :is(button,div,section,article,details,summary,nav,span,a,select,input,i):not(.av,.dots i,.f){border-radius:0}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 auto 12px}
+.brand{flex:1;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:500;font-size:17px;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card.recap{display:block;min-height:0;cursor:auto;transform:none;border-top-width:1.5px}
+html body :is(.bar,.mini){background:var(--card);border:1.5px solid var(--line)}

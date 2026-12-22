@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>האימפריאליזם באפריקה – חלק 2 🌍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Heebo:wght@400;500;700;800&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/icon.png?v=2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -116,72 +118,14 @@ textarea{min-height:90px;resize:vertical}
 .pop{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-
-/* Blocks theme: solid pastel blocks, big modern headings, flat (no outlines, no 3D shadows) */
-:root{
-  --bg:#fbf7f2; --card:#ffffff; --ink:#2f3b35; --muted:#6c7570; --line:#ece6dc; --on:#2f3b35;
-  --accent:#2f3b35; --radius:26px;
-  --k-definition:#c9ddf6; --k-rule:#fde3b8; --k-formula:#e2d8f8; --k-example:#c8ecd8; --k-fact:#c4e9ea; --k-text:#f9d3e0;
-  --m-learn:#c9ddf6; --m-cards:#fde3b8; --m-quiz:#f9d3e0; --m-summary:#c8ecd8; --m-review:#e2d8f8;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1e1d1b; --card:#2a2926; --ink:#f1ece4; --muted:#b5afa5; --line:#3a3833; --on:#1e1d1b; --accent:#f1ece4;
-    --k-definition:#9fbbe0; --k-rule:#e8c890; --k-formula:#c1b2e6; --k-example:#9fd4b6; --k-fact:#98cfd1; --k-text:#e6aec2;
-    --m-learn:#9fbbe0; --m-cards:#e8c890; --m-quiz:#e6aec2; --m-summary:#9fd4b6; --m-review:#c1b2e6;
-  }
-}
-body{font-family:Heebo,"Segoe UI",Arial,sans-serif;background-image:none}
-b,strong,h1,h2,h3,.btn,.mission,.kind,.stat,nav button,.face,.feedback,.box .lbl{font-family:Heebo,"Segoe UI",Arial,sans-serif}
-header{background:var(--bg);backdrop-filter:none;border-bottom:none}
-h1{font-weight:800}
-.stat{font-weight:700}
-.progress{height:10px}
-.progress>div{background:var(--ink)}
-nav button{font-weight:700;border-radius:16px}
-nav button.on{background:var(--ink);color:var(--bg)}
-
-main{counter-reset:ch}
-.card{border:none;box-shadow:none;border-radius:var(--radius)}
-.chunk{counter-increment:ch;border:none;box-shadow:none;background:var(--kc);color:#24302a}
-.chunk .kind{background:rgba(255,255,255,.6);color:#24302a;font-weight:700;letter-spacing:.02em}
-.chunk .kind::before{content:counter(ch, decimal-leading-zero) " · "}
-.chunk h2{font-weight:800;font-size:1.65em;line-height:1.25;color:#1c2722}
-.chunk b{background:rgba(255,255,255,.65);color:#1c2722;font-weight:700}
-.chunk .pic{background:rgba(255,255,255,.7);border-radius:22px;padding:8px}
-.chunk .box{border:none;border-radius:20px;background:rgba(255,255,255,.62);color:#24302a}
-.chunk .box .lbl{color:#24302a;font-weight:700}
-.chunk .opt{background:rgba(255,255,255,.8);color:#24302a}
-.chunk .opt.good{background:#e3f6ea} .chunk .opt.bad{background:#fde6ea}
-.chunk .feedback span{color:#24302a}
-.chunk .btn.ghost{background:rgba(255,255,255,.7);color:#24302a}
-
-.box{border:none;border-radius:20px}
-.btn{box-shadow:none;border-radius:16px;font-weight:700}
-.btn:active{transform:scale(.97);box-shadow:none}
-.btn:not([style*="--b"]){background:var(--ink);color:var(--bg)}
-.btn[style*="var(--bad)"]{background:#f6c6cf !important;color:#5e2030}
-.btn[style*="var(--good)"]{background:#bfe8cf !important;color:#1f4a34}
-.btn.ghost{background:var(--card);border:none;box-shadow:none;color:var(--ink)}
-.opt{border:none;border-radius:18px;background:var(--card)}
-.opt.good{outline:3px solid #8fd1a9} .opt.bad{outline:3px solid #eea3b3} .opt.sel{outline:3px solid var(--ink)}
-.opt:hover:not(:disabled){outline:3px solid var(--line)}
-input.fill,textarea{border:none;background:var(--card);border-radius:18px}
-.mission{box-shadow:none;border-radius:26px;font-weight:700}
-.bubble{border:none}
-.face{background:var(--m-cards);color:#2f3b35;font-weight:700}
-.face.back{background:var(--m-summary)}
-.badge{border:none;background:var(--m-review);color:#2f3b35}
-.boss{background:var(--m-quiz);border:none;box-shadow:none;color:#2f3b35}
-.boss .opt{background:rgba(255,255,255,.8);color:#24302a}
-.bubble{font-weight:400}
-.boss .btn:not(.ghost),.chunk .btn:not(.ghost){background:#2f3b35 !important;color:#fbf7f2 !important}
-.boss .opt.good{background:#e3f6ea} .boss .opt.bad{background:#fde6ea}
 </style>
+<link rel="stylesheet" href="/theme/notebook.css">
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
 </head>
 <body>
 <header>
   <div class="hrow">
+    <a class="brand" href="/">→ יאללה לומדים</a>
     <h1 id="title" dir="auto"></h1>
     <span class="stat" id="level"></span>
     <span class="stat" id="points">⭐ 0</span>
@@ -201,6 +145,7 @@ input.fill,textarea{border:none;background:var(--card);border-radius:18px}
   <button class="btn" id="breakDone"></button>
 </div></div>
 
+<script>window.TRACK_DATA={"page": "history-imperialism-2", "title": "היסטוריה ט׳, אימפריאליזם 2", "skills": {"take": "ההשתלטות על אפריקה", "congo": "קונגו והסכם ברלין", "rule": "השלטון במושבות והתוצאות"}, "causes": {}, "items": {"q0": {"s": "take"}, "q1": {"s": "take"}, "q3": {"s": "take"}, "q6": {"s": "take"}, "q2": {"s": "congo"}, "q5": {"s": "congo"}, "q4": {"s": "rule"}, "q7": {"s": "rule"}, "q8": {"s": "rule"}}};</script><script src="/track/recap.js"></script>
 <script id="lesson-data" type="application/json">{"title": "האימפריאליזם באפריקה – חלק 2 🌍", "subject": "history", "grade": "9", "lang": "he", "adhd": true, "focusMinutes": 10, "tone": "teen", "mascotName": "היסטוריק", "intro": "איך אירופה נכנסה ללב אפריקה, איך התושבים הגיבו, ומה נשאר מזה עד היום? עמ׳ 16–21.", "chunks": [{"title": "מהחוף אל לב היבשת", "kind": "fact", "emoji": "🏖️➡️🌳", "body": "בהתחלה היו לאירופים רק <b>תחנות מסחר בחוף<\/b>, בעיקר לסחר בעבדים.<br>מאמצע המאה ה-19 חדרו פנימה, בשביל <b>חומרי גלם<\/b>: שמן דקלים, כותנה וגומי.", "hook": "עבדים ⛓️ ← הוחלפו בגומי ובכותנה 🌴. ב-1807 בריטניה אסרה סחר בבני אדם.", "predict": {"q": "נחשו: מה החליף את סחר העבדים?", "options": ["סחר בחומרי גלם", "סחר בנשק", "תיירות"], "answer": 0}}, {"title": "שתי דרכים להשתלט", "kind": "rule", "emoji": "📜⚔️", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><rect x='12' y='30' width='86' height='86' rx='12' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><text x='55' y='86' font-size='40' text-anchor='middle'>⚔️<\/text><rect x='142' y='30' width='86' height='86' rx='12' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><text x='185' y='86' font-size='40' text-anchor='middle'>📜<\/text><text x='120' y='82' font-size='20' font-weight='bold' fill='#3a3550' text-anchor='middle'>או<\/text><text x='55' y='140' font-size='15' font-weight='bold' fill='#3a3550' text-anchor='middle'>כיבוש<\/text><text x='185' y='140' font-size='15' font-weight='bold' fill='#3a3550' text-anchor='middle'>הסכם<\/text><\/svg>", "body": "1. <b>הסכמים וחוזים<\/b> עם ראשי שבטים.<br>2. מי שסירב? <b>כיבוש צבאי<\/b> ומלחמות קשות.", "hook": "חוזה או חרב.", "example": "המלך לובנגולה כתב למלכה ויקטוריה: חתם על מסמך שלא הבין, וגילה שוויתר על <b>כל המכרות<\/b> בארצו.", "check": {"q": "מה קרה כששליט מקומי סירב לחתום?", "options": ["האירופים ויתרו", "כיבוש צבאי", "הוא קיבל פרס"], "answer": 1, "explain": "סירוב = כיבוש צבאי."}}, {"title": "התושבים מתנגדים", "kind": "text", "emoji": "✊🔥", "body": "<b>1877<\/b>: שבט הזולו מרד בבריטים בדרום אפריקה.<br><b>1883<\/b>: מרד בסודאן בהנהגת ״<b>אלמהדי<\/b>״.<br>המרידות דוכאו באכזריות.", "hook": "זולו בדרום, מהדי בצפון.", "example": "שיר ממערב אפריקה (1900) מתאר אירופים שהגיעו בדיבורים מתוקים, ״באנו לסחור״, ובסוף שינו את הטון."}, {"title": "לבנים נגד לבנים: מלחמת הבורים", "kind": "fact", "emoji": "🇬🇧⚔️🇳🇱💎", "body": "<b>הבורים<\/b>, מתיישבים ממוצא הולנדי בדרום אפריקה, נלחמו בבריטים שרצו את מכרות ה<b>יהלומים והזהב<\/b> שלהם (1899–1902). הבריטים ניצחו באכזריות.", "hook": "״בור״ בהולנדית = איכר 🧑‍🌾.", "fun": "גם בין האירופים עצמם, כשיש יהלומים על השולחן, הנימוס נעלם מהר.", "check": {"q": "על מה נלחמו הבריטים והבורים?", "options": ["יהלומים וזהב", "מקורות הנילוס", "נמלים בסין"], "answer": 0, "explain": "על אזורים עשירים במחצבי יהלומים וזהב."}}, {"title": "מי נשארה עצמאית?", "kind": "definition", "emoji": "🇪🇹🏆", "body": "רק <b>אתיופיה<\/b> ו<b>ליבריה<\/b>.<br>אתיופיה ניצחה את איטליה, וזה הפך ל<b>סמל גאווה<\/b> לעמי אפריקה.", "hook": "א׳ ול׳: אתיופיה וליבריה – ״אל תתעסקו איתנו״.", "why": "איך דעת הקהל באירופה ראתה את המרידות? לא כמאבק על חירות, אלא כ״כפיות טובה״ כלפי מי שבאו ״להביא קדמה״."}, {"title": "קונגו: האחוזה של המלך", "kind": "example", "emoji": "🇧🇪👑🐍", "body": "מלך בלגיה <b>לאופולד השני<\/b> הפך את קונגו ל<b>אחוזה פרטית<\/b> שלו. התושבים סבלו מיחס מחפיר וניצול.", "hook": "קריקטורה מ-1906, ״בטבעת הגומי״: לאופולד כנחש שחונק את קונגו.", "check": {"q": "מה היה מיוחד בקונגו?", "options": ["הייתה עצמאית", "הייתה רכוש פרטי של מלך", "נשלטה בידי יפן"], "answer": 1, "explain": "קונגו הייתה אחוזה פרטית של לאופולד השני."}}, {"title": "הסכם ברלין (1885)", "kind": "rule", "emoji": "🤝📜🗺️", "body": "המעצמות נפגשו בברלין כדי למנוע מתחים. נקבע: מי שמשתלט על אזור <b>חייב להודיע<\/b> לאחרות. הן גם התחייבו למנוע סחר בעבדים.", "hook": "ברלין = ״חוקי המשחק״ של חלוקת אפריקה.", "fun": "אף נציג אפריקאי לא הוזמן. חלוקת עוגה שבה העוגה לא קיבלה הזמנה.", "predict": {"q": "נחשו: כמה נציגים אפריקאים השתתפו בוועידת ברלין?", "options": ["אפס", "עשרה", "חצי מהמשתתפים"], "answer": 0}}, {"title": "פשודה: כמעט מלחמה", "kind": "fact", "emoji": "⚡🇬🇧🇫🇷", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><path d='M120 10 q16 40 0 70 q-16 40 8 75' stroke='#a9dfe3' stroke-width='14' fill='none'/><text x='150' y='24' font-size='13' font-weight='normal' fill='#3a3550' text-anchor='middle'>הנילוס<\/text><circle cx='60' cy='95' r='22' fill='#aecbf5' stroke='#3a3550' stroke-width='3'/><circle cx='54' cy='92' r='3' fill='#3a3550'/><circle cx='66' cy='92' r='3' fill='#3a3550'/><path d='M53 104 q7 -6 14 0' stroke='#3a3550' stroke-width='3' fill='none'/><path d='M50 86 l7 4 M70 86 l-7 4' stroke='#3a3550' stroke-width='3'/><circle cx='180' cy='95' r='22' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><circle cx='174' cy='92' r='3' fill='#3a3550'/><circle cx='186' cy='92' r='3' fill='#3a3550'/><path d='M173 104 q7 -6 14 0' stroke='#3a3550' stroke-width='3' fill='none'/><path d='M170 86 l7 4 M190 86 l-7 4' stroke='#3a3550' stroke-width='3'/><text x='60' y='62' font-size='18' text-anchor='middle'>🇬🇧<\/text><text x='180' y='62' font-size='18' text-anchor='middle'>🇫🇷<\/text><text x='120' y='104' font-size='22' text-anchor='middle'>⚡<\/text><text x='120' y='150' font-size='14' font-weight='bold' fill='#3a3550' text-anchor='middle'>פשודה 1898<\/text><\/svg>", "body": "התחרות נמשכה. גרמניה תפסה את טוגו וקמרון.<br>ב-<b>1898<\/b>, בפשודה שבסודן, בריטניה וצרפת היו <b>על סף מלחמה<\/b> על מקורות הנילוס. צרפת נסוגה.", "hook": "פשודה = פ׳ של פיצוץ שכמעט קרה 💥.", "check": {"q": "איך הסתיים משבר פשודה?", "options": ["מלחמה גדולה", "צרפת עזבה את סודן", "בריטניה עזבה את אפריקה"], "answer": 1, "explain": "צרפת נסוגה, והסכסוך הסתיים."}}, {"title": "ניהול המושבות", "kind": "definition", "emoji": "🏛️📏", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><rect x='14' y='14' width='212' height='118' rx='14' fill='#b7e4c7' stroke='#3a3550' stroke-width='3'/><line x1='110' y1='14' x2='110' y2='132' stroke='#3a3550' stroke-width='4' stroke-dasharray='8 5'/><line x1='14' y1='80' x2='110' y2='80' stroke='#3a3550' stroke-width='4' stroke-dasharray='8 5'/><circle cx='92' cy='52' r='11' fill='#ffcdaa' stroke='#3a3550' stroke-width='3'/><circle cx='86' cy='49' r='3' fill='#3a3550'/><circle cx='98' cy='49' r='3' fill='#3a3550'/><ellipse cx='92' cy='59' rx='4' ry='5' fill='#3a3550'/><circle cx='128' cy='52' r='11' fill='#ffcdaa' stroke='#3a3550' stroke-width='3'/><circle cx='122' cy='49' r='3' fill='#3a3550'/><circle cx='134' cy='49' r='3' fill='#3a3550'/><ellipse cx='128' cy='59' rx='4' ry='5' fill='#3a3550'/><circle cx='110' cy='100' r='11' fill='#ffcdaa' stroke='#3a3550' stroke-width='3'/><circle cx='104' cy='97' r='3' fill='#3a3550'/><circle cx='116' cy='97' r='3' fill='#3a3550'/><ellipse cx='110' cy='107' rx='4' ry='5' fill='#3a3550'/><rect x='150' y='138' width='80' height='14' rx='3' fill='#fde4a6' stroke='#3a3550' stroke-width='3'/><text x='110' y='155' font-size='14' font-weight='normal' fill='#3a3550' text-anchor='middle'>📏<\/text><text x='60' y='40' font-size='13' font-weight='normal' fill='#3a3550' text-anchor='middle'>מושבה א׳<\/text><text x='170' y='100' font-size='13' font-weight='normal' fill='#3a3550' text-anchor='middle'>מושבה ב׳<\/text><\/svg>", "body": "בכל מדינה הוקם <b>משרד המושבות<\/b>, שמינה <b>מושל<\/b> לכל מושבה. האירופים שרטטו <b>גבולות חדשים<\/b> בלי להתחשב בשבטים, ושבטים פוצלו.", "hook": "גבולות בסרגל 📏 = שבטים חתוכים.", "why": "למה גבולות רבים באפריקה ישרים במפה? כי שורטטו באירופה, בלי לשאול מי חי שם."}, {"title": "בריטניה מול צרפת", "kind": "rule", "emoji": "🇬🇧🆚🇫🇷", "body": "<b>בריטניה<\/b>: שלטה דרך <b>מנהיגים מסורתיים<\/b>; בבית הספר גם שפות מקומיות.<br><b>צרפת<\/b>: מינתה מנהיגים חדשים עם השכלה צרפתית; בית ספר צרפתי לגמרי, כדי ״<b>לתרבת<\/b>״.", "hook": "ב׳ = בעזרת המקומיים. צ׳ = צרפתי ״מכף רגל ועד ראש״.", "check": {"q": "איזו מדינה ראתה במושבות ״צרפת שמעבר לים״?", "options": ["בריטניה", "צרפת", "בלגיה"], "answer": 1, "explain": "צרפת רצתה להטמיע את התושבים בתרבות שלה."}}, {"title": "קדמה וערים", "kind": "example", "emoji": "🚂🌉🏙️", "body": "נבנו סכרים, <b>מסילות ברזל<\/b>, גשרים וכבישים, בשביל האירופים, אבל שירתו גם מקומיים. ערים צמחו (דקר, אקרה, ניירובי), עם <b>הפרדה גזעית<\/b>: שכונות עוני מול שכונות לבנים.", "hook": "עיור = מעבר מכפר לעיר.", "fun": "ענף הטניס הגיע לאפריקה דרך העובדים בבתי האירופים. 🎾"}, {"title": "התוצאה: זרעים של שחרור", "kind": "text", "emoji": "💉🌱✊", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><line x1='120' y1='30' x2='120' y2='142' stroke='#3a3550' stroke-width='4'/><rect x='90' y='140' width='60' height='10' rx='4' fill='#ffcdaa' stroke='#3a3550' stroke-width='3'/><line x1='40' y1='48' x2='200' y2='40' stroke='#3a3550' stroke-width='4'/><path d='M14 50 q26 34 52 0 z' fill='#b7e4c7' stroke='#3a3550' stroke-width='3'/><path d='M174 42 q26 34 52 0 z' fill='#f7bcd3' stroke='#3a3550' stroke-width='3'/><text x='40' y='104' font-size='16' font-weight='normal' fill='#3a3550' text-anchor='middle'>🚂💉<\/text><text x='40' y='124' font-size='14' font-weight='bold' fill='#3a3550' text-anchor='middle'>קדמה<\/text><text x='200' y='96' font-size='16' font-weight='normal' fill='#3a3550' text-anchor='middle'>🏚️⛓️<\/text><text x='200' y='116' font-size='14' font-weight='bold' fill='#3a3550' text-anchor='middle'>ניצול<\/text><\/svg>", "body": "<b>חיסונים<\/b> הורידו את תמותת התינוקות. אבל היחס המזלזל לימד את התושבים: האדם הלבן לא יחיל עליהם <b>חופש ושוויון<\/b>. כך נולדו <b>תנועות השחרור הלאומיות<\/b>.", "hook": "פתגם אפריקני: ״כשבאו הלבנים, לנו האדמה ולהם התנ״ך. עכשיו לנו התנ״ך ולהם האדמה.״", "check": {"q": "מה הייתה אחת התוצאות לטווח הארוך?", "options": ["תנועות שחרור לאומיות", "אירופה עזבה מיד", "כולם קיבלו זכויות שוות"], "answer": 0, "explain": "הקרקע להתעוררות תנועות השחרור."}}], "flashcards": [{"front": "שתי דרכי השתלטות", "back": "הסכמים עם ראשי שבטים, או כיבוש צבאי", "emoji": "📜"}, {"front": "הבורים", "back": "מתיישבים ממוצא הולנדי; ״בור״ = איכר", "emoji": "🧑‍🌾"}, {"front": "מלחמת הבורים", "back": "1899–1902, בריטים נגד בורים, על יהלומים וזהב", "emoji": "💎"}, {"front": "נשארו עצמאיות", "back": "אתיופיה וליבריה", "emoji": "🇪🇹"}, {"front": "לאופולד השני", "back": "מלך בלגיה; קונגו הייתה אחוזה פרטית שלו", "emoji": "👑"}, {"front": "הסכם ברלין (1885)", "back": "מי שמשתלט חייב להודיע לאחרות", "emoji": "📜"}, {"front": "פשודה (1898)", "back": "בריטניה וצרפת על סף מלחמה; צרפת נסוגה", "emoji": "⚡"}, {"front": "משרד המושבות", "back": "משרד ממשלתי שמינה מושל לכל מושבה", "emoji": "🏛️"}, {"front": "בריטניה מול צרפת", "back": "בריטניה: מנהיגים מסורתיים. צרפת: ״לתרבת״", "emoji": "🆚"}, {"front": "תוצאה לטווח ארוך", "back": "תנועות שחרור לאומיות", "emoji": "✊"}], "quiz": [{"type": "tf", "q": "בהתחלה האירופים ישבו רק בחופי אפריקה.", "answer": true, "explain": "נכון, בתחנות מסחר בחוף."}, {"type": "mc", "q": "אילו שתי מדינות באפריקה נשארו עצמאיות?", "options": ["אתיופיה וליבריה", "מצרים וקונגו", "סודן ואנגולה"], "answer": 0, "explain": "אתיופיה וליבריה."}, {"type": "fill", "q": "המלך לאופולד השני היה מלך ___", "answers": ["בלגיה", "בלגייה", "Belgium"], "explain": "בלגיה, וקונגו הייתה האחוזה שלו."}, {"type": "match", "q": "התאימו אירוע לשנה", "pairs": [["מרד הזולו", "1877"], ["מרד אלמהדי בסודן", "1883"], ["הסכם ברלין", "1885"], ["פשודה", "1898"]], "explain": "זה ציר הזמן של עמ׳ 16–18."}, {"type": "mc", "q": "איך שלטה בריטניה במושבות?", "options": ["דרך מנהיגים מסורתיים מקומיים", "רק דרך פקידים צרפתים", "לא שלטה בכלל"], "answer": 0, "explain": "בריטניה נתנה סמכויות למנהיגים המסורתיים."}, {"type": "tf", "q": "בהסכם ברלין נקבע שמי שמשתלט על אזור חייב להודיע לאחרות.", "answer": true, "explain": "נכון, זה היה הכלל המרכזי."}, {"type": "fill", "q": "מתיישבים ממוצא הולנדי בדרום אפריקה נקראו ___", "answers": ["הבורים", "בורים", "בור"], "explain": "״בור״ = איכר בהולנדית."}, {"type": "mc", "q": "מה פירוש הפתגם ״לנו התנ״ך ולהם האדמה״?", "options": ["האירופים לקחו את האדמה בזמן שהפיצו דת", "האפריקאים קנו ספרים", "האירופים חזרו הביתה"], "answer": 0, "explain": "הדת הגיעה – והאדמה נלקחה."}, {"type": "match", "q": "התאימו קדמה לתוצאה", "pairs": [["חיסונים", "ירידה בתמותת תינוקות"], ["עיור", "ערים כמו ניירובי"], ["גבולות חדשים", "שבטים פוצלו"], ["יחס מזלזל", "תנועות שחרור"]], "explain": "קדמה ומחיר – שני צדדים של אותו מטבע."}], "summary": ["השתלטות: חוזה או חרב 📜⚔️.", "התנגדות: זולו (1877), אלמהדי (1883); הבורים נגד הבריטים על יהלומים.", "עצמאיות: רק אתיופיה וליבריה. קונגו: אחוזה פרטית של לאופולד.", "ברלין 1885 – חוקי החלוקה; פשודה 1898 – כמעט מלחמה.", "ניהול: מושל וגבולות בסרגל. בריטניה – מנהיגים מסורתיים; צרפת – ״לתרבת״.", "קדמה (רכבות, חיסונים) + ניצול והפרדה → תנועות שחרור."], "teachBack": {"prompt": "הסבירו לאח או לאחות: מה היו ההישגים ומה הבעיות של המפגש בין האירופים לאפריקאים?", "model": "הישגים: רכבות, כבישים, ערים, חינוך, חיסונים וירידה בתמותת תינוקות. בעיות: ניצול, גבולות שפיצלו שבטים, הפרדה גזעית ופגיעה בתרבות המקומית. התוצאה: תנועות שחרור לאומיות."}}</script>
 <script>
 (function(){
@@ -529,20 +474,24 @@ function cards(onlyIdx){
 
 /* ---------- quiz: boss level, interleaved ---------- */
 function quiz(onlyIdx){
-  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0;
+  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0, total=list.length; const began=Date.now();
   const show=()=>{ view.innerHTML='';
-    if(k>=list.length){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
-      endScreen(right===list.length?'party':'happy', T.score+': '+right+' / '+list.length, ()=>go('quiz'), ['summary',T.toSummary]); return; }
+    if(k>=total){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
+      endScreen(right===total?'party':'happy', total<list.length?'סיימנו להיום':T.done, ()=>go('quiz'), ['summary',T.toSummary]);
+      window.Recap&&Recap.show(view,{title:'חידון',since:began,goSkill}); return; }
     const i=list[k];
-    view.appendChild(el('p',{class:'hint'},'📝 '+(k+1)+' / '+list.length+'  '+'❤️'.repeat(list.length-k)));
+    view.appendChild(el('p',{class:'hint'},'📝 '+(k+1)+' / '+list.length+'  <span class="bossbar"><i style="width:'+100*(list.length-k)/list.length+'%"></i></span>'));
     const c=el('div',{class:'card boss'});
     if(L.adhd && k===0 && !onlyIdx) c.appendChild(say('wow', T.bossLine));
     const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-quiz)'},k===list.length-1?T.finish:T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    c.appendChild(qBlock(L.quiz[i],ok=>{ if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
-    c.appendChild(row); view.appendChild(c); };
+    c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
+    c.appendChild(row); view.appendChild(c);
+    if(k && window.Recap) view.appendChild(el('button',{class:'btn ghost recap-end',onclick:()=>{ total=k; show(); }},'סיימתי להיום')); };
   show();
 }
+/* Practice only one topic of the quiz. */
+function goSkill(s){ const list=L.quiz.map((_,i)=>i).filter(i=>TRACK_DATA.items['q'+i].s===s); if(list.length) go('quiz',list); }
 function easyFirst(){ const idx=L.quiz.map((_,i)=>i); const head=idx.slice(0,2); return head.concat(shuffle(idx.slice(2))); }
 
 /* ---------- review: interleave weak cards + wrong questions ---------- */
@@ -554,7 +503,7 @@ function review(){
     const [t,i]=items[k]; view.appendChild(el('p',{class:'hint'},T.mixed+'  '+(k+1)+' / '+items.length));
     const c=el('div',{class:'card'}); const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-review)'},T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
+    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
     else { const fc=L.flashcards[i]; c.appendChild(el('p',{},'<b>'+fc.front+'</b>'));
       const reveal=el('button',{class:'btn ghost'},HE?'הראו תשובה':'Show answer'); c.appendChild(reveal);
       reveal.onclick=()=>{ reveal.replaceWith(el('div',{class:'box example'},fc.back));
@@ -587,6 +536,7 @@ function endScreen(mood,text,againFn,next){
 /* ---------- init ---------- */
 $('#title').innerHTML=L.title; stats(); progress();
 go(L.adhd ? 'home' : 'learn');
+{ const m=location.hash.match(/^#skill=(\w+)$/); if(m) goSkill(m[1]); }
 })();
 </script>
 </body>
