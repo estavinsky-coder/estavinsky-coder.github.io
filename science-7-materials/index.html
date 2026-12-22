@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>גוף וחומר: תכונות, מסה ונפח 🧪</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Heebo:wght@400;500;700;800&family=Rubik:wght@500;700;800&family=JetBrains+Mono:wght@700;800&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/icon.png?v=2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -122,143 +124,14 @@ textarea{min-height:90px;resize:vertical}
 .pop{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-
-/* Blocks theme: solid pastel blocks, big modern headings, flat (no outlines, no 3D shadows) */
-:root{
-  --bg:#fbf7f2; --card:#ffffff; --ink:#2f3b35; --muted:#6c7570; --line:#ece6dc; --on:#2f3b35;
-  --accent:#2f3b35; --radius:26px;
-  --k-definition:#c9ddf6; --k-rule:#fde3b8; --k-formula:#e2d8f8; --k-example:#c8ecd8; --k-fact:#c4e9ea; --k-text:#f9d3e0;
-  --m-learn:#c9ddf6; --m-cards:#fde3b8; --m-quiz:#f9d3e0; --m-summary:#c8ecd8; --m-review:#e2d8f8;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1e1d1b; --card:#2a2926; --ink:#f1ece4; --muted:#b5afa5; --line:#3a3833; --on:#1e1d1b; --accent:#f1ece4;
-    --k-definition:#9fbbe0; --k-rule:#e8c890; --k-formula:#c1b2e6; --k-example:#9fd4b6; --k-fact:#98cfd1; --k-text:#e6aec2;
-    --m-learn:#9fbbe0; --m-cards:#e8c890; --m-quiz:#e6aec2; --m-summary:#9fd4b6; --m-review:#c1b2e6;
-  }
-}
-body{font-family:Heebo,"Segoe UI",Arial,sans-serif;background-image:none}
-b,strong,h1,h2,h3,.btn,.mission,.kind,.stat,nav button,.face,.feedback,.box .lbl{font-family:Heebo,"Segoe UI",Arial,sans-serif}
-header{background:var(--bg);backdrop-filter:none;border-bottom:none}
-h1{font-weight:800}
-.stat{font-weight:700}
-.progress{height:10px}
-.progress>div{background:var(--ink)}
-nav button{font-weight:700;border-radius:16px}
-nav button.on{background:var(--ink);color:var(--bg)}
-
-main{counter-reset:ch}
-.card{border:none;box-shadow:none;border-radius:var(--radius)}
-.chunk{counter-increment:ch;border:none;box-shadow:none;background:var(--kc);color:#24302a}
-.chunk .kind{background:rgba(255,255,255,.6);color:#24302a;font-weight:700;letter-spacing:.02em}
-.chunk .kind::before{content:counter(ch, decimal-leading-zero) " · "}
-.chunk h2{font-weight:800;font-size:1.65em;line-height:1.25;color:#1c2722}
-.chunk b{background:rgba(255,255,255,.65);color:#1c2722;font-weight:700}
-.chunk .pic{background:rgba(255,255,255,.7);border-radius:22px;padding:8px}
-.chunk .box{border:none;border-radius:20px;background:rgba(255,255,255,.62);color:#24302a}
-.chunk .box .lbl{color:#24302a;font-weight:700}
-.chunk .opt{background:rgba(255,255,255,.8);color:#24302a}
-.chunk .opt.good{background:#e3f6ea} .chunk .opt.bad{background:#fde6ea}
-.chunk .feedback span{color:#24302a}
-.chunk .btn.ghost{background:rgba(255,255,255,.7);color:#24302a}
-
-.box{border:none;border-radius:20px}
-.btn{box-shadow:none;border-radius:16px;font-weight:700}
-.btn:active{transform:scale(.97);box-shadow:none}
-.btn:not([style*="--b"]){background:var(--ink);color:var(--bg)}
-.btn[style*="var(--bad)"]{background:#f6c6cf !important;color:#5e2030}
-.btn[style*="var(--good)"]{background:#bfe8cf !important;color:#1f4a34}
-.btn.ghost{background:var(--card);border:none;box-shadow:none;color:var(--ink)}
-.opt{border:none;border-radius:18px;background:var(--card)}
-.opt.good{outline:3px solid #8fd1a9} .opt.bad{outline:3px solid #eea3b3} .opt.sel{outline:3px solid var(--ink)}
-.opt:hover:not(:disabled){outline:3px solid var(--line)}
-input.fill,textarea{border:none;background:var(--card);border-radius:18px}
-.mission{box-shadow:none;border-radius:26px;font-weight:700}
-.bubble{border:none}
-.face{background:var(--m-cards);color:#2f3b35;font-weight:700}
-.face.back{background:var(--m-summary)}
-.badge{border:none;background:var(--m-review);color:#2f3b35}
-.boss{background:var(--m-quiz);border:none;box-shadow:none;color:#2f3b35}
-.boss .opt{background:rgba(255,255,255,.8);color:#24302a}
-.bubble{font-weight:400}
-.boss .btn:not(.ghost),.chunk .btn:not(.ghost){background:#2f3b35 !important;color:#fbf7f2 !important}
-.boss .opt.good{background:#e3f6ea} .boss .opt.bad{background:#fde6ea}
-
-/* Mature theme ("studio"), tone "mature" only (body.t-mature): clean cards, ink + lime accent,
-   outline chunk numbers, marker highlights, line-art pictures (svg classes: ac = accent stroke,
-   acf = accent fill, bgf = background fill, mt = muted stroke). */
-body.t-mature{
-  --bg:#f3f3ef; --card:#ffffff; --ink:#14161b; --muted:#5b616d; --line:#e2e2dc; --on:#14161b;
-  --acc:#b8e62e; --acc-ink:#14161b; --acc2:#5b5bd6; --soft:#f6f6f2; --mark:#fde9a0; --radius:18px;
-  --k-definition:#5b5bd6; --k-rule:#e8890c; --k-formula:#9b4dd6; --k-example:#0f9f74; --k-fact:#0891b2; --k-text:#e0446a;
-  font-family:Heebo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)
-}
-@media (prefers-color-scheme: dark){
-  body.t-mature{
-    --bg:#0d0e12; --card:#16181e; --ink:#eceef2; --muted:#9aa0ab; --line:#272a33; --on:#0d0e12;
-    --acc:#c6f432; --acc-ink:#0d0e12; --acc2:#9a9bff; --soft:#1d2028; --mark:rgba(253,224,140,.28);
-    --k-definition:#9a9bff; --k-rule:#ffb44d; --k-formula:#c99bff; --k-example:#4fd6a8; --k-fact:#5cd3ee; --k-text:#ff7d9c;
-  }
-}
-body.t-mature::before{background:var(--bg)}
-body.t-mature h1,body.t-mature h2,body.t-mature h3,body.t-mature .face{font-family:Rubik,Heebo,"Segoe UI",sans-serif}
-body.t-mature header{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-body.t-mature h1{font-weight:800;letter-spacing:-.01em}
-body.t-mature .progress{height:4px;background:var(--line)}
-body.t-mature .progress>div{background:linear-gradient(90deg,var(--k-text),var(--k-rule),var(--k-example),var(--k-fact),var(--k-definition),var(--k-formula))}
-body.t-mature nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
-body.t-mature nav button{border-radius:10px;color:var(--muted);font-weight:700}
-body.t-mature nav button.on{background:var(--ink);color:var(--bg)}
-body.t-mature .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink)}
-body.t-mature .iconbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-body.t-mature .card,body.t-mature .boss{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;color:var(--ink)}
-body.t-mature .chunk{--cbg:color-mix(in srgb,var(--kc) 14%,var(--card));--pbg:color-mix(in srgb,var(--card) 62%,var(--cbg));background:var(--cbg);color:var(--ink);border:1px solid color-mix(in srgb,var(--kc) 28%,var(--card));position:relative;overflow:hidden}
-body.t-mature .chunk::after{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--kc)}
-body.t-mature .chunk .kind{background:transparent !important;color:var(--muted);padding:0;margin-bottom:4px;font-weight:700;font-size:.8em;letter-spacing:.05em;display:flex;align-items:center;gap:12px}
-body.t-mature .chunk .kind::before{content:counter(ch, decimal-leading-zero);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:2.5em;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--kc)}
-body.t-mature .chunk h2{color:var(--ink);font-weight:800;font-size:1.6em;letter-spacing:-.01em}
-body.t-mature .chunk b,body.t-mature .card b,body.t-mature .chunk .box b{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 2px;border-radius:0}
-body.t-mature .sticker{display:none}
-body.t-mature .chunk .pic{background:var(--pbg);border-radius:14px;padding:12px;color:var(--ink)}
-body.t-mature .pic .ac{stroke:var(--kc)} body.t-mature .pic .acf{fill:var(--kc)} body.t-mature .pic .bgf{fill:var(--pbg)} body.t-mature .pic .mt{stroke:var(--muted)}
-body.t-mature .pic text{fill:var(--ink);stroke:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
-body.t-mature .box{background:var(--soft);} body.t-mature .box,body.t-mature .chunk .box{color:var(--ink);border:none;border-inline-start:3px solid var(--bc);border-radius:12px}
-body.t-mature .box.example{--bc:var(--acc2)} body.t-mature .box.hook{--bc:var(--kc)} body.t-mature .box.fun{--bc:var(--muted)} body.t-mature .box.why{--bc:var(--acc)}
-body.t-mature .box .lbl,body.t-mature .chunk .box .lbl{color:var(--muted);font-size:.8em;letter-spacing:.05em;font-weight:700}
-body.t-mature .opt,body.t-mature .chunk .opt,body.t-mature .boss .opt{background:var(--card);color:var(--ink);border:1px solid var(--line);outline:none;border-radius:12px}
-body.t-mature .opt:hover:not(:disabled){outline:none;border-color:var(--ink)}
-body.t-mature .opt.good,body.t-mature .chunk .opt.good,body.t-mature .boss .opt.good{background:var(--good-bg);border-color:var(--good-line);outline:2px solid var(--good-line)}
-body.t-mature .opt.bad,body.t-mature .chunk .opt.bad,body.t-mature .boss .opt.bad{background:var(--bad-bg);border-color:var(--bad-line);outline:2px solid var(--bad-line)}
-body.t-mature .opt.sel{outline:2px solid var(--ink)}
-body.t-mature .feedback{border-radius:12px} body.t-mature .chunk .feedback span,body.t-mature .feedback span{color:var(--ink)}
-body.t-mature .btn:not(.ghost),body.t-mature .boss .btn:not(.ghost),body.t-mature .chunk .btn:not(.ghost){background:var(--ink) !important;color:var(--bg) !important;border-radius:12px}
-body.t-mature .btn.ghost,body.t-mature .chunk .btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px}
-body.t-mature .btn[style*="var(--bad)"]{background:var(--bad-bg) !important;color:var(--bad) !important}
-body.t-mature .btn[style*="var(--m-cards)"]{background:var(--soft) !important;color:var(--ink) !important;border:1px solid var(--line)}
-body.t-mature .btn[style*="var(--good)"]{background:var(--acc) !important;color:var(--acc-ink) !important}
-body.t-mature .face{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:inset 0 -6px 0 var(--acc2);border-radius:20px;font-weight:800}
-body.t-mature .face.back{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);box-shadow:none}
-body.t-mature input.fill,body.t-mature textarea{background:var(--soft);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
-body.t-mature .bubble{background:transparent;padding:0;font-weight:400}
-body.t-mature li::marker{color:var(--acc2)}
-body.t-mature .q>p>b,body.t-mature .bubble b,body.t-mature .card .bubble b{background:none;padding:0}
-
-body.t-mature .chunk .box{background:var(--pbg)}
-body.t-mature .chunk .opt{background:color-mix(in srgb,var(--card) 85%,var(--cbg))}
-body.t-mature .chunk li::marker{color:var(--kc)}
-body.t-mature main>.card:not(.chunk):not(.boss){background:color-mix(in srgb,var(--k-rule) 12%,var(--card));border-color:color-mix(in srgb,var(--k-rule) 26%,var(--card))}
-body.t-mature .boss{background:color-mix(in srgb,var(--k-text) 11%,var(--card));border-color:color-mix(in srgb,var(--k-text) 26%,var(--card))}
-body.t-mature .boss .opt{background:color-mix(in srgb,var(--card) 85%,var(--k-text) 3%)}
-body.t-mature .face{background:color-mix(in srgb,var(--k-formula) 16%,var(--card));border-color:color-mix(in srgb,var(--k-formula) 30%,var(--card));box-shadow:inset 0 -6px 0 var(--k-formula)}
-body.t-mature .face.back{background:color-mix(in srgb,var(--k-example) 24%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--k-example) 40%,var(--card));box-shadow:inset 0 -6px 0 var(--k-example)}
-body.t-mature .btn[style*="var(--good)"]{background:color-mix(in srgb,var(--k-example) 35%,var(--card)) !important;color:var(--ink) !important}
-body.t-mature .btn[style*="var(--m-cards)"]{background:color-mix(in srgb,var(--k-rule) 22%,var(--card)) !important;border:none}
-body.t-mature nav button.on{background:var(--ink);color:var(--bg)}
 </style>
+<link rel="stylesheet" href="/theme/notebook.css">
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
 </head>
 <body>
 <header>
   <div class="hrow">
+    <a class="brand" href="/">→ יאללה לומדים</a>
     <h1 id="title" dir="auto"></h1>
     <span class="stat" id="level"></span>
     <span class="stat" id="points">⭐ 0</span>
@@ -278,6 +151,7 @@ body.t-mature nav button.on{background:var(--ink);color:var(--bg)}
   <button class="btn" id="breakDone"></button>
 </div></div>
 
+<script>window.TRACK_DATA={"page": "science-7-materials", "title": "מדעים ז׳, גוף וחומר", "skills": {"body": "גוף וחומר", "props": "תכונות של חומרים", "mass": "מדידת מסה ונפח", "units": "המרת יחידות"}, "causes": {}, "items": {"q0": {"s": "body"}, "q1": {"s": "body"}, "q2": {"s": "props"}, "q4": {"s": "props"}, "q6": {"s": "props"}, "q8": {"s": "props"}, "q10": {"s": "props"}, "q11": {"s": "props"}, "q3": {"s": "mass"}, "q9": {"s": "mass"}, "q5": {"s": "units"}, "q7": {"s": "units"}, "q12": {"s": "units"}}};</script><script src="/track/recap.js"></script>
 <script id="lesson-data" type="application/json">{"title": "גוף וחומר: תכונות, מסה ונפח 🧪", "subject": "מדעים", "grade": "7", "lang": "he", "adhd": false, "focusMinutes": 10, "tone": "teen", "mascotName": "גרמי", "intro": "הכנה למבחן ב־2/12. ארבעה נושאים: גוף וחומר, תכונות של חומרים, מסה ונפח. בלי הפתעות, רק מה שהמורה כתבה על הלוח.", "chunks": [{"title": "גוף וחומר", "kind": "definition", "emoji": "🥤➡️🧱", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><g stroke='#3a3550' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><path d='M88 38 L152 38 L144 118 Q120 128 96 118 Z' fill='#a9dfe3'/><path d='M151 58 Q186 58 184 82 Q182 104 147 100' fill='none'/><circle cx='108' cy='68' r='4' fill='#3a3550'/><circle cx='132' cy='68' r='4' fill='#3a3550'/><path d='M108 88 Q120 98 132 88' fill='none'/><\/g><g font-size='15' fill='#3a3550' font-family='Heebo,Arial,sans-serif' text-anchor='middle'><text x='120' y='24'>גוף: כוס<\/text><text x='42' y='70'>זכוכית<\/text><text x='42' y='130'>פלסטיק<\/text><text x='200' y='130'>מתכת<\/text><\/g><\/svg>", "body": "<b>גוף<\/b> הוא כל דבר שיש לו צורה וגודל: כוס, כיסא, טלפון.<br><b>חומר<\/b> הוא מה שהגוף עשוי ממנו: זכוכית, עץ, מתכת.<br>כל גוף עשוי מחומר. גוף אחד יכול להיות עשוי מכמה חומרים שונים.", "example": "כוס יכולה להיות עשויה מזכוכית, מפלסטיק, מעץ, מקרטון או ממתכת. אותו גוף, חומרים שונים.", "hook": "גוף = ״מה זה?״ (כוס). חומר = ״ממה זה?״ (זכוכית).", "fun": "ארון עשוי עץ, ידיות מתכת וזכוכית בדלת. גוף אחד, שלושה חומרים, ואף אחד לא רב על זה.", "check": {"q": "בשולחן עץ, מה הגוף ומה החומר?", "options": ["גוף: עץ, חומר: שולחן", "גוף: שולחן, חומר: עץ", "שניהם גופים"], "answer": 1, "explain": "השולחן הוא הגוף. העץ הוא החומר שממנו הוא עשוי."}}, {"title": "תכונות של חומרים: המפה", "kind": "fact", "emoji": "📋🔍", "body": "<b>תכונה<\/b> היא משהו שאפשר לבדוק בחומר. לפי התכונות מזהים חומר ובוחרים חומר מתאים לכל שימוש.<br>התכונות שצריך להכיר: <b>קשיות, שבירות, מוליכות חשמל, מוליכות חום, מסיסות במים, בליעות, מגנטיות, צמיגות, אטימות, שקיפות, ברק<\/b>.", "hook": "לא לומדים הכול בבת אחת. בהמשך: קשיות ושבירות, אחר כך מוליכות, ואז כל השאר.", "why": "למה לא מכינים סיר מפלסטיק? כי פלסטיק לא מוליך חום טוב וגם נמס. בוחרים חומר לפי התכונות שלו."}, {"title": "קשיות ומבחן השריטה", "kind": "rule", "emoji": "💎✏️", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><g stroke='#3a3550' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='16' y='46' width='80' height='70' rx='12' fill='#aecbf5'/><circle cx='42' cy='76' r='4' fill='#3a3550'/><circle cx='70' cy='76' r='4' fill='#3a3550'/><path d='M44 98 Q56 90 68 98' fill='none'/><rect x='144' y='46' width='80' height='70' rx='12' fill='#f7bcd3'/><circle cx='168' cy='76' r='4' fill='#3a3550'/><circle cx='198' cy='76' r='4' fill='#3a3550'/><path d='M170 102 Q183 92 196 102' fill='none'/><path d='M154 54 L186 108' fill='none'/><path d='M166 52 L198 104' fill='none'/><\/g><g font-size='15' fill='#3a3550' font-family='Heebo,Arial,sans-serif' text-anchor='middle'><text x='56' y='140'>קשה<\/text><text x='184' y='140'>רך<\/text><text x='120' y='80' font-size='24'>→<\/text><text x='120' y='30'>שורט!<\/text><\/g><\/svg>", "body": "<b>קשיות<\/b> היא כמה חומר עומד בשריטה.<br>בודקים עם <b>מבחן שריטה<\/b>: מנסים לשרוט חומר אחד בחומר אחר. החומר הקשה יותר שורט את הרך יותר, ולא להפך.<br>כך אפשר לסדר חומרים מהקשה לרך.", "example": "ציפורן שורטת סבון, אבל לא זכוכית. כלומר זכוכית קשה מסבון.", "hook": "מי שורט, הוא הקשה יותר. מי נשרט, הוא הרך יותר.", "fun": "יהלום שורט כמעט כל דבר, ואיש לא ראה אותו נשרט בחזרה. ככה בנויה הקשיות.", "predict": {"q": "נשפשף ציפורן וזכוכית זו על זו. מה לדעתך יקרה?", "options": ["הציפורן תשרוט את הזכוכית", "הזכוכית תשרוט את הציפורן", "אף אחד לא ישרוט"], "answer": 1}, "why": "למה מבחן שריטה עובד? כי חומר קשה יותר ״מנצח״ בשפשוף חומר רך ממנו, ולכן לפי מי שרט את מי אפשר לדעת מי קשה יותר.", "check": {"q": "חומר A שורט את חומר B, אבל B לא שורט את A. מי קשה יותר?", "options": ["A", "B", "שווים"], "answer": 0, "explain": "מי ששורט הוא הקשה יותר."}}, {"title": "שבירות", "kind": "fact", "emoji": "🥛💥", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><g stroke='#3a3550' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><path d='M30 34 L88 34 L82 112 Q59 120 36 112 Z' fill='#a9dfe3'/><path d='M60 34 L52 58 L66 70 L56 96' fill='none'/><circle cx='46' cy='52' r='3' fill='#3a3550'/><circle cx='74' cy='52' r='3' fill='#3a3550'/><path d='M50 80 Q60 72 70 80' fill='none'/><circle cx='170' cy='72' r='42' fill='#fde4a6'/><circle cx='155' cy='64' r='4' fill='#3a3550'/><circle cx='185' cy='64' r='4' fill='#3a3550'/><path d='M154 82 Q170 98 186 82' fill='none'/><\/g><g font-size='15' fill='#3a3550' font-family='Heebo,Arial,sans-serif' text-anchor='middle'><text x='58' y='140'>שביר<\/text><text x='170' y='140'>לא שביר<\/text><\/g><\/svg>", "body": "<b>שבירות<\/b> אומרת אם החומר נשבר או נסדק כשמכים בו או מפילים אותו.<br><b>שביר:<\/b> זכוכית, קרמיקה.<br><b>לא שביר:<\/b> פלסטיק, גומי, מתכת.", "example": "כוס זכוכית שנופלת מהשולחן נשברת. כוס פלסטיק קופצת ממנה ונשארת שלמה.", "hook": "שביר = ״אל תיגע, זה נשבר״. זכוכית היא הדוגמה הקלאסית.", "fun": "אנחנו כותבים ״שביר!״ על קופסאות. אף פעם לא כתבו ״לא שביר!״ על קופסה של כדור גומי.", "check": {"q": "איזה חומר שביר?", "options": ["גומי", "זכוכית", "פלסטיק גמיש"], "answer": 1, "explain": "זכוכית נשברת בקלות. גומי ופלסטיק גמיש נשארים שלמים."}}, {"title": "מוליכות חשמל ומוליכות חום", "kind": "example", "emoji": "⚡🔥", "body": "<b>מוליך חשמל:<\/b> זרם חשמלי עובר דרכו. למשל מתכות.<br><b>מוליך חום:<\/b> חום עובר דרכו מהר. גם כאן המתכות טובות.<br>חומרים כמו עץ, פלסטיק וגומי מוליכים חשמל וחום גרוע או כלל לא. אפשר לקרוא להם <b>מבודדים<\/b>.", "example": "הכף מתכת בתוך מרק חם מתחממת מהר, וידית העץ של הסיר נשארת קרירה. החוט בתוך כבל חשמל ממתכת, והציפוי שלו מפלסטיק.", "hook": "מתכת = מוליך. עץ ופלסטיק = מבודד.", "fun": "לכן הידית של הסיר מפלסטיק: מי שבנה אותו חשב על האצבעות שלך.", "why": "למה כבל חשמל עטוף בפלסטיק? כדי שהחשמל יישאר בחוט המתכת ולא יעבור אליך כשאתה נוגע בו.", "check": {"q": "איזה חומר מוליך חשמל?", "options": ["עץ", "מתכת", "גומי"], "answer": 1, "explain": "מתכות מוליכות חשמל. עץ וגומי הם מבודדים."}}, {"title": "בליעות", "kind": "definition", "emoji": "🧽💧", "body": "<b>בליעות<\/b> היא היכולת של חומר לספוג נוזל לתוכו.<br>ספוג ובד סופגים הרבה. פלסטיק וזכוכית לא סופגים.", "example": "מגבת נייר סופגת מים שנשפכו. שקית ניילון לא.", "hook": "בולע = נעלמים לו המים פנימה.", "fun": "לכן מנגבים את הרצפה עם מטלית ולא עם צלחת.", "why": "למה בכלל חשוב לדעת מי בולע? כדי לבחור חומר: מגבת לייבוש, ושקית עמידה למים לגשם."}, {"title": "מסיסות במים ומגנטיות", "kind": "fact", "emoji": "🧂🧲", "body": "<b>מסיס במים:<\/b> החומר מתערבב במים ו״נעלם״ בהם. מלח וסוכר הם דוגמה.<br><b>לא מסיס:<\/b> חול, שמן ועץ לא מסיסים במים.<br><b>מגנטיות:<\/b> החומר נמשך למגנט. מגנט מושך ברזל, אבל לא נמשכים אליו עץ, פלסטיק וזכוכית.", "example": "סוכר בתה נעלם. החול בכוס מים נשאר בתחתית.", "hook": "מסיס = נעלם בתוך המים. מגנטי = נדבק למגנט.", "check": {"q": "איזה חומר יתמוסס במים?", "options": ["חול", "סוכר", "עץ"], "answer": 1, "explain": "סוכר מתמוסס ונעלם במים. חול ועץ לא מסיסים."}}, {"title": "שקיפות, אטימות, ברק וצמיגות", "kind": "text", "emoji": "🔍✨🍯", "body": "<b>שקוף:<\/b> רואים דרכו ברור (זכוכית).<br><b>אטום:<\/b> לא רואים דרכו כלל (קרטון).<br><b>ברק:<\/b> החומר מחזיר אור ונראה מבריק (מתכת מלוטשת).<br><b>צמיגות:<\/b> כמה נוזל סמיך וזורם לאט. דבש צמיג, מים לא צמיגים.", "example": "חלון שקוף, דלת עץ אטומה, כף כסף מבריקה, דבש שנשפך לאט.", "hook": "דבש = צמיג. מים = ״רצים״.", "fun": "אם הדבש היה זורם כמו מים, כולנו היינו מורחים אותו על הלחם בעשר שניות פחות.", "check": {"q": "איזה נוזל צמיג יותר?", "options": ["מים", "דבש", "חלב"], "answer": 1, "explain": "דבש סמיך וזורם לאט, ולכן הוא צמיג."}}, {"title": "מסה", "kind": "definition", "emoji": "⚖️", "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'><g stroke='#3a3550' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='16' y='86' width='90' height='40' rx='10' fill='#d6c2f6'/><rect x='30' y='96' width='62' height='18' rx='4' fill='#fde4a6'/><path d='M26 86 Q61 66 96 86' fill='none'/><circle cx='61' cy='52' r='20' fill='#ffcdaa'/><circle cx='54' cy='48' r='3' fill='#3a3550'/><circle cx='68' cy='48' r='3' fill='#3a3550'/><path d='M54 58 Q61 64 68 58' fill='none'/><rect x='146' y='34' width='42' height='92' rx='8' fill='#aecbf5'/><rect x='146' y='72' width='42' height='54' rx='8' fill='#a9dfe3'/><path d='M146 50 L158 50 M146 72 L158 72 M146 94 L158 94 M146 114 L158 114' fill='none'/><\/g><g font-size='15' fill='#3a3550' font-family='Heebo,Arial,sans-serif' text-anchor='middle'><text x='61' y='148'>מסה: גרם<\/text><text x='167' y='148'>נפח: מ״ל<\/text><text x='61' y='108' font-size='11'>g<\/text><\/g><\/svg>", "body": "<b>מסה<\/b> היא כמה חומר יש בגוף.<br>מודדים אותה ב<b>מאזניים<\/b>.<br>יחידות: <b>גרם<\/b> וקילוגרם.", "example": "תפוח במשקל 200 גרם. שקית סוכר במשקל קילוגרם אחד.", "hook": "מסה = מאזניים. נפח = כוס מדידה.", "fun": "מאזניים מודדים מסה ולא אומרים לך מה לחשוב על התוצאה. שם הם שונים מכל השאר."}, {"title": "נפח", "kind": "definition", "emoji": "🥛📏", "body": "<b>נפח<\/b> הוא כמה מקום הגוף תופס.<br>נוזל מודדים ב<b>כוס מדידה<\/b> או ב<b>צילינדר מדוד<\/b>.<br>יחידות: <b>מיליליטר (מ״ל)<\/b> וליטר. לגוף מוצק מודדים את הנפח לפי כמה מים הוא דוחק כשמכניסים אותו למים. יחידה נוספת: סמ״ק.", "example": "בקבוק מים של ליטר וחצי תופס מקום רב יותר מכוס קטנה.", "hook": "נפח = מקום. מסה = כמה חומר.", "why": "למה כדור גדול מקלקר הוא קל, ואבן קטנה כבדה? כי נפח ומסה הם שני דברים שונים. גדול לא אומר כבד."}, {"title": "מעבר בין יחידות (המרות)", "kind": "rule", "emoji": "🔁", "body": "בקילוגרם אחד יש <bdi dir='ltr'>1000<\/bdi> גרם.<br>בליטר אחד יש <bdi dir='ltr'>1000<\/bdi> מיליליטר.<br>מגדול לקטן (קילוגרם לגרם, ליטר למ״ל): <b>כופלים<\/b> ב־<bdi dir='ltr'>1000<\/bdi>.<br>מקטן לגדול: <b>מחלקים<\/b> ב־<bdi dir='ltr'>1000<\/bdi>.", "example": "שני ק״ג ומחצה הם <bdi dir='ltr'>2500<\/bdi> גרם. חצי ליטר הוא <bdi dir='ltr'>500<\/bdi> מ״ל.", "hook": "יחידה גדולה, מספר גדול כשעוברים לקטנה: כופלים. הפוך: מחלקים.", "check": {"q": "כמה גרם יש בשני קילוגרם?", "options": ["200 גרם", "2000 גרם", "20 גרם"], "answer": 1, "explain": "מקילוגרם לגרם כופלים ב־1000, ולכן 2 כפול 1000 הוא 2000."}}], "flashcards": [{"front": "גוף", "back": "כל דבר שיש לו צורה וגודל, כמו כוס או כיסא", "emoji": "🥤"}, {"front": "חומר", "back": "מה שהגוף עשוי ממנו, כמו זכוכית או עץ", "emoji": "🧱"}, {"front": "קשיות", "back": "כמה החומר עומד בשריטה. בודקים במבחן שריטה", "emoji": "💎"}, {"front": "שבירות", "back": "אם החומר נשבר או נסדק בקלות, כמו זכוכית", "emoji": "💥"}, {"front": "מוליך חשמל", "back": "חומר שזרם חשמלי עובר דרכו, למשל מתכת", "emoji": "⚡"}, {"front": "מוליך חום", "back": "חומר שחום עובר דרכו מהר, למשל מתכת", "emoji": "🔥"}, {"front": "בליעות", "back": "היכולת לספוג נוזל, כמו ספוג או מגבת", "emoji": "🧽"}, {"front": "מסיס במים", "back": "מתערבב במים ו״נעלם״ בהם, כמו מלח וסוכר", "emoji": "🧂"}, {"front": "מגנטיות", "back": "החומר נמשך למגנט, למשל ברזל", "emoji": "🧲"}, {"front": "צמיגות", "back": "כמה הנוזל סמיך וזורם לאט. דבש צמיג, מים לא", "emoji": "🍯"}, {"front": "שקוף ואטום", "back": "שקוף: רואים דרכו. אטום: לא רואים דרכו", "emoji": "🔍"}, {"front": "מסה", "back": "כמה חומר יש בגוף. מודדים במאזניים, ביחידות גרם וקילוגרם", "emoji": "⚖️"}, {"front": "נפח", "back": "כמה מקום הגוף תופס. מודדים במ״ל או בליטרים", "emoji": "📏"}], "quiz": [{"type": "mc", "q": "כוס עשויה מזכוכית. מהו החומר?", "options": ["כוס", "זכוכית", "שתייה"], "answer": 1, "explain": "הכוס היא הגוף. הזכוכית היא החומר שממנו היא עשויה."}, {"type": "tf", "q": "גוף אחד יכול להיות עשוי מכמה חומרים שונים.", "answer": true, "explain": "כן. למשל ארון עץ עם ידיות מתכת."}, {"type": "mc", "q": "חומר A שורט את חומר B, ו־B לא שורט את A. איזה חומר קשה יותר?", "options": ["A", "B", "שניהם באותה קשיות"], "answer": 0, "explain": "מי ששורט הוא הקשה יותר."}, {"type": "fill", "q": "הכלי שמודד מסה נקרא ___", "answers": ["מאזניים", "מאזנים", "משקל", "מאזני"], "explain": "מאזניים מודדים מסה. לנפח משתמשים בכוס או בצילינדר מדוד."}, {"type": "match", "q": "התאימו מושג להגדרה", "pairs": [["שביר", "נשבר בקלות כמו זכוכית"], ["מסיס", "נעלם בתוך המים"], ["מגנטי", "נמשך למגנט"], ["שקוף", "רואים דרכו"]], "explain": "כל תכונה היא משהו שאפשר לבדוק בחומר."}, {"type": "mc", "q": "כמה גרם יש בקילוגרם אחד?", "options": ["100 גרם", "1000 גרם", "10 גרם"], "answer": 1, "explain": "בקילוגרם אחד יש 1000 גרם."}, {"type": "tf", "q": "זכוכית היא חומר שביר.", "answer": true, "explain": "כן. זכוכית נשברת בקלות כשמפילים אותה."}, {"type": "fill", "q": "בליטר אחד יש ___ מיליליטר", "answers": ["1000", "1,000", "אלף"], "explain": "ליטר אחד הוא 1000 מ״ל."}, {"type": "mc", "q": "איזה חומר מוליך חשמל?", "options": ["עץ", "מתכת", "גומי"], "answer": 1, "explain": "מתכות מוליכות חשמל. עץ וגומי הם מבודדים."}, {"type": "match", "q": "התאימו כלי או יחידה למה שהם מודדים", "pairs": [["מאזניים", "מסה"], ["צילינדר מדוד", "נפח"], ["גרם", "יחידת מסה"], ["מ״ל", "יחידת נפח"]], "explain": "מסה נמדדת במאזניים ובגרמים. נפח נמדד בכוס או בצילינדר, במ״ל וליטרים."}, {"type": "tf", "q": "חומר שקוף הוא חומר שאי אפשר לראות דרכו.", "answer": false, "explain": "הפוך. שקוף אומר שרואים דרכו. חומר שלא רואים דרכו הוא אטום."}, {"type": "fill", "q": "חומר שמתערבב במים ונעלם בהם נקרא ___ במים", "answers": ["מסיס", "מתמוסס", "מסיס במים"], "explain": "מלח וסוכר הם דוגמה לחומרים מסיסים במים."}, {"type": "mc", "q": "כמה מ״ל יש בחצי ליטר?", "options": ["50 מ״ל", "500 מ״ל", "5000 מ״ל"], "answer": 1, "explain": "ליטר הוא 1000 מ״ל, וחצי ממנו 500."}], "summary": ["גוף הוא ״מה זה?״ וחומר הוא ״ממה זה?״. גוף אחד יכול להיות עשוי מכמה חומרים.", "תכונות: קשיות, שבירות, מוליכות חשמל וחום, בליעות, מסיסות במים, מגנטיות, צמיגות, שקיפות ואטימות, ברק.", "קשיות נבדקת בשריטה: מי ששורט הוא הקשה יותר.", "מסה היא כמה חומר, במאזניים, בגרמים. נפח הוא כמה מקום, בכוס מדידה, במ״ל וליטרים.", "בקילוגרם אחד יש 1000 גרם. בליטר אחד יש 1000 מ״ל. מגדול לקטן כופלים ב־1000."], "teachBack": {"prompt": "הסבירו לאח או לחבר קטן: מה ההבדל בין גוף לחומר, ואיך בודקים איזה חומר קשה יותר?", "model": "גוף הוא הדבר עצמו, כמו כוס. חומר הוא מה שהוא עשוי ממנו, כמו זכוכית. כדי לדעת מי קשה יותר שורטים חומר אחד בשני. מי ששורט הוא הקשה יותר."}}</script>
 <script>
 (function(){
@@ -629,20 +503,24 @@ function cards(onlyIdx){
 
 /* ---------- quiz: boss level, interleaved ---------- */
 function quiz(onlyIdx){
-  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0;
+  const list = onlyIdx || (L.adhd ? easyFirst() : L.quiz.map((_,i)=>i)); let k=0, right=0, total=list.length; const began=Date.now();
   const show=()=>{ view.innerHTML='';
-    if(k>=list.length){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
-      endScreen(right===list.length?'party':'happy', T.score+': '+right+' / '+list.length, ()=>go('quiz'), ['summary',T.toSummary]); return; }
+    if(k>=total){ if(!onlyIdx && right===list.length) badge('perfect'); if(onlyIdx && !S.wrongQs.length) badge('review');
+      endScreen(right===total?'party':'happy', total<list.length?'סיימנו להיום':T.done, ()=>go('quiz'), ['summary',T.toSummary]);
+      window.Recap&&Recap.show(view,{title:'חידון',since:began,goSkill}); return; }
     const i=list[k];
-    view.appendChild(el('p',{class:'hint'}, CALM ? (HE?'שאלה ':'Question ')+(k+1)+' / '+list.length : '📝 '+(k+1)+' / '+list.length+'  '+'❤️'.repeat(list.length-k)));
+    view.appendChild(el('p',{class:'hint'}, CALM ? (HE?'שאלה ':'Question ')+(k+1)+' / '+list.length : '📝 '+(k+1)+' / '+list.length+'  <span class="bossbar"><i style="width:'+100*(list.length-k)/list.length+'%"></i></span>'));
     const c=el('div',{class:'card boss'});
     if(L.adhd && k===0 && !onlyIdx) c.appendChild(say('wow', T.bossLine));
     const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-quiz)'},k===list.length-1?T.finish:T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    c.appendChild(qBlock(L.quiz[i],ok=>{ if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
-    c.appendChild(row); view.appendChild(c); };
+    c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
+    c.appendChild(row); view.appendChild(c);
+    if(k && window.Recap) view.appendChild(el('button',{class:'btn ghost recap-end',onclick:()=>{ total=k; show(); }},'סיימתי להיום')); };
   show();
 }
+/* Practice only one topic of the quiz. */
+function goSkill(s){ const list=L.quiz.map((_,i)=>i).filter(i=>TRACK_DATA.items['q'+i].s===s); if(list.length) go('quiz',list); }
 function easyFirst(){ const idx=L.quiz.map((_,i)=>i); const head=idx.slice(0,2); return head.concat(shuffle(idx.slice(2))); }
 
 /* ---------- review: interleave weak cards + wrong questions ---------- */
@@ -654,7 +532,7 @@ function review(){
     const [t,i]=items[k]; view.appendChild(el('p',{class:'hint'},T.mixed+'  '+(k+1)+' / '+items.length));
     const c=el('div',{class:'card'}); const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-review)'},T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
+    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
     else { const fc=L.flashcards[i]; c.appendChild(el('p',{},'<b>'+fc.front+'</b>'));
       const reveal=el('button',{class:'btn ghost'},HE?'הראו תשובה':'Show answer'); c.appendChild(reveal);
       reveal.onclick=()=>{ reveal.replaceWith(el('div',{class:'box example'},fc.back));
@@ -688,6 +566,7 @@ function endScreen(mood,text,againFn,next){
 $('#title').innerHTML=L.title; stats(); progress();
 if(CALM) ['#level','#points','#streak'].forEach(s=>{ $(s).style.display='none'; });
 go(L.adhd ? 'home' : 'learn');
+{ const m=location.hash.match(/^#skill=(\w+)$/); if(m) goSkill(m[1]); }
 })();
 </script>
 </body>

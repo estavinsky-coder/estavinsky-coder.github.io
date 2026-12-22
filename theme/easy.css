@@ -1,0 +1,23 @@
+/* Easier reading and focus on every study page. Load it last.
+   Plain font in all headings, nothing moves or pops, and an "easy reading" switch (html[data-easy], set by easy.js). */
+html:root:root:root:root{--hand:Rubik,system-ui,"Segoe UI",Arial,sans-serif}
+html body :is(header h1,.chunk h2,.hubhead h2,.thead h2,.cine h2,.tile .tn,.wtitle b,.practicezone .zh,.sec,.head h1,.card h2,.qz-result h2){font-weight:700;line-height:1.35}
+html body .head h1{font-size:34px}
+html body :is(.chunk h2,.hubhead h2,.thead h2,.cine h2,.practicezone .zh,.sec,.card h2,.qz-result h2){font-size:26px}
+html body :is(.tile .tn,.wtitle b){font-size:22px}
+html body header h1{font-size:22px}
+.confetti,.toast{display:none!important}
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.easy-btn{min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--card,var(--surface));color:var(--ink);font:500 16px/1.2 Rubik,system-ui,sans-serif;cursor:pointer}
+.easy-btn[aria-pressed=true]{background:#ffe14d;border-color:#ffe14d;color:#1d2f7a}
+.head .easy-btn{align-self:flex-start;margin-bottom:8px}
+@media(max-width:699px){.hrow .easy-btn{order:1;padding:0 6px}html body .hrow{gap:6px 5px}html body .hrow .brand{flex:1 1 90px;font-size:15px;gap:3px;white-space:nowrap}html body .hrow .iconbtn{min-width:40px;padding-inline:6px}}
+/* the switch */
+html[data-easy] body{background:var(--bg)}
+html[data-easy] body main,html[data-easy] body .app{background:none;zoom:1.12}
+html[data-easy] body :is(main,.head){letter-spacing:.03em;word-spacing:.16em;line-height:1.9}
+html[data-easy] body :is(p,li,.opt,.pr-opt,.qz-opt,.box,.feedback,.face){line-height:1.8}
+html[data-easy] body :is(svg,bdi,.en){letter-spacing:0;word-spacing:0}
+/* Turn flash cards without 3D: some iPhones showed the back side mirrored. */
+html body .flash .flash-inner,html body .flash .face{transform:none!important}
+html body .flash:not(.flipped) .face.back,html body .flash.flipped .face:not(.back){visibility:hidden}

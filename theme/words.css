@@ -1,0 +1,65 @@
+/* School notebook look for the English word pages (repository word-journey: index.html and grammar.html).
+   Load it after the page's own <style>. English stays in a plain font; handwriting is only for Hebrew headings. */
+@font-face{font-family:NotebookDigits;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"),local("Helvetica Bold"),local("Arial");unicode-range:U+30-39;size-adjust:82%}
+html:root:root:root{
+  --bg:#fdfdf9;--grid:#d6e1f4;--margin:#e2564f;--surface:#fff;--surface-2:#eef4fd;--ink:#1d2f7a;--ink-soft:#525d92;--line:#b9c6e6;
+  --accent:#2447b0;--accent-ink:#fff;--verb:#96500a;--adj:#0c6b5f;--other:#7a3fb0;--good:#0c6b4e;--bad:#a8324a;--soft-bad:#96500a;
+  --note:22%;--shadow:none;--hand:NotebookDigits,"Gveret Levin",Rubik,sans-serif}
+html[data-theme="dark"]:root:root:root{
+  --bg:#131a35;--grid:#1e2849;--margin:#b5524f;--surface:#1d2648;--surface-2:#26315a;--ink:#e6ebff;--ink-soft:#aab4de;--line:#3a4675;
+  --accent:#a5bcff;--accent-ink:#131a35;--verb:#ffc078;--adj:#7fe0c8;--other:#d3b0ff;--good:#7fe0b8;--bad:#ffabb9;--soft-bad:#ffc078;--note:18%}
+html body{min-height:100vh;background:repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 26px),var(--bg)}
+body .app{max-width:960px;min-height:100vh;margin:0 auto;padding:14px 34px 60px 14px;gap:18px;background:linear-gradient(var(--margin),var(--margin)) right 20px top/2px 100% no-repeat}
+body :is(.en,.qz-opt,.rule-row .who,.rule-row .verb,.ex,.pr-q,.pr-opt,.field-line,.field-line input,.sugg button,.preview){font-family:Rubik,system-ui,sans-serif}
+body :is(.grammar-link,.unit-tag,.tabs,.tab,.fc-reset,.fc-face,.mg-new,.mg-card,.qz-card,.qz-opt,.qz-speak,.qz-next,.card,.rule-row,.trick,.form,.ex,.pr-opt,.btn,.kind,.kinds-table td,.model-row,.what,.field,.field-line input,.preview,.calm){border-radius:0}
+:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+/* heading */
+.brand,body .back{align-self:flex-start;display:flex;align-items:center;min-height:44px;color:var(--ink-soft);font-size:16px;font-weight:500;text-decoration:none}
+.brand:hover{text-decoration:underline}
+body .head{align-items:flex-start;text-align:start;gap:4px}
+body .head .compass,body .head .icon{display:none}
+body .head h1{font-family:var(--hand);font-weight:400;font-size:clamp(44px,12vw,64px);line-height:1.1;letter-spacing:0;padding:0 8px;margin-inline-start:-8px;background:linear-gradient(transparent 46%,#ffe14d 46% 88%,transparent 88%)}
+html[data-theme="dark"] body .head h1{background:linear-gradient(transparent 46%,#7a6410 46% 88%,transparent 88%)}
+body .head p{font-size:17px;background:var(--bg);text-wrap:wrap}
+body .unit-tag{font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink-soft);background:var(--bg);padding:0;font-weight:500}
+body .grammar-link{display:flex;align-items:center;min-height:44px;font-size:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-weight:500}
+body .calm{background:var(--bg);padding:0}
+/* tabs and filters */
+body .sets{justify-content:flex-start;border-bottom:3px solid var(--ink);gap:4px}
+body .set-tab{min-height:48px;margin-bottom:0;padding:6px 12px;font-size:16px;font-weight:500;border-bottom:0}
+body .set-tab[aria-selected="true"]{background:#ffe14d;color:#1d2f7a}body .set-tab[aria-selected="true"] small{color:#1d2f7a}body .set-tab small{font-size:14px}
+body .app>.tabs:has([data-mode]){align-self:stretch;background:none;border:0;padding:0}
+body .tab[data-mode]{flex:1;min-height:48px;padding:6px 8px;font-size:17px;font-weight:500;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+body .tab[data-mode][aria-selected="true"]{background:#bcdcff;border-color:#bcdcff;color:#1d2f7a}
+body .cats{justify-content:flex-start;align-self:stretch}
+body .chip{min-height:44px;font-size:15px;font-weight:500}body .chip[aria-pressed="true"]{color:var(--accent-ink)}body .chip[aria-pressed="true"] .dot{background:var(--accent-ink)}
+/* word cards: sticky notes in the colour of the word kind */
+body .fc-progress,body .mg-stats,body .qz-score{font-size:16px;background:var(--bg)}
+body :is(.fc-reset,.mg-new){min-height:44px;font-size:15px;padding:0 14px}body .fc-reset{background:var(--surface);border:1.5px solid var(--line)}
+body .fc-face{border:0;background:color-mix(in srgb,var(--c,var(--accent)) var(--note),var(--surface));box-shadow:0 8px 12px -6px #0b143f55}
+body .fc-face.front{border-top:0}body .fc-face.back{background:#fff0a3;color:#1d2f7a}
+body .fc-word{overflow-wrap:anywhere}body .fc-hint{font-size:14px;color:var(--ink)}body .fc-cat{font-size:14px;letter-spacing:0;text-transform:none}
+body .fc-star{color:inherit;opacity:.75;font-size:20px;min-width:36px;min-height:36px;top:2px;left:2px}body .fc-speak{min-width:36px;min-height:36px}
+/* memory game and quiz */
+body .mg-card{border-width:1.5px;font-size:15px;overflow-wrap:anywhere}body .mg-card.hidden-word{background:#ffd9a0;border-color:#ffd9a0}body .mg-card.hidden-word::after{content:"?";color:#1d2f7a;font-size:28px;font-weight:700}
+body .mg-card.open{background:var(--surface-2)}body .mg-card.matched{opacity:1}
+body .qz-card,body .card{border:1.5px solid var(--line)}
+body .qz-cat{font-size:15px;letter-spacing:0;text-transform:none}
+body :is(.qz-opt,.qz-speak){background:var(--surface);min-height:52px}body .qz-opt:disabled{opacity:1}
+body .qz-opt.correct{background:color-mix(in srgb,var(--good) 20%,var(--surface))}body .qz-opt.incorrect{background:color-mix(in srgb,var(--bad) 20%,var(--surface))}
+body :is(.qz-next,.btn){min-height:48px;font-size:17px}body .qz-review-item{font-size:16px}
+body :is(.qz-dot,.pr-dot){background:var(--line)}body .qz-dot.current{background:var(--accent)}body .qz-dot.done-right,body .pr-dot.done{background:var(--good)}body .qz-dot.done-wrong{background:var(--bad)}body .pr-dot.now{background:var(--c)}
+/* grammar page */
+body .card h2,body .qz-result h2{font-family:var(--hand);font-weight:400;font-size:32px;line-height:1.15}
+body .card h2 .step{border-radius:0;font-family:Rubik,sans-serif;font-weight:700}
+body .trick{border:0;background:#fff0a3;color:#1d2f7a}body .trick b{color:inherit}
+body .preview{border:1.5px solid var(--line)}
+body :is(.tap-note,.kind-he){font-size:15px}
+body .tabs:has(.short){margin:0;width:100%;padding:8px 0 0;border-bottom:3px solid var(--ink)}
+body .tab:has(.short){border-radius:0}
+@media(min-width:700px){body .app{padding:24px 64px 60px 20px;background-position:right 40px top}}
+/* both sides of a word card have the same size */
+body .fc-inner{display:grid}body .fc-face{grid-area:1/1;height:auto;min-height:132px}
+/* Turn the card without 3D: some iPhones showed the back side mirrored. */
+body .fc .fc-inner,body .fc .fc-face{transform:none!important}
+body .fc:not(.flipped) .fc-face.back,body .fc.flipped .fc-face.front{visibility:hidden}

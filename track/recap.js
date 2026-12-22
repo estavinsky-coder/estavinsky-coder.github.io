@@ -4,6 +4,8 @@
 const D=window.TRACK_DATA,KEY="recap:"+D.page,GOOD=.75,ENOUGH=3;
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
 const midnight=()=>new Date().setHours(0,0,0,0);
+/* Keeps English in order inside a Hebrew line. */
+const tidy=s=>s.replace(/[A-Za-z][A-Za-z' .\/-]*[A-Za-z]|[A-Za-z]/g,m=>"\u2066"+m+"\u2069");
 const times=n=>n===2?"פעמיים":n+" פעמים";
 /* Practice code calls Track.answer after every question. */
 window.Track={answer(item,ok,option){
@@ -17,14 +19,14 @@ function build({since=midnight(),items}={}){
   const q={},causes={};
   for(const e of read()){
     if(e.at<since||!D.items[e.item]||items&&!items(e.item))continue;
-    const x=q[e.item]=q[e.item]||{skill:D.items[e.item].s,ok:e.ok};
+    const x=q[e.item]=q[e.item]||{label:D.items[e.item].label,skill:D.items[e.item].s,ok:e.ok};
     x.last=e.ok;
     if(e.cause)causes[e.cause]=(causes[e.cause]||0)+1;
   }
   const all=Object.values(q),by={};
-  for(const x of all){const s=by[x.skill]=by[x.skill]||{skill:x.skill,name:D.skills[x.skill],n:0,ok:0};s.n++;s.ok+=x.ok?1:0}
+  for(const x of all){const s=by[x.skill]=by[x.skill]||{skill:x.skill,name:tidy(D.skills[x.skill]),n:0,ok:0};s.n++;s.ok+=x.ok?1:0}
   const rows=Object.values(by).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n),good=s=>s.ok/s.n>=GOOD;
-  return{n:all.length,ok:all.filter(x=>x.ok).length,fixed:all.filter(x=>!x.ok&&x.last).length,
+  return{words:all.filter(x=>!x.ok&&x.label).map(x=>x.label),n:all.length,ok:all.filter(x=>x.ok).length,fixed:all.filter(x=>!x.ok&&x.last).length,
     strong:rows.filter(s=>good(s)&&s.n>=ENOUGH).reverse(),early:rows.filter(s=>good(s)&&s.n<ENOUGH),focus:rows.filter(s=>!good(s)),
     causes:Object.entries(causes).filter(c=>c[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([c,n])=>({text:D.causes[c],n}))};
 }
@@ -34,6 +36,7 @@ function message(r,title){
   return[`סיכום תרגול: ${D.title}`,(title?title+", ":"")+`${d.getDate()}.${d.getMonth()+1}`,`${r.ok} מתוך ${r.n} נכון בניסיון הראשון`+(r.fixed?(r.fixed===1?", וטעות אחת תוקנה":`, ו-${r.fixed} טעויות תוקנו`):""),
     r.strong.length?"\n✅ הולך טוב:\n"+list(r.strong):"",r.focus.length?"\n🎯 כדאי להתמקד:\n"+list(r.focus):"",
     r.early.length?"\n🌱 התחלה טובה, צריך עוד שאלות:\n"+list(r.early):"",
+    r.words.length?"\n📖 מילים לחזור עליהן:\n"+r.words.map(w=>"• "+tidy(w)).join("\n"):"",
     r.causes.length?"\n🔎 שווה לשים לב:\n"+r.causes.map(c=>`• נראה ש${c.text} (${times(c.n)})`).join("\n"):"",
     r.focus.length?`\nלתרגול: ${location.origin+location.pathname}#skill=${r.focus[0].skill}`:""].filter(Boolean).join("\n");
 }
@@ -67,6 +70,7 @@ function paint(canvas,r,title,height){
     }
     y+=30;
   }
+  if(r.words.length){font(42,700);text("📖 מילים לחזור עליהן",R,y);y+=58;font(36);for(const w of r.words){text(tidy(w),R,y);y+=52}y+=20}
   if(r.causes.length){font(42,700);text("🔎 שווה לשים לב",R,y);y+=58;font(36);for(const c of r.causes)y=wrap(`נראה ש${c.text} (${times(c.n)})`,y,50)+58;y+=20}
   g.fillStyle="#b9c6e6";g.fillRect(L,y-20,R-L,3);font(32);text("יאללה לומדים",R,y+36,"#525d92");g.direction="ltr";g.textAlign="left";g.fillText("yallalomdim.com",L,y+36);
   return y+80;
@@ -90,6 +94,7 @@ function show(view,{title="",goSkill,...pick}={}){
     if(cls==="focus"&&goSkill){const b=make("button","btn recap-go","לתרגל: "+r.focus[0].name);b.onclick=()=>goSkill(r.focus[0].skill);g.append(b)}
     c.append(g);
   }
+  if(r.words.length){const g=make("div","recap-g look");g.append(make("h3","","📖 מילים לחזור עליהן"),...r.words.map(w=>make("p","",tidy(w))));c.append(g)}
   if(r.causes.length){const g=make("div","recap-g look");g.append(make("h3","","🔎 שווה לשים לב"),...r.causes.map(x=>make("p","",`נראה ש${x.text} (${times(x.n)})`)));c.append(g)}
   const send=make("div","recap-send"),see=make("details"),img=make("img","recap-img"),text=message(r,title);
   const share=make("button","btn","לשלוח להורה"),wa=make("a","btn","לשלוח בוואטסאפ"),save=make("a","btn ghost","לשמור את התמונה");
@@ -112,10 +117,12 @@ function show(view,{title="",goSkill,...pick}={}){
 document.head.append(make("style","",`
 .recap{line-height:1.7}.recap h2{font-size:28px;margin:0}.recap h3{font-size:20px;margin:0 0 4px}.recap p{margin:4px 0}
 .recap .recap-sum{font-size:22px;font-weight:700}
-.recap-g{margin-top:14px;padding:12px 14px;border-inline-start:8px solid var(--n);background:color-mix(in srgb,var(--n) 25%,var(--card))}
-.recap [hidden]{display:none!important}.recap .recap-row{margin:8px 0}.recap-row i{display:block;height:12px;margin-top:4px;background:var(--card);border:1.5px solid var(--line)}.recap-row u{display:block;height:100%;background:var(--n)}
+.recap-g{margin-top:14px;padding:12px 14px;border-inline-start:8px solid var(--n);background:color-mix(in srgb,var(--n) 25%,var(--card,var(--surface)))}
+.recap [hidden]{display:none!important}.recap .recap-row{margin:8px 0}.recap-row i{display:block;height:12px;margin-top:4px;background:var(--card,var(--surface));border:1.5px solid var(--line)}.recap-row u{display:block;height:100%;background:var(--n)}
 .recap-g.ok{--n:#8fdcb8}.recap-g.focus{--n:#ffc56e}.recap-g.early{--n:#9ccbff}.recap-g.look{--n:#cdb5ff}
-.recap .btn{min-height:48px;display:inline-flex;align-items:center;text-decoration:none;margin:8px 0 0 8px}
+.recap,.recap-end{font-family:Rubik,system-ui,sans-serif}.recap{padding:18px 16px;margin-top:16px;border:1.5px solid var(--line);background:var(--card,var(--surface));text-align:start}
+.recap .btn:not(.ghost){background:#bcdcff;color:#1d2f7a}.recap .btn.ghost,.btn.recap-end{background:var(--card,var(--surface));color:var(--ink);border:1.5px solid var(--line)}.btn.recap-end{min-height:48px;padding:0 20px;font-size:17px;font-weight:500;cursor:pointer}
+.recap .btn{padding:0 20px;font-size:18px;font-weight:700;border:1.5px solid transparent;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;text-decoration:none;margin:8px 0 0 8px}
 .recap-send{margin-top:20px;padding-top:16px;border-top:2px solid var(--line)}
 .recap summary{min-height:48px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
 .recap-img{display:block;width:100%;max-width:420px;border:1.5px solid var(--line)}
