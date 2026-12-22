@@ -23,5 +23,6 @@
   {"id": "math9-functions", "title": "פונקציות: קוראים גרף", "grade": 9, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math9-functions/", "pdf": null},
   {"id": "english-unit-1", "title": "Vocabulary Unit 1", "grade": 9, "subject": "אנגלית", "type": "דף לימוד", "url": "/english-unit-1/", "pdf": null},
   {"id": "english-test-prep", "title": "הכנה למבחן", "grade": 9, "subject": "אנגלית", "type": "חזרה למבחן", "url": "/english-test-prep/", "pdf": null},
-  {"id": "english-flashcards-9", "title": "כרטיסיות Unit 1", "grade": 9, "subject": "אנגלית", "type": "כרטיסיות", "url": "/english-flashcards-9/", "pdf": null}
+  {"id": "english-flashcards-9", "title": "כרטיסיות Unit 1", "grade": 9, "subject": "אנגלית", "type": "כרטיסיות", "url": "/english-flashcards-9/", "pdf": null},
+  {"id": "muscle-atlas", "title": "אטלס שרירים", "course": "אנטומיה", "type": "אטלס עם תרגילים", "url": "/muscle-atlas/", "pdf": null}
 ]

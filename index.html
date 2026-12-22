@@ -54,6 +54,10 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 .pick.many{gap:12px}.pick.many button{min-height:76px;padding:8px;font-size:24px}
 .pick svg{width:64px;height:64px}
 .ic{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 0;border-bottom:4px solid var(--ink)}
+.tabs button{min-height:56px;padding:6px;border:2px solid var(--line);border-bottom:0;background:var(--paper);font-size:21px;font-weight:700}
+.tabs button[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tabs+main h1{margin-top:20px}
 .list{display:grid;gap:14px}
 .item{display:grid;gap:8px;padding:16px;padding-inline-start:28px;background:linear-gradient(var(--n),var(--n)) right/12px 100% no-repeat var(--paper);border:2px solid var(--line);position:relative}
 .item a:first-child{font-size:22px;font-weight:700;line-height:1.4;color:inherit;text-decoration:none}
@@ -69,7 +73,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 [data-easy] body{background:var(--bg);letter-spacing:.03em;word-spacing:.16em;line-height:1.9}
 [data-easy] .wrap{background:none;padding-inline:20px}
 [data-easy] h1{font-size:38px}
-[data-easy] :is(.pick button,.pick a,.item a:first-child){font-size:26px;box-shadow:none}
+[data-easy] :is(.tabs button,.pick button,.pick a,.item a:first-child){font-size:26px;box-shadow:none}
 [data-easy] :is(.item small,.where,.tool){font-size:20px}
 </style>
 <script>try{if(localStorage.getItem("site:easy")==="1")document.documentElement.dataset.easy=""}catch{}</script>
@@ -84,7 +88,8 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
     <button class="tool" id="easy" aria-pressed="false">קריאה נוחה</button>
   </div>
   <a class="logo" href="#" id="big"><span>יאללה</span>&nbsp;לומדים</a>
-  <p class="hello" id="hello" hidden><b>איזה כיף שבאתם!</b> לומדים כאן צעד אחר צעד, בקצב שלכם.</p>
+  <p class="hello" id="hello" hidden><b>איזה כיף שבאתם!</b> המקום הזה נוצר בשבילכם, שיהיה כיף ללמוד ולהתכונן למבחנים. צעד אחר צעד, בדרך שמתאימה לכם.</p>
+  <nav class="tabs" id="tabs" aria-label="מה לומדים" hidden><button type="button" data-tab="kid">בית ספר</button><button type="button" data-tab="courses">קורסים</button></nav>
   <main id="view"></main>
 </div>
 <script>
@@ -93,6 +98,7 @@ const COLORS=["blue","pink","plum","teal","orange"];
 const FIXED={5:"pink",7:"orange",8:"teal",9:"blue"};
 /* A subject keeps its colour in every grade. */
 const SUBJECT={"מתמטיקה":"plum","מדעים":"teal","אנגלית":"orange","היסטוריה":"pink","ביולוגיה":"teal","לשון":"blue"};
+const COURSES="courses"; /* the tab for studies after school: pages with "course" and no grade */
 const $=id=>document.getElementById(id),view=$("view");
 const svg=d=>`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
 const ICON={
@@ -101,11 +107,12 @@ const ICON={
   "אנגלית":svg('<path d="M6 48L17 16l11 32M10 37h14M38 16v32h9q9 0 9-9t-9-8h-9M47 31q7 0 7-8t-7-7h-9"/>'),
   "היסטוריה":svg('<path d="M8 22L32 8l24 14zM8 56h48M14 48h36M18 24v22M32 24v22M46 24v22"/>'),
   "ביולוגיה":svg('<path d="M12 52Q8 14 54 10q0 44-36 40M12 56q8-22 28-32"/>'),
+  "אנטומיה":svg('<circle cx="32" cy="12" r="6"/><path d="M12 24h40M32 18v22M32 40L22 58M32 40l10 18M24 31h16"/>'),
   "לשון":svg('<path d="M10 54l4-14L44 10l10 10-30 30zM38 16l10 10M34 56h20"/>'),
   screen:svg('<rect x="8" y="10" width="48" height="34"/><path d="M22 56h20M32 44v12M28 20v14l12-7z"/>'),
   print:svg('<path d="M18 24V8h28v16M18 46H8V24h48v22H46M18 38h28v18H18zM25 47h14"/>'),
   other:svg('<path d="M32 16q-10-8-24-6v40q14-2 24 6 10-8 24-6V10q-14-2-24 6zM32 16v40"/>')};
-let pages=[],who="kid",grade=null,subject=null,kind=null;
+let pages=[],who="kid",course=null,grade=null,subject=null,kind=null;
 
 const nameOf=g=>FIXED[g]||COLORS[g%COLORS.length];
 const uniq=a=>[...new Set(a)];
@@ -129,12 +136,22 @@ function big(icon,text,color,onclick){
 function screen(question,where,...kids){
   const h=el("h1",{textContent:question,tabIndex:-1});
   view.replaceChildren(...(where?[el("p",{className:"where"},el("span",{textContent:where}))]:[]),h,...kids);
-  const first=!grade;
+  const first=!grade&&!course;$("tabs").hidden=!first;
+  for(const b of $("tabs").children)b.dataset.tab===who?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");
   $("wrap").classList.toggle("first",first);$("big").hidden=$("hello").hidden=!first;$("small").hidden=first;$("back").hidden=first;
   hush();
 }
-const grades=()=>uniq(pages.map(p=>p.grade)).sort((a,b)=>a-b);
+const grades=()=>uniq(pages.filter(p=>NAMES[p.grade]).map(p=>p.grade)).sort((a,b)=>a-b);
+/* The pages of one topic, as links. */
+const links=(list,color,paper)=>el("div",{className:"list"},...list.map(p=>
+  el("div",{className:"item",color},el("a",{href:paper?p.pdf:p.url,textContent:p.title,dir:"auto"}),el("small",{textContent:paper?"דף סיכום":p.type}))));
+function drawCourses(){
+  const names=uniq(pages.map(p=>p.course).filter(Boolean));
+  if(!course)return screen("איזה קורס לומדים?","",el("div",{className:"pick"},...names.map((c,i)=>big(ICON[c]||ICON.other,c,COLORS[(i+3)%COLORS.length],()=>go(who,c)))));
+  screen("מה לומדים היום?",course,links(pages.filter(p=>p.course===course),"teal"));
+}
 function draw(){
+  if(who===COURSES)return drawCourses();
   if(!grade)return screen("באיזו כיתה לומדים?","",el("div",{className:"pick many"},...grades().map(g=>
     el("button",{color:nameOf(g),textContent:"כיתה "+NAMES[g],onclick:()=>go(who,g)}))));
   const mine=pages.filter(p=>p.grade===grade),subjects=uniq(mine.map(p=>p.subject));
@@ -149,13 +166,14 @@ function draw(){
   const paper=kind==="print";
   /* Pages that share one PDF make one line. */
   const sheets=uniq(prints.map(p=>p.pdf)).map(f=>({pdf:f,title:prints.filter(p=>p.pdf===f).map(p=>p.title).join(" + ")}));
-  screen(paper?"דפי תרגול להדפסה":"לומדים ומתרגלים",where,el("div",{className:"list"},...(paper?sheets:list).map(p=>
-    el("div",{className:"item",color:SUBJECT[subject]||"blue"},el("a",{href:paper?p.pdf:p.url,textContent:p.title,dir:"auto"}),el("small",{textContent:paper?"דף סיכום":p.type})))));
+  screen(paper?"דפי תרגול להדפסה":"לומדים ומתרגלים",where,links(paper?sheets:list,SUBJECT[subject]||"blue",paper));
 }
-/* Addresses: #kid/7, #kid/7/<subject>, #kid/7/<subject>/screen or /print. The old address #7 still opens grade 7. */
+/* Addresses: #courses, #courses/<course>, #kid/7, #kid/7/<subject>, #kid/7/<subject>/screen or /print. The old address #7 still opens grade 7. */
 function route(move){
   let p;try{p=location.hash.slice(1).split("/").map(decodeURIComponent)}catch{p=[]}
   if(/^\d+$/.test(p[0]))p=["kid",...p];
+  who=p[0]===COURSES?COURSES:"kid";
+  course=who===COURSES&&pages.some(x=>x.course===p[1])?p[1]:null;
   /* Links saved from the old parent entrance open the same class. */
   grade=["kid","parent"].includes(p[0])&&pages.some(x=>x.grade===+p[1])?+p[1]:null;
   subject=grade&&pages.some(x=>x.grade===grade&&x.subject===p[2])?p[2]:null;
@@ -175,15 +193,16 @@ async function getList(){
 async function load(){
   view.replaceChildren(el("p",{className:"msg",textContent:"טוען…"}));
   try{
-    pages=(await getList().catch(getList)).filter(p=>p&&NAMES[p.grade]&&p.title&&p.subject&&local(p.url));
+    pages=(await getList().catch(getList)).filter(p=>p&&p.title&&local(p.url)&&(NAMES[p.grade]&&p.subject||p.course));
   }catch{
     view.replaceChildren(el("div",{className:"msg"},"הרשימה לא נטענה",el("button",{textContent:"לנסות שוב",onclick:load})));
     return;
   }
   route();
 }
-$("back").onclick=()=>kind?go(who,grade,subject):subject?go(who,grade):go();
+$("back").onclick=()=>kind?go(who,grade,subject):subject?go(who,grade):who===COURSES?go(who):go();
 for(const id of["small","big"])$(id).onclick=e=>{e.preventDefault();go()};
+for(const b of $("tabs").children)b.onclick=()=>b.dataset.tab===COURSES?go(COURSES):go();
 addEventListener("hashchange",()=>{if(pages.length)route(true)});
 
 /* Easy reading */
@@ -199,7 +218,7 @@ function voices(){$("say").hidden=!voice()}
 if(synth){voices();synth.addEventListener?.("voiceschanged",voices)}
 $("say").onclick=()=>{
   if(synth.speaking){hush();return}
-  const text=[...$("wrap").querySelectorAll(".hello:not([hidden]),.where,h1,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
+  const text=[...$("wrap").querySelectorAll(".hello:not([hidden]),.tabs:not([hidden]) button,.where,h1,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
   const u=new SpeechSynthesisUtterance(text);u.voice=voice();u.lang="he-IL";u.rate=.9;synth.speak(u);
 };
 load();
