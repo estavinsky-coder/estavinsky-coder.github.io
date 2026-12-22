@@ -120,11 +120,19 @@ function route(){
   if(grade)save(grade);
   draw();
 }
-async function load(){
+/* A request can hang on a weak connection: give up after 6 seconds. */
+async function getList(){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
   try{
-    const r=await fetch("/pages.json",{cache:"no-cache"});
+    const r=await fetch("/pages.json",{cache:"no-cache",signal:c.signal});
     if(!r.ok)throw new Error(r.status);
-    pages=(await r.json()).filter(p=>p&&NAMES[p.grade]&&p.title&&p.subject&&local(p.url));
+    return await r.json();
+  }finally{clearTimeout(t)}
+}
+async function load(){
+  view.replaceChildren(el("p",{className:"msg",textContent:"טוען…"}));
+  try{
+    pages=(await getList().catch(getList)).filter(p=>p&&NAMES[p.grade]&&p.title&&p.subject&&local(p.url));
   }catch{
     view.replaceChildren(el("div",{className:"msg"},"הרשימה לא נטענה",el("button",{textContent:"לנסות שוב",onclick:load})));
     return;
