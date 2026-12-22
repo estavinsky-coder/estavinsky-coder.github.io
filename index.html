@@ -60,7 +60,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 .item a:first-child::after{content:"";position:absolute;inset:0}
 .item:hover{border-color:var(--ink)}
 .item small{font-size:17px;color:var(--mute)}
-.wide{display:flex;align-items:center;gap:14px;min-height:76px;margin-bottom:18px;padding:12px 16px;background:#fff0a3;color:var(--note-ink);font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 8px 12px -6px #0b143f55}
+.wide{display:flex;align-items:center;gap:14px;min-height:76px;margin:0 0 18px;padding:12px 16px;background:#fff0a3;color:var(--note-ink);font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 8px 12px -6px #0b143f55}
 .wide svg{width:44px;height:44px;flex:none}
 .msg{padding:36px 0;text-align:center}
 .msg button{display:block;min-height:52px;margin:14px auto 0;padding:0 22px;border:0;background:var(--blue-n);color:var(--note-ink);font-weight:700}
@@ -95,7 +95,7 @@ const COLORS=["blue","pink","plum","teal","orange"];
 const FIXED={5:"pink",7:"orange",8:"teal",9:"blue"};
 /* A subject keeps its colour in every grade. */
 const SUBJECT={"מתמטיקה":"plum","מדעים":"teal","אנגלית":"orange","היסטוריה":"pink","ביולוגיה":"teal","לשון":"blue"};
-const PROGRESS=[7]; /* grades with a page that reports to the parent screen */
+const PROGRESS=[7]; /* grades with a page that ends with a summary the child can send */
 const $=id=>document.getElementById(id),view=$("view");
 const svg=d=>`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
 const ICON={
@@ -148,7 +148,7 @@ function draw(){
   const mine=pages.filter(p=>p.grade===grade),subjects=uniq(mine.map(p=>p.subject));
   if(!subject){
     const out=[el("div",{className:"pick"},...subjects.map(s=>big(ICON[s]||ICON.other,s,SUBJECT[s]||"blue",()=>go(who,grade,s))))];
-    if(who==="parent"&&PROGRESS.includes(grade)){const a=el("a",{className:"wide",href:"/parent/"});a.innerHTML=ICON.progress;a.append(el("span",{textContent:"ההתקדמות של הילד או הילדה"}));out.unshift(a)}
+    if(who==="parent"&&PROGRESS.includes(grade)){const a=el("p",{className:"wide"});a.innerHTML=ICON.progress;a.append(el("span",{textContent:"רוצים לדעת איך הולך? אפשר לבקש סיכום אחרי תרגול ב\"מבחן 2\"."}));out.unshift(a)}
     return screen(who==="parent"?"מה רוצים לראות?":"מה לומדים היום?","כיתה "+NAMES[grade],...out);
   }
   const list=mine.filter(p=>p.subject===subject),prints=list.filter(p=>local(p.pdf)),where=`כיתה ${NAMES[grade]} · ${subject}`;
