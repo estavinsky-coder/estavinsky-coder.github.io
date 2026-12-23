@@ -52,7 +52,7 @@ h1:focus,h2:focus{outline:none}
 .tool{flex:none;white-space:nowrap}
 .tool svg{flex:none}
 @media(max-width:699px){.tool{padding:0 11px}.wrap:not(.first) #dark span{display:none}}
-@media(max-width:379px){.tool{padding:0 8px;gap:5px;font-size:16px}}
+@media(max-width:379px){.tool{padding:0 8px;gap:5px;font-size:16px}html[data-easy] .tool{padding:0 7px;font-size:17px}.bar{gap:6px}}
 .tool[aria-pressed=true]{background:var(--mark);border-color:var(--mark)}
 .logo{font:400 34px/1.1 "Gveret Levin","Segoe Print",cursive;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
 .logo span{padding:0 6px;background:linear-gradient(transparent 46%,var(--mark) 46% 88%,transparent 88%)}
@@ -86,8 +86,10 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 @media(min-width:700px){.wrap{padding:24px 64px 48px 24px;background-position:right 40px top}.pick.many{grid-template-columns:repeat(4,1fr)}}
 /* Easy reading */
 :root[data-theme=dark]{color-scheme:dark;--bg:#131a35;--grid:#1e2849;--margin:#b5524f;--paper:#1d2648;--ink:#e6ebff;--mute:#aab4de;--line:#3a4675;--mark:#ffe14d;--blue:#8aa6ff;--teal:#4fd1c0;--orange:#ff9a63;--pink:#ff8fbf;--plum:#c39bff}
-[data-theme=dark] .logo span{background:var(--mark);color:#131a35;padding-top:.24em}
+[data-theme=dark] .logo span{background:var(--mark);color:#131a35;padding-top:.24em;margin-inline-end:.24em}
 [data-theme=dark] .tool[aria-pressed=true]{color:#131a35}
+/* Installed app: iPhones blur the area just below the clock, so the buttons start lower. */
+@media (display-mode:standalone){html .wrap{padding-top:36px}}
 [data-easy]{--fs:22px}
 [data-easy] body{background:var(--bg);letter-spacing:.03em;word-spacing:.16em;line-height:1.9}
 [data-easy] .wrap{background:none;padding-inline:20px}
