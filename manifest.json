@@ -1,1 +1,31 @@
-{"name": "יאללה לומדים", "short_name": "יאללה לומדים", "lang": "he", "dir": "rtl", "start_url": "/", "display": "browser", "background_color": "#fdfdf9", "theme_color": "#1d2f7a", "icons": [{"src": "/icon.png?v=2", "sizes": "512x512", "type": "image/png"}]}
+{
+ "id": "/",
+ "name": "יאללה לומדים",
+ "short_name": "יאללה לומדים",
+ "description": "הסברים קצרים, תרגול, כרטיסיות ומשחקים לפי כיתה",
+ "lang": "he",
+ "dir": "rtl",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fdfdf9",
+ "theme_color": "#fdfdf9",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon.png?v=2",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

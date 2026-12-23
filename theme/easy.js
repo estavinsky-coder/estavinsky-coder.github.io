@@ -1,5 +1,6 @@
 /* "Easy reading" switch, shared with the home page through localStorage. Load it in <head>, so the page never jumps. */
 (()=>{
+const pwa=document.createElement("script");pwa.src="/theme/pwa.js";document.head.append(pwa);
 const KEY="site:easy",root=document.documentElement;
 try{if(localStorage.getItem(KEY)==="1")root.dataset.easy=""}catch{}
 addEventListener("DOMContentLoaded",()=>{
