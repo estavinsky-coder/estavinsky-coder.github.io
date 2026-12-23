@@ -2,7 +2,7 @@
    the saved copy is used only when there is no connection or it is very slow.
    A page is saved when it is opened. Audio is not saved. */
 const CACHE = "study-v1", WAIT = 5000;
-const BASE = ["/", "/pages.json", "/manifest.json", "/icon.png?v=2", "/theme/pwa.js", "/theme/easy.js", "/theme/easy.css", "/theme/notebook.css", "/theme/custom.css", "/theme/words.css", "/track/recap.js"];
+const BASE = ["/", "/pages.json", "/manifest.json", "/icon.png?v=3", "/theme/pwa.js", "/theme/easy.js", "/theme/easy.css", "/theme/notebook.css", "/theme/custom.css", "/theme/words.css", "/track/recap.js"];
 const FONTS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];
 const OFFLINE = `<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>אין אינטרנט</title>
 <style>:root{color-scheme:light dark}body{margin:0;min-height:90vh;display:grid;place-content:center;gap:20px;padding:24px;font:20px/1.6 Rubik,Arial,sans-serif;text-align:center;background:#fdfdf9;color:#1d2f7a}h1{margin:0;font-size:30px}p{margin:0}a{justify-self:center;padding:14px 26px;border:2px solid;color:inherit;font-weight:700;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#131a35;color:#e6ebff}}</style>
