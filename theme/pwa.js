@@ -1,6 +1,7 @@
 /* Makes every page installable and available without internet. The work itself is in /sw.js. */
 (()=>{
 if(!document.querySelector('link[rel="manifest"]')){const l=document.createElement("link");l.rel="manifest";l.href="/manifest.json";document.head.append(l)}
+if(!document.querySelector('link[rel="apple-touch-icon"]')){const l=document.createElement("link");l.rel="apple-touch-icon";l.href="/apple-touch-icon.png";document.head.append(l)}
 if(!("serviceWorker" in navigator))return;
 const start=async()=>{try{
   await navigator.serviceWorker.register("/sw.js");
