@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/icon.png?v=3">
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
+<script>{let d;try{d=localStorage.getItem('site:dark')==='1'}catch{}document.documentElement.setAttribute('data-theme',d?'dark':'light')}</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;

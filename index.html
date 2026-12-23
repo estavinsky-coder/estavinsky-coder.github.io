@@ -19,8 +19,7 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="יאללה לומדים">
-<meta name="theme-color" content="#fdfdf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131a35" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdfdf9">
 <script src="/theme/pwa.js" defer></script><script src="/theme/voice.js"></script>
 <link rel="icon" href="/icon.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -31,7 +30,7 @@
 /* School notebook, one question per screen. Built for every reader, also with ADHD or dyslexia:
    plain font everywhere (handwriting only in the logo), big targets, short text, nothing moves.
    "Easy reading" (html[data-easy]) adds larger text, more space and a plain background. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --bg:#fdfdf9;--grid:#d6e1f4;--margin:#e2564f;
   --paper:#fff;--ink:#1d2f7a;--mute:#525d92;--line:#b9c6e6;
   --mark:#ffe14d;--note-ink:#1d2f7a;
@@ -39,8 +38,6 @@
   --pink:#b8326b;--plum:#7a4bb8;
   --blue-n:#bcdcff;--teal-n:#b9ecd3;--orange-n:#ffd9a0;--pink-n:#ffc9d9;--plum-n:#dccbff;--c:var(--blue);--n:var(--blue-n);
   --fs:19px;--hand:"Gveret Levin","Segoe Print",cursive}
-/* Dark colours in a media query: light-dark() does not work on iPhones before iOS 17.5. */
-@media(prefers-color-scheme:dark){:root{--bg:#131a35;--grid:#1e2849;--margin:#b5524f;--paper:#1d2648;--ink:#e6ebff;--mute:#aab4de;--line:#3a4675;--mark:#7a6410;--blue:#8aa6ff;--teal:#4fd1c0;--orange:#ff9a63;--pink:#ff8fbf;--plum:#c39bff}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:var(--fs)/1.6 Rubik,system-ui,"Segoe UI",Arial,sans-serif;
@@ -54,6 +51,8 @@ h1:focus,h2:focus{outline:none}
 .tool{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--line);background:var(--paper);font-size:17px;font-weight:500}
 .tool{flex:none;white-space:nowrap}
 .tool svg{flex:none}
+@media(max-width:699px){.tool{padding:0 11px}.wrap:not(.first) #dark span{display:none}}
+@media(max-width:379px){.tool{padding:0 8px;gap:5px;font-size:16px}}
 .tool[aria-pressed=true]{background:var(--mark);border-color:var(--mark)}
 .logo{font:400 34px/1.1 "Gveret Levin","Segoe Print",cursive;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
 .logo span{padding:0 6px;background:linear-gradient(transparent 46%,var(--mark) 46% 88%,transparent 88%)}
@@ -86,6 +85,9 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 @media(max-width:699px){.bar{flex-wrap:wrap}#small{order:-1;flex:1 0 100%}}
 @media(min-width:700px){.wrap{padding:24px 64px 48px 24px;background-position:right 40px top}.pick.many{grid-template-columns:repeat(4,1fr)}}
 /* Easy reading */
+:root[data-theme=dark]{color-scheme:dark;--bg:#131a35;--grid:#1e2849;--margin:#b5524f;--paper:#1d2648;--ink:#e6ebff;--mute:#aab4de;--line:#3a4675;--mark:#ffe14d;--blue:#8aa6ff;--teal:#4fd1c0;--orange:#ff9a63;--pink:#ff8fbf;--plum:#c39bff}
+[data-theme=dark] .logo span{background:var(--mark);color:#131a35;padding-top:.24em}
+[data-theme=dark] .tool[aria-pressed=true]{color:#131a35}
 [data-easy]{--fs:22px}
 [data-easy] body{background:var(--bg);letter-spacing:.03em;word-spacing:.16em;line-height:1.9}
 [data-easy] .wrap{background:none;padding-inline:20px}
@@ -93,7 +95,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 [data-easy] :is(.tabs button,.pick button,.pick a,.item a:first-child){font-size:26px;box-shadow:none}
 [data-easy] :is(.item small,.where,.tool){font-size:20px}
 </style>
-<script>try{if(localStorage.getItem("site:easy")==="1")document.documentElement.dataset.easy=""}catch{}</script>
+<script>try{if(localStorage.getItem("site:easy")==="1")document.documentElement.dataset.easy="";if(localStorage.getItem("site:dark")==="1")document.documentElement.dataset.theme="dark"}catch{}</script>
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -103,6 +105,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
     <span class="gap"></span>
     <button class="tool" id="say" hidden aria-label="להקריא את המסך"><svg class="ic" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 10v6h4l6 5V5l-6 5zM18 9q3 4 0 8M21 6q6 7 0 14"/></svg></button>
     <button class="tool" id="easy" aria-pressed="false">קריאה נוחה</button>
+    <button class="tool" id="dark"></button>
   </div>
   <a class="logo" href="#" id="big"><span>יאללה</span>&nbsp;לומדים</a>
   <p class="hello" id="hello" hidden><b>איזה כיף שבאתם!</b> המקום הזה נוצר בשבילכם, שיהיה כיף ללמוד ולהתכונן למבחנים. צעד אחר צעד, בדרך שמתאימה לכם.</p>
@@ -229,7 +232,10 @@ for(const b of $("tabs").children)b.onclick=()=>go(b.dataset.tab);
 addEventListener("hashchange",()=>{if(pages.length)route(true)});
 
 /* Easy reading */
-const root=document.documentElement,easy=$("easy");
+const root=document.documentElement,easy=$("easy"),dark=$("dark");
+/* Light until the reader picks dark. The study pages use the same setting (theme/easy.js). */
+const lamp=()=>{const on=root.dataset.theme==="dark";dark.innerHTML=(on?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>':'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>')+`<span>${on?"מסך בהיר":"מסך כהה"}</span>`;dark.setAttribute("aria-label",on?"מסך בהיר":"מסך כהה");document.querySelector("meta[name=theme-color]").content=on?"#131a35":"#fdfdf9"};
+dark.onclick=()=>{const on=root.dataset.theme!=="dark";on?root.dataset.theme="dark":delete root.dataset.theme;try{localStorage.setItem("site:dark",on?1:0)}catch{}lamp()};lamp();
 const mark=()=>easy.setAttribute("aria-pressed","easy" in root.dataset);
 easy.onclick=()=>{if("easy" in root.dataset)delete root.dataset.easy;else root.dataset.easy="";try{localStorage.setItem("site:easy","easy" in root.dataset?1:0)}catch{}mark()};
 mark();

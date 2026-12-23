@@ -17,7 +17,7 @@
 <link rel="icon" href="/icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>{let d;try{d=localStorage.getItem('site:dark')==='1'}catch{}document.documentElement.setAttribute('data-theme',d?'dark':'light')}</script>
 <style>
 :root{
   --bg:#fbf8f4; --card:#ffffff; --ink:#3a3550; --muted:#77718c; --line:#eee8f2; --on:#2f2a45;
@@ -242,7 +242,6 @@ html{scroll-behavior:smooth}
     <span class="stat" id="points">⭐ 0</span>
     <span class="stat" id="streak">🔥 0</span>
     <button class="iconbtn" id="timerBtn" hidden></button>
-    <button class="iconbtn" id="themeBtn" title="מצב כהה / בהיר">☀️</button>
     <button class="iconbtn" id="soundBtn" aria-pressed="true">🔔</button>
     <button class="iconbtn" id="speakBtn" aria-pressed="false">🔊</button>
   </div>
@@ -396,8 +395,6 @@ function say(mood, text){ const w=el('div',{class:'mascot-wrap'}); w.innerHTML=m
 /* ---------- sound / confetti / toast ---------- */
 let soundOn = !(['mature'].includes(L.tone)), AC = null;
 setTimeout(()=>{ $('#soundBtn').setAttribute('aria-pressed',soundOn); $('#soundBtn').textContent=soundOn?'🔔':'🔕'; });
-$('#themeBtn').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙';
-$('#themeBtn').onclick=()=>{ const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',t); localStorage.setItem('theme',t); $('#themeBtn').textContent=t==='dark'?'☀️':'🌙'; };
 $('#soundBtn').onclick = () => { soundOn=!soundOn; $('#soundBtn').setAttribute('aria-pressed',soundOn); $('#soundBtn').textContent=soundOn?'🔔':'🔕'; };
 function tone(notes){ if(!soundOn) return; try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)();
   notes.forEach(([f,t],i)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type='triangle'; o.frequency.value=f;

@@ -19,7 +19,7 @@ body :is(.grammar-link,.unit-tag,.tabs,.tab,.fc-reset,.fc-face,.mg-new,.mg-card,
 body .head{align-items:flex-start;text-align:start;gap:4px}
 body .head .compass,body .head .icon{display:none}
 body .head h1{font-family:var(--hand);font-weight:400;font-size:clamp(44px,12vw,64px);line-height:1.1;letter-spacing:0;padding:0 8px;margin-inline-start:-8px;background:linear-gradient(transparent 46%,#ffe14d 46% 88%,transparent 88%)}
-html[data-theme="dark"] body .head h1{background:linear-gradient(transparent 46%,#7a6410 46% 88%,transparent 88%)}
+html[data-theme="dark"] body .head h1{background:#ffe14d;color:#131a35;padding-top:.24em}
 body .head p{font-size:17px;background:var(--bg);text-wrap:wrap}
 body .unit-tag{font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink-soft);background:var(--bg);padding:0;font-weight:500}
 body .grammar-link{display:flex;align-items:center;min-height:44px;font-size:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-weight:500}

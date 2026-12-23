@@ -10,6 +10,8 @@ html body header h1{font-size:22px}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .easy-btn{min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--card,var(--surface));color:var(--ink);font:500 16px/1.2 Rubik,system-ui,sans-serif;cursor:pointer}
 .easy-btn[aria-pressed=true]{background:#ffe14d;border-color:#ffe14d;color:#1d2f7a}
+.easy-row{display:flex;gap:8px;align-self:flex-start}
+.dark-btn{display:inline-grid;place-items:center;min-width:44px}
 .head .easy-btn{align-self:flex-start;margin-bottom:8px}
 @media(max-width:699px){.hrow .easy-btn{order:1;padding:0 6px}html body .hrow{gap:6px 5px}html body .hrow .brand{flex:1 1 90px;font-size:15px;gap:3px;white-space:nowrap}html body .hrow .iconbtn{min-width:40px;padding-inline:6px}}
 /* the switch */

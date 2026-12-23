@@ -37,6 +37,9 @@ body .card{border:1.5px solid var(--line);box-shadow:none}
 body .chunk{background:linear-gradient(var(--kc),var(--kc)) right/10px 100% no-repeat var(--card);padding-inline-start:28px}
 body .chunk h2{font-family:var(--hand);font-size:32px;font-weight:400;line-height:1.2}
 body .kind{font-weight:500}
+html[data-theme="dark"] body .chunk b{background:#ffe14d;color:#131a35;padding:0 5px}
+html[data-theme="dark"] body .chunk b *{color:inherit}
+html[data-theme="dark"] body mark{background:#ffe14d;color:#131a35}
 body .chunk b{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--mark) 75%,transparent) 55% 92%,transparent 92%);padding:0 2px}
 .sticker{animation:none!important;font-size:36px!important}
 body .box{border:0;background:color-mix(in srgb,var(--bc) var(--boxtint),var(--card))}
