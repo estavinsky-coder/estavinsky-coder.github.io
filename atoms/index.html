@@ -335,7 +335,7 @@ bdi{unicode-bidi:isolate}
 .lbl{font-size:14px}
 
 </style>
-<script src="/theme/pwa.js" defer></script>
+<script src="/theme/pwa.js" defer></script><script src="/theme/voice.js"></script>
 </head>
 <body>
 
@@ -535,7 +535,7 @@ $('#ttsBtn').onclick = () => {
   S.tts = !S.tts; save(); renderBar();
   if (S.tts) {
     pickVoice();
-    if (!AUDIO.size && voicesLoaded && !heVoice) toast('אין קול בעברית במכשיר הזה. ההקראה אולי לא תעבוד.');
+    if (!window.voiceTools && !AUDIO.size && voicesLoaded && !heVoice) toast('אין קול בעברית במכשיר הזה. ההקראה אולי לא תעבוד.');
     else toast('הקראה הופעלה');
     speak(READ || 'הקראה הופעלה');
   } else { hush(); toast('הקראה כבויה'); }

@@ -120,7 +120,7 @@ textarea{min-height:90px;resize:vertical}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="/theme/notebook.css">
-<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script><script src="/theme/voice.js"></script>
 </head>
 <body>
 <header>
@@ -258,7 +258,7 @@ const weakCards = () => L.flashcards.map((_,i)=>i).filter(i=>S.box[i] && S.box[i
 const $ = s => document.querySelector(s);
 const view = $('#view');
 function el(tag, attrs={}, html){ const e=document.createElement(tag); for(const k in attrs){ if(k==='class') e.className=attrs[k]; else if(k.startsWith('on')) e.addEventListener(k.slice(2),attrs[k]); else e.setAttribute(k,attrs[k]); } if(html!==undefined) e.innerHTML=html; if(!('dir' in attrs)) e.setAttribute('dir','auto'); return e; }
-const strip = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
+const strip = h => { const d=document.createElement('div'); d.innerHTML=String(h).replace(/<br[^>]*>|<\/(?:p|li|div|tr|h\d)>/gi,'$&\n').replace(/<\/t[dh]>/gi,'$& '); return d.textContent; };
 const norm = s => strip(String(s)).toLowerCase().replace(/[\s.,;:!?"'׳״\-–()]/g,'').replace(/₂/g,'2').replace(/₃/g,'3');
 const pick = a => a[Math.floor(Math.random()*a.length)];
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
@@ -315,7 +315,7 @@ function feedback(parent, ok, explain, answer){
   if(!ok && answer) extra += T.answerIs+' <b>'+answer+'</b>'+(explain?'<br>':'');
   if(explain) extra += explain;
   if(extra) f.appendChild(el('span',{},extra));
-  parent.appendChild(f); speak(strip(f.textContent));
+  parent.appendChild(f); speak(strip(f.innerHTML.replace(/<span/,'\n$&')));
 }
 
 /* ---------- read aloud ---------- */

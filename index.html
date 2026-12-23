@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="יאללה לומדים">
 <meta name="theme-color" content="#fdfdf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131a35" media="(prefers-color-scheme: dark)">
-<script src="/theme/pwa.js" defer></script>
+<script src="/theme/pwa.js" defer></script><script src="/theme/voice.js"></script>
 <link rel="icon" href="/icon.png?v=3">
 <link rel="apple-touch-icon" href="/icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +80,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
 .item a:first-child::after{content:"";position:absolute;inset:0}
 .item:hover{border-color:var(--ink)}
 .item small{font-size:17px;color:var(--mute)}
+.credit{margin:44px 0 0;font-size:16px;color:var(--mute)}.credit summary{width:max-content;padding:12px 0;background:var(--bg);cursor:pointer}.credit bdi{display:block;background:var(--bg)}.credit a{color:inherit;display:inline-block;padding:12px 4px}[data-easy] .credit{font-size:20px}
 .msg{padding:36px 0;text-align:center}
 .msg button{display:block;min-height:52px;margin:14px auto 0;padding:0 22px;border:0;background:var(--blue-n);color:var(--note-ink);font-weight:700}
 @media(max-width:699px){.bar{flex-wrap:wrap}#small{order:-1;flex:1 0 100%}}
@@ -107,6 +108,7 @@ h1{font-size:34px;line-height:1.3;font-weight:700;margin:26px 0 18px;width:max-c
   <p class="hello" id="hello" hidden><b>איזה כיף שבאתם!</b> המקום הזה נוצר בשבילכם, שיהיה כיף ללמוד ולהתכונן למבחנים. צעד אחר צעד, בדרך שמתאימה לכם.</p>
   <nav class="tabs" id="tabs" aria-label="מה לומדים" hidden><button type="button" data-tab="kid">בית ספר</button><button type="button" data-tab="courses">קורסים</button></nav>
   <main id="view"></main>
+  <details class="credit"><summary>ההקראה בקול ממוחשב</summary><bdi dir="ltr"><a href="https://github.com/maxmelichov/BlueTTS">BlueTTS</a> (voices: <a href="https://www.openslr.org/141/">LibriTTS-R</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://github.com/hexgrad/kokoro">Kokoro</a></bdi></details>
 </div>
 <script>
 const NAMES={1:"א׳",2:"ב׳",3:"ג׳",4:"ד׳",5:"ה׳",6:"ו׳",7:"ז׳",8:"ח׳",9:"ט׳",10:"י׳",11:"י״א",12:"י״ב"};
@@ -231,16 +233,18 @@ const root=document.documentElement,easy=$("easy");
 const mark=()=>easy.setAttribute("aria-pressed","easy" in root.dataset);
 easy.onclick=()=>{if("easy" in root.dataset)delete root.dataset.easy;else root.dataset.easy="";try{localStorage.setItem("site:easy","easy" in root.dataset?1:0)}catch{}mark()};
 mark();
-/* Read aloud: only where the device has a Hebrew voice. */
+/* Read aloud: with the recordings (voice.js), or where the device has a Hebrew voice. */
 const synth=window.speechSynthesis;
 const voice=()=>synth&&synth.getVoices().find(v=>/^(he|iw)/i.test(v.lang));
 const hush=()=>{if(synth)synth.cancel()};
-function voices(){$("say").hidden=!voice()}
+let ready=false;
+function voices(){$("say").hidden=!ready&&!voice()}
+document.addEventListener("voice:ready",()=>{ready=true;voices()});
 if(synth){voices();synth.addEventListener?.("voiceschanged",voices)}
 $("say").onclick=()=>{
   if(synth.speaking){hush();return}
   const text=[...$("wrap").querySelectorAll(".hello:not([hidden]),.tabs:not([hidden]) button,.where,h1,.pick button,.item")].map(e=>e.ariaLabel||[...e.childNodes].map(n=>n.textContent).join(". ")).join(". ");
-  const u=new SpeechSynthesisUtterance(text);u.voice=voice();u.lang="he-IL";u.rate=.9;synth.speak(u);
+  const u=new SpeechSynthesisUtterance(text);{const v=voice();if(v)u.voice=v}u.lang="he-IL";u.rate=.9;synth.speak(u);
 };
 load();
 </script>
