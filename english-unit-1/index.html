@@ -120,7 +120,7 @@ textarea{min-height:90px;resize:vertical}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="/theme/notebook.css">
-<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script><script src="/theme/voice.js"></script>
 </head>
 <body>
 <header>
@@ -321,8 +321,16 @@ function feedback(parent, ok, explain, answer){
 /* ---------- read aloud ---------- */
 let speakOn = false;
 $('#speakBtn').onclick = () => { speakOn=!speakOn; $('#speakBtn').setAttribute('aria-pressed',speakOn); if(!speakOn) speechSynthesis.cancel(); else speakView(); };
-function speak(text){ if(!speakOn || !('speechSynthesis' in window)) return; speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'')); u.lang = /[\u0590-\u05FF]/.test(text)?'he-IL':'en-US'; u.rate=.95; speechSynthesis.speak(u); }
+/* talk(): reads mixed text, Hebrew runs with a Hebrew voice and English runs with an English voice */
+function voiceFor(lang){ const vs=speechSynthesis.getVoices(); const p=lang.slice(0,2);
+  return vs.find(v=>v.lang.replace('_','-')===lang) || vs.find(v=>v.lang.toLowerCase().startsWith(p)) || null; }
+function talk(text, done){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel();
+  const t=String(text).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/_{2,}/g,' ... ').trim();
+  const parts=(t.match(/[\u0590-\u05FF][^A-Za-z]*|[A-Za-z][^\u0590-\u05FF]*|[^A-Za-z\u0590-\u05FF]+/g)||[]).filter(p=>/[\p{L}\d]/u.test(p));
+  parts.forEach((p,i)=>{ const he=/[\u0590-\u05FF]/.test(p); const u=new SpeechSynthesisUtterance(p);
+    u.lang=he?'he-IL':'en-US'; const v=voiceFor(u.lang); if(v) u.voice=v; u.rate=he?.95:.85;
+    if(done && i===parts.length-1){ u.onend=done; u.onerror=done; } speechSynthesis.speak(u); }); }
+function speak(text){ if(speakOn) talk(text); }
 function speakView(){ const c=view.querySelector('.card'); if(c) speak(c.innerText); }
 
 /* ---------- focus timer + funny move breaks (ADHD) ---------- */

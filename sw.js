@@ -1,6 +1,6 @@
 /* Lets the site work without internet. The newest page always comes from the network first;
    the saved copy is used only when there is no connection or it is very slow.
-   A page is saved when it is opened. Audio is not saved. */
+   A page is saved when it is opened. Voice clips (/voice/) are saved when they are heard, other audio is not. */
 const CACHE = "study-v1", WAIT = 5000;
 const BASE = ["/", "/pages.json", "/manifest.json", "/icon.png?v=3", "/theme/pwa.js", "/theme/easy.js", "/theme/easy.css", "/theme/notebook.css", "/theme/custom.css", "/theme/words.css", "/track/recap.js"];
 const FONTS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];
@@ -44,6 +44,15 @@ async function fontFirst(u) {
   if (savable(r)) await store(u.href, r.clone());
   return r;
 }
+/* Clip names change with their content, so a saved clip is always right. iPhones ask for audio in ranges. */
+async function clip(r, u) {
+  let full = await caches.match(u.href);
+  if (!full) { full = await fetch(u.href); if (!savable(full)) return full; await store(u.href, full.clone()); }
+  const m = /^bytes=(\d+)-(\d*)$/.exec(r.headers.get("range") || ""); if (!m) return full;
+  const b = await full.arrayBuffer(), from = +m[1], to = Math.min(m[2] ? +m[2] : Infinity, b.byteLength - 1);
+  if (from > to) return new Response(null, { status: 416, headers: { "content-range": `bytes */${b.byteLength}` } });
+  return new Response(b.slice(from, to + 1), { status: 206, headers: { "content-type": "audio/mpeg", "accept-ranges": "bytes", "content-length": String(to - from + 1), "content-range": `bytes ${from}-${to}/${b.byteLength}` } });
+}
 async function networkFirst(e, u, page) {
   const key = keyOf(u, page);
   const net = fetch(e.request).then(r => { if (savable(r)) e.waitUntil(store(key, r.clone())); return r; });
@@ -60,7 +69,9 @@ async function networkFirst(e, u, page) {
 }
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET" || r.headers.has("range")) return;
+  if (r.method !== "GET") return;
+  if (u.origin === location.origin && u.pathname.startsWith("/voice/") && u.pathname.endsWith(".mp3")) return e.respondWith(clip(r, u));
+  if (r.headers.has("range")) return;
   if (isFont(u)) e.respondWith(fontFirst(u));
   else if (u.origin === location.origin && u.pathname !== "/sw.js") e.respondWith(networkFirst(e, u, r.mode === "navigate"));
 });
