@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קוראים ואוספים כוכבים</title><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon.png?v=3">
+<script src="/theme/pwa.js" defer></script>
+<meta name="description" content="תרגול קריאה לכיתה ב: צירופים, מילים, משפטים וסיפורים קצרים, עם הקראה בקול.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;800&display=swap">
+<style>
+/* layout: one calm column, a numbered path of stations, one task on screen at a time */
+:root{--sky:#e3f1f4;--card:#fff;--ink:#17324d;--sea:#1f7a8c;--sun:#ffc533;--leaf:#2f9e6b;--coral:#e8735a;--line:#c4dde2;
+--font:"Noto Sans Hebrew",Arial,"Arial Hebrew",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sky);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.site{align-self:start;display:inline-flex;align-items:center;min-height:44px;color:var(--sea);font-weight:600}
+body.playing .site{display:none}
+.top h1{font-size:1.35rem;margin:0;font-weight:800;text-wrap:balance}
+.stars{background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stars b{color:var(--sun)}
+</style>
+<a class="site" href="/">→ יאללה לומדים</a>
+<header class="top">
+  <h1>קוראים ואוספים כוכבים</h1>
+  <div class="stars" aria-label="כוכבים שנאספו"><b>★</b> <span id="starCount">0</span></div>
+</header>
+
+<style>
+.games{display:flex;flex-direction:column;gap:10px}
+.game{display:flex;align-items:center;gap:12px;text-align:right;background:var(--card);border-radius:18px;padding:12px 14px;border-bottom:5px solid var(--line);width:100%}
+.game:active{transform:translateY(2px);border-bottom-width:3px}
+.game .num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:.95rem}
+.game .ic{font-size:1.7rem;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;font-weight:800;background:#eef5f6}
+.game .tx{flex:1;min-width:0}
+.game strong{display:block;font-size:1.1rem}
+.game span{font-size:.9rem;opacity:.8}
+.game .rd{font-size:.85rem;font-weight:600;color:var(--sea);white-space:nowrap;opacity:1}
+.shelf{background:var(--card);border-radius:18px;padding:14px 16px}
+.shelf h2,.parent h2{font-size:1rem;margin:0 0 6px}
+.shelf p{margin:0;font-size:1.7rem;letter-spacing:4px;min-height:2.4rem;word-break:break-all}
+.shelf small{opacity:.7;font-size:.9rem;letter-spacing:0}
+.parent{background:var(--card);border-radius:18px;padding:4px 16px}
+.parent summary{padding:12px 0;font-weight:800;cursor:pointer}
+.parent h2{margin-top:14px}
+.parent p{margin:4px 0 8px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#eef5f6;border:2px solid var(--line);border-radius:12px;padding:6px 10px;min-width:44px;min-height:44px;font-weight:600}
+.chip.let{font-size:1.4rem;font-weight:800}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.mini{background:none;color:var(--sea);text-decoration:underline;padding:8px 0;font-size:.95rem}
+.tips{padding-inline-start:20px;margin:8px 0 14px;font-size:.95rem}
+.tips li{margin-bottom:6px}
+.rep{list-style:none;padding:0;margin:0;font-size:.95rem}
+.rep li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rep b.good{color:var(--leaf)}.rep b.low{color:var(--coral)}
+</style>
+<section id="home"><div class="games" id="games"></div></section>
+<section class="shelf" id="shelf">
+  <h2>המדבקות שלי</h2>
+  <p id="stickers"><small>מסיימים סיבוב ומקבלים מדבקה.</small></p>
+</section>
+<details class="parent" id="parent">
+  <summary>להורים: התקדמות והגדרות</summary>
+  <h2>איך הולך בכל תחנה</h2>
+  <ul class="rep" id="report"></ul>
+  <p>כשתחנה מגיעה ל-80% הצלחה בניסיון ראשון, אפשר לעבור לבאה. מתחת ל-60%, נשארים בה או חוזרים תחנה אחת.</p>
+  <h2>איך לעבוד עם הדף</h2>
+  <ul class="tips">
+    <li>התחנות מסודרות מהקל לקשה. לא יודעים מה הרמה? מתחילים בתחנה 1 ומתקדמים עד שנהיה קשה.</li>
+    <li>סיבוב אחד נמשך בערך שתי דקות. עדיף שני סיבובים קצרים ביום מאשר אחד ארוך.</li>
+    <li>בתחנות 1 ו-7 הילד קורא בקול ואתם מאשרים.</li>
+    <li>קודם מנסים לקרוא לבד, ורק אחר כך לוחצים על "להקשיב" כדי לבדוק. בדוח רואים כמה פעמים הוא הקשיב לפני שענה.</li>
+    <li>טעות לא מורידה כוכבים. אחרי כל סיבוב יש הפסקת תנועה, וכדאי לעשות אותה באמת.</li>
+  </ul>
+  <h2>קול וזיקוקים</h2>
+  <button class="chip" id="autoSay" aria-pressed="true">להשמיע לבד עידוד ורמזים</button>
+  <button class="chip" id="fireworks" aria-pressed="true">זיקוקים אחרי תשובה נכונה</button>
+  <p>הקול נוצר במחשב (<a href="https://github.com/maxmelichov/BlueTTS">BlueTTS</a>, מאגר <a href="https://www.openslr.org/141/">LibriTTS-R</a>, רישיון <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  <h2>תנועות ואותיות לתחנות 1 ו-2</h2>
+  <div class="chips" id="vowelChips"></div>
+  <h2>אותיות</h2>
+  <div class="chips" id="letterChips"></div>
+  <button class="mini" id="allLetters">לסמן את כל האותיות</button>
+</details>
+
+<style>
+#play{display:none;flex-direction:column;gap:16px}
+body.playing #play{display:flex}
+body.playing #home,body.playing #shelf,body.playing #parent{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.back{background:var(--card);border-radius:12px;padding:8px 14px;font-weight:600}
+.dots{display:flex;gap:8px}
+.dots i{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.dots i{display:grid;place-items:center;font-style:normal;font-size:1.5rem;line-height:1}
+.dots i.done{background:none;border-color:transparent;color:#f0a800}
+.dots i.done::before{content:'★'}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+#fx i{position:absolute;font-style:normal;line-height:1}
+#fx .bit{width:10px;height:10px;border-radius:50%}
+#fx .fly{font-size:3.4rem;color:var(--sun);-webkit-text-stroke:2px #b97b00}
+.got{font-size:1.3rem;font-weight:800;margin:0}
+.stage{background:var(--card);border-radius:22px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:340px;justify-content:center;text-align:center}
+.ask{margin:0;font-size:1.05rem;font-weight:600}
+.big{font-size:6.5rem;line-height:1.5;font-weight:800;margin:0;animation:pop .25s ease-out}
+.big.word{font-size:4.2rem}
+.sent{font-size:2.2rem;line-height:1.9;font-weight:800;margin:0;animation:pop .25s ease-out;text-wrap:balance}
+.story{display:flex;flex-direction:column;gap:6px;background:#f4f9fa;border-radius:16px;padding:12px 14px;width:100%}
+.story p{margin:0;font-size:1.7rem;line-height:1.9;font-weight:600}
+.story.small p{font-size:1.25rem}
+@keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}
+@keyframes wiggle{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
+.btn{border-radius:16px;padding:14px 18px;font-weight:800;font-size:1.1rem;min-height:56px;flex:1 1 140px;color:#fff}
+.btn.ok{background:var(--leaf)}.btn.again{background:var(--coral)}.btn.go{background:var(--sea)}
+.pic{font-size:3.4rem;background:#eef5f6;border:3px solid var(--line);border-radius:18px;flex:1 1 80px;min-height:96px}
+.opt{font-size:1.7rem;font-weight:800;background:#eef5f6;border:3px solid var(--line);border-radius:16px;padding:8px 14px;min-height:64px;flex:1 1 120px;line-height:1.7}
+.pic.right,.opt.right{background:#cdeedd;border-color:var(--leaf)}
+.pic.wrong,.opt.wrong{opacity:.35;animation:wiggle .3s}
+.slot{min-height:76px;width:100%;border:3px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.tile{font-size:1.7rem;font-weight:800;background:#fff5d6;border:3px solid var(--sun);border-radius:14px;padding:4px 12px;line-height:1.7;min-height:56px}
+.slot.bad{animation:wiggle .3s}
+.note{margin:0;min-height:1.6em;font-weight:600;color:var(--sea)}
+.prize{font-size:5rem;margin:0;animation:pop .4s ease-out}
+.stage h2{margin:0;font-size:1.5rem}
+.grow{display:flex;align-items:center;gap:8px}
+.grow .game{flex:1;min-width:0}
+.spk{flex:none;width:44px;height:44px;border-radius:50%;background:#eef5f6;border:2px solid var(--line);font-size:1.15rem;line-height:1;padding:0;vertical-align:middle}
+.grow .spk{background:var(--card)}
+.hear{background:#eef5f6;border:2px solid var(--sea);color:var(--sea);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:800}
+.now{background:#ffe9a8!important;border-radius:12px;box-shadow:0 0 0 4px #ffe9a8}
+.break{background:#fff5d6;border-radius:14px;padding:12px 14px;margin:0;font-weight:600}
+</style>
+<section id="play">
+  <div class="bar"><button class="back" id="back">→ חזרה</button><div class="dots" id="dots"></div></div>
+  <div class="stage" id="stage"></div>
+</section>
+
+</main>
+<div id="fx" aria-hidden="true"></div>
+<script>
+const STATIONS=[
+ {k:'syl',n:'קוראים צירוף',d:'קוראים בקול, מבוגר מאשר.',ic:'בָּ',len:5},
+ {k:'word',n:'מילה ותמונה',d:'קוראים מילה ובוחרים תמונה.',ic:'🐟',len:5},
+ {k:'tf',n:'נכון או לא נכון',d:'קוראים משפט ומחליטים.',ic:'🤔',len:5},
+ {k:'build',n:'בונים משפט',d:'מסדרים מילים למשפט.',ic:'🧩',len:4},
+ {k:'fam',n:'משפחת מילים',d:'מי לא שייך למשפחה?',ic:'👪',len:5},
+ {k:'plain',n:'בלי ניקוד',d:'מילים מוכרות בלי נקודות.',ic:'אב',len:5},
+ {k:'story',n:'סיפור קצר',d:'קוראים, עונים וקוראים שוב.',ic:'📖',len:4}];
+const VOWELS={a:'קמץ ופתח  בָּ בַּ',i:'חיריק  בִּ',e:'צירה וסגול  בֵּ בֶּ',o:'חולם  בּוֹ',u:'שורוק וקובוץ  בּוּ בֻּ',s:'שווא  בְּ'};
+const LETTERS=[...'אבגדהוזחטיכלמנסעפצקרשת'];
+const WORDS=[['דָּג','🐟'],['יָד','✋'],['הַר','⛰️'],['יָם','🌊'],['צָב','🐢'],['אַף','👃'],['אַבָּא','👨'],['סַבָּא','👴'],['פָּרָה','🐄'],['גָּמָל','🐫'],['נָחָשׁ','🐍'],['חָלָב','🥛'],['בָּנָנָה','🍌'],['מַתָּנָה','🎁'],
+['פִּיל','🐘'],['שִׁיר','🎵'],['עִיר','🏙️'],['בַּיִת','🏠'],['מַיִם','💧'],['עַיִן','👁️'],['פִּיצָה','🍕'],
+['עֵץ','🌳'],['נֵר','🕯️'],['לֵב','❤️'],['פֶּה','👄'],['כֶּלֶב','🐶'],['יֶלֶד','👦'],['דֶּלֶת','🚪'],['שֶׁמֶשׁ','☀️'],['גֶּשֶׁם','🌧️'],['לֶחֶם','🍞'],['רֶגֶל','🦵'],['כֶּתֶר','👑'],['סֵפֶר','📖'],['פֶּרַח','🌸'],['יָרֵחַ','🌙'],['בֵּיצָה','🥚'],['כִּסֵּא','🪑'],['רַכֶּבֶת','🚂'],
+['דֹּב','🐻'],['אוֹר','💡'],['שׁוֹר','🐂'],['קוֹף','🐒'],['אוֹטוֹ','🚗'],['כּוֹכָב','⭐'],['שָׁעוֹן','⏰'],['מָטוֹס','✈️'],['צִפּוֹר','🐦'],['אֹזֶן','👂'],['טֶלֶפוֹן','📱'],
+['סוּס','🐴'],['תּוּת','🍓'],['עוּגָה','🎂'],['חָתוּל','🐱'],['כַּדּוּר','⚽'],['תַּפּוּחַ','🍎'],
+['סַבְתָּא','👵'],['גְּלִידָה','🍦'],['דְּבוֹרָה','🐝'],['פַּרְפַּר','🦋'],['אַרְנָב','🐰'],['מַפְתֵּחַ','🔑']];
+const PLAIN=[['דג','🐟'],['יד','✋'],['ים','🌊'],['אבא','👨'],['סבא','👴'],['סבתא','👵'],['פרה','🐄'],['גמל','🐫'],['נחש','🐍'],['חלב','🥛'],['בננה','🍌'],['מתנה','🎁'],['פיל','🐘'],['בית','🏠'],['מים','💧'],['עץ','🌳'],['כלב','🐶'],['ילד','👦'],['דלת','🚪'],['שמש','☀️'],['גשם','🌧️'],['לחם','🍞'],['ספר','📖'],['פרח','🌸'],['ירח','🌙'],['ביצה','🥚'],['רכבת','🚂'],['דוב','🐻'],['קוף','🐒'],['אוטו','🚗'],['כוכב','⭐'],['שעון','⏰'],['מטוס','✈️'],['ציפור','🐦'],['טלפון','📱'],['סוס','🐴'],['תות','🍓'],['עוגה','🎂'],['חתול','🐱'],['כדור','⚽'],['תפוח','🍎'],['גלידה','🍦'],['דבורה','🐝'],['פרפר','🦋'],['ארנב','🐰'],['מפתח','🔑'],['פיצה','🍕']];
+const TF=[['לַפִּיל יֵשׁ אַף אָרֹךְ.',1],['הַדָּג גָּר עַל עֵץ.',0],['הֶחָתוּל שׁוֹתֶה חָלָב.',1],['הַשֶּׁמֶשׁ יוֹצֵאת בַּלַּיְלָה.',0],['לַכֶּלֶב יֵשׁ זָנָב.',1],['הַסּוּס נוֹהֵג בְּאוֹטוֹ.',0],['בַּחֹרֶף יוֹרֵד גֶּשֶׁם.',1],['הַצָּב רָץ מַהֵר מְאוֹד.',0],['הַדְּבוֹרָה עוֹשָׂה דְּבַשׁ.',1],['הַפָּרָה נוֹתֶנֶת חָלָב.',1],['הַיָּרֵחַ יָרֹק.',0],['הַצִּפּוֹר עָפָה בַּשָּׁמַיִם.',1],['הַתַּפּוּחַ גָּדֵל עַל עֵץ.',1],['הַדֹּב קוֹרֵא סֵפֶר בַּכִּתָּה.',0],['בַּיָּם יֵשׁ מַיִם.',1],['הַכִּסֵּא אוֹכֵל לֶחֶם.',0],
+['בַּקַּיִץ חַם מְאוֹד.',1],['לָעוּגָה יֵשׁ רַגְלַיִם.',0],['לַצִּפּוֹר יֵשׁ כְּנָפַיִם.',1],['הַתִּינוֹק נוֹהֵג בְּרַכֶּבֶת.',0],['הָאַרְנָב אוֹהֵב גֶּזֶר.',1],['הַנָּמֵר גָּר בַּמְּקָרֵר.',0],['בְּשָׁבוּעַ יֵשׁ שִׁבְעָה יָמִים.',1],['הַשֻּׁלְחָן הוֹלֵךְ לַגַּן.',0],['לְאוֹפַנַּיִם יֵשׁ שְׁנֵי גַּלְגַּלִּים.',1],['הַגְּלִידָה חַמָּה מְאוֹד.',0],['הַמּוֹרָה מְלַמֶּדֶת בַּכִּתָּה.',1],['הַנְּמָלָה גְּדוֹלָה מֵהַפִּיל.',0],['בַּלַּיְלָה רוֹאִים כּוֹכָבִים.',1],['אֶת הַנַּעֲלַיִם שָׂמִים עַל הָאַף.',0],['אֶת הַכּוֹבַע שָׂמִים עַל הָרֹאשׁ.',1],['הָעֵץ שׁוֹתֶה מִיץ.',0],['לַמְּכוֹנִית יֵשׁ אַרְבָּעָה גַּלְגַּלִּים.',1],['הַלִּימוֹן מָתוֹק מְאוֹד.',0],['הַקּוֹף אוֹהֵב בָּנָנוֹת.',1],['הַשֶּׁלֶג שָׁחוֹר.',0],['בַּסִּפְרִיָּה יֵשׁ סְפָרִים.',1],['לַדָּג יֵשׁ נַעֲלַיִם.',0],['הַכַּדּוּר עָגֹל.',1],['הַכֶּלֶב מְדַבֵּר בַּטֶּלֶפוֹן.',0]];
+const BUILD=['הַיֶּלֶד אוֹכֵל תַּפּוּחַ','אִמָּא קוֹנָה לֶחֶם וְחָלָב','הַכֶּלֶב רָץ בַּגִּנָּה','אֲנִי אוֹהֵב לְשַׂחֵק בְּכַדּוּר','הַיַּלְדָּה קוֹרֵאת סֵפֶר חָדָשׁ','סַבָּא שׁוֹתֶה כּוֹס תֵּה','הֶחָתוּל יָשֵׁן עַל הַסַּפָּה','אַבָּא נוֹסֵעַ לָעֲבוֹדָה בְּאוֹטוֹ',
+'הַיֶּלֶד שׁוֹתֶה כּוֹס מַיִם','אִמָּא קוֹרֵאת לִי סִפּוּר','הַצִּפּוֹר בּוֹנָה קֵן עַל הָעֵץ','הַדָּג שׂוֹחֶה בַּיָּם הַגָּדוֹל','אֲנִי שָׂם כּוֹבַע עַל הָרֹאשׁ','סַבְתָּא אוֹפָה עוּגַת שׁוֹקוֹלָד','הַתִּינוֹק יָשֵׁן בַּמִּטָּה הַקְּטַנָּה','הַבָּנוֹת מְשַׂחֲקוֹת בֶּחָצֵר','אַבָּא מְבַשֵּׁל מָרָק חַם','הַכַּלְבָּה שׁוֹמֶרֶת עַל הַבַּיִת','הַנְּמָלָה סוֹחֶבֶת גַּרְגֵּר קָטָן','הַחֲבֵרִים שָׁרִים שִׁיר יָפֶה','הַשֶּׁמֶשׁ זוֹרַחַת בַּבֹּקֶר'];
+const FAM=[[['יֶלֶד','יַלְדָּה','יְלָדִים'],'דֶּלֶת'],[['סֵפֶר','סִפְרִיָּה','סְפָרִים'],'סוּס'],[['כּוֹתֵב','מִכְתָּב','כְּתִיבָה'],'כּוֹכָב'],[['גַּן','גִּנָּה','גַּנֶּנֶת'],'גָּמָל'],[['אוֹכֵל','אֹכֶל','אֲכִילָה'],'אוֹטוֹ'],[['שִׁיר','שָׁרָה','שִׁירִים'],'שֶׁמֶשׁ'],[['רָץ','רִיצָה','רָצִים'],'רַכֶּבֶת'],[['צִיּוּר','צַיָּר','מְצַיֵּר'],'צִפּוֹר'],
+[['לוֹמֵד','לִמּוּד','תַּלְמִיד'],'לִימוֹן'],[['רוֹקֵד','רִקּוּד','רַקְדָּן'],'רֶגֶל'],[['מְשַׂחֵק','מִשְׂחָק','שַׂחְקָן'],'שֻׁלְחָן'],[['עוֹבֵד','עֲבוֹדָה','עוֹבְדִים'],'עוּגָה'],[['מְצַלֵּם','מַצְלֵמָה','צַלָּם'],'צָב'],[['בּוֹנֶה','בִּנְיָן','בְּנִיָּה'],'בֵּיצָה'],[['גָּדוֹל','גְּדוֹלָה','גִּדּוּל'],'גֶּשֶׁם'],[['חָבֵר','חֲבֵרָה','חֲבֵרִים'],'חָלָב'],[['מְנַגֵּן','מַנְגִּינָה','נִגּוּן'],'נָחָשׁ'],[['צוֹבֵעַ','צֶבַע','צִבְעוֹנִי'],'צִפּוֹר'],[['נוֹסֵעַ','נְסִיעָה','נוֹסְעִים'],'נֵר'],[['שָׂמֵחַ','שִׂמְחָה','שְׂמֵחִים'],'שֶׁמֶשׁ'],[['יוֹשֵׁב','יְשִׁיבָה','מוֹשָׁב'],'יָרֵחַ'],[['שׁוֹמֵר','שְׁמִירָה','שׁוֹמְרִים'],'שָׁעוֹן']];
+const STORIES=[
+ {t:['לְדָנִי יֵשׁ כֶּלֶב קָטָן.','שֵׁם הַכֶּלֶב בּוּבִּי.','בּוּבִּי אוֹהֵב לָרוּץ בַּגִּנָּה.'],
+  q:[['מַה שֵּׁם הַכֶּלֶב?','בּוּבִּי','דָּנִי','גִּנָּה'],['אֵיפֹה בּוּבִּי רָץ?','בַּגִּנָּה','בַּבַּיִת','בַּיָּם']]},
+ {t:['נוֹעָה הָלְכָה לַיָּם.','הִיא בָּנְתָה אַרְמוֹן בַּחוֹל.','גַּל גָּדוֹל בָּא, וְהָאַרְמוֹן נָפַל.'],
+  q:[['לְאָן נוֹעָה הָלְכָה?','לַיָּם','לַגַּן','לַכִּתָּה'],['מַה קָּרָה לָאַרְמוֹן?','הוּא נָפַל','הוּא גָּדַל','הוּא רָץ']]},
+ {t:['הַיּוֹם יוֹם הֻלֶּדֶת לְסַבְתָּא.','אִמָּא אָפְתָה עוּגָה.','יוֹאָב צִיֵּר לְסַבְתָּא פֶּרַח אָדֹם.'],
+  q:[['לְמִי יֵשׁ יוֹם הֻלֶּדֶת?','לְסַבְתָּא','לְאִמָּא','לְיוֹאָב'],['מַה צִּיֵּר יוֹאָב?','פֶּרַח','עוּגָה','כֶּלֶב']]},
+ {t:['יָעֵל מָצְאָה גּוּר חֲתוּלִים.','הַגּוּר הָיָה רָעֵב.','יָעֵל נָתְנָה לוֹ חָלָב.','עַכְשָׁו הַגּוּר יָשֵׁן.'],
+  q:[['מַה מָּצְאָה יָעֵל?','גּוּר חֲתוּלִים','כַּדּוּר','פֶּרַח'],['מַה נָּתְנָה יָעֵל לַגּוּר?','חָלָב','לֶחֶם','מַיִם']]},
+ {t:['יָרַד גֶּשֶׁם חָזָק.','אוּרִי שָׁכַח מִטְרִיָּה בַּבַּיִת.','הַבְּגָדִים שֶׁלּוֹ נִרְטְבוּ.','אַבָּא נָתַן לוֹ מַגֶּבֶת.'],
+  q:[['מַה שָּׁכַח אוּרִי?','מִטְרִיָּה','סֵפֶר','כַּדּוּר'],['מָה אַבָּא נָתַן לְאוּרִי?','מַגֶּבֶת','עוּגָה','כּוֹבַע']]},
+ {t:['הַיּוֹם יֵשׁ טִיּוּל לַיַּעַר.','רוֹנִי רָאֲתָה צָב גָּדוֹל.','הַצָּב הִכְנִיס אֶת הָרֹאשׁ לַשִּׁרְיוֹן.','רוֹנִי חִכְּתָה בְּשֶׁקֶט, וְהַצָּב יָצָא.'],
+  q:[['אֵיפֹה הָיָה הַטִּיּוּל?','בַּיַּעַר','בַּיָּם','בָּעִיר'],['מֶה עָשְׂתָה רוֹנִי בַּסּוֹף?','חִכְּתָה בְּשֶׁקֶט','רָצָה מַהֵר','שָׁרָה שִׁיר']]},
+ {t:['תָּמָר שָׂמָה זֶרַע בָּאֲדָמָה.','הִיא נָתְנָה לוֹ מַיִם בַּבֹּקֶר.','אַחֲרֵי שָׁבוּעַ יָצָא עָלֶה יָרֹק.'],
+  q:[['מָתַי תָּמָר נָתְנָה מַיִם?','בַּבֹּקֶר','בָּעֶרֶב','בַּלַּיְלָה'],['מַה יָּצָא מֵהָאֲדָמָה?','עָלֶה יָרֹק','פֶּרַח אָדֹם','תַּפּוּחַ']]},
+ {t:['לְגִיל נָפְלָה שֵׁן.','הוּא שָׂם אוֹתָהּ מִתַּחַת לַכָּרִית.','בַּבֹּקֶר הוּא מָצָא מַטְבֵּעַ.','גִּיל שָׂמַח מְאוֹד.'],
+  q:[['אֵיפֹה גִּיל שָׂם אֶת הַשֵּׁן?','מִתַּחַת לַכָּרִית','בַּתִּיק','עַל הַשֻּׁלְחָן'],['מַה מָּצָא גִּיל?','מַטְבֵּעַ','כַּדּוּר','פֶּרַח']]},
+ {t:['בַּגִּנָּה שֶׁל סַבָּא יֵשׁ עֵץ לִימוֹן.','דָּנָה קָטְפָה שְׁנֵי לִימוֹנִים.','הִיא הֵכִינָה לִימוֹנָדָה מְתוּקָה.','סַבָּא שָׁתָה וְחִיֵּךְ.'],
+  q:[['מַה קָּטְפָה דָּנָה?','לִימוֹנִים','תַּפּוּחִים','פְּרָחִים'],['מִי שָׁתָה וְחִיֵּךְ?','סַבָּא','דָּנָה','אִמָּא']]},
+ {t:['הַקּוֹף רָאָה בָּנָנָה עַל הָעֵץ.','הוּא קָפַץ, אֲבָל הָעֵץ גָּבוֹהַּ.','הַפִּיל הֵרִים אוֹתוֹ עִם הַחֶדֶק.','הֵם אָכְלוּ אֶת הַבָּנָנָה בְּיַחַד.'],
+  q:[['מִי עָזַר לַקּוֹף?','הַפִּיל','הָאַרְיֵה','הַצָּב'],['אֵיפֹה הָיְתָה הַבָּנָנָה?','עַל הָעֵץ','בַּסַּל','עַל הַפִּיל']]},
+ {t:['בַּלַּיְלָה עִידוֹ שָׁמַע רַעַשׁ.','הוּא הִדְלִיק אוֹר.','זֶה הָיָה רַק הֶחָתוּל.','עִידוֹ חִבֵּק אוֹתוֹ, וְהֵם נִרְדְּמוּ.'],
+  q:[['מִי עָשָׂה רַעַשׁ?','הֶחָתוּל','אַבָּא','הָרוּחַ'],['מַה הִדְלִיק עִידוֹ?','אוֹר','נֵר','פָּנָס']]},
+ {t:['לִירוֹן בָּנָה מִגְדָּל מִקֻּבִּיּוֹת.','הַמִּגְדָּל נָפַל שָׁלוֹשׁ פְּעָמִים.','בַּפַּעַם הָרְבִיעִית הוּא עָמַד.','לִירוֹן קָרָא: הִצְלַחְתִּי!'],
+  q:[['מַה בָּנָה לִירוֹן?','מִגְדָּל','בַּיִת','מָטוֹס'],['כַּמָּה פְּעָמִים הַמִּגְדָּל נָפַל?','שָׁלוֹשׁ','אַחַת','עֶשֶׂר']]}];
+const STICKERS=[...'🚀🦖🦄🐬🏆🎈🌈🦁🚒🎸🐙🦊🪁🛴🐳🦉'];
+const BREAKS=['10 קפיצות במקום','ריצה עד הדלת וחזרה','5 נשימות גדולות, כמו לנפח בלון','מתיחה גבוהה עד התקרה','כוס מים ואז ממשיכים'];
+const CHEER=['יופי!','כל הכבוד!','מעולה!','קראת נכון!','אלוף!'];
+const UI={syl:'קוראים בקול.',pic:'קוראים ובוחרים תמונה.',tf:'קוראים את המשפט. זה נכון או לא נכון?',build:'נוגעים במילים לפי הסדר ובונים משפט.',fam:'שלוש מילים הן משפחה אחת. איזו מילה לא שייכת?',read:'קוראים את הסיפור בקול.',again:'קוראים שוב, הפעם כמו קריין בטלוויזיה.',
+ hSyl:'לאט לאט. קודם צליל האות, אחר כך התנועה.',hPic:'קוראים שוב לאט, ומנסים עוד תמונה.',hTf:'קוראים שוב לאט, מילה אחרי מילה.',hBuild:'כמעט. קוראים בקול ובודקים אם המשפט נשמע נכון.',hFam:'מחפשים את האותיות שחוזרות בשלוש מילים.',hRead:'קוראים יחד, משפט אחד בכל פעם.',hStory:'מחפשים את התשובה בתוך הסיפור.',
+ star:'קיבלת כוכב על התחנה.',fin:'סיימת סיבוב! קיבלת מדבקה חדשה.',brk:'הפסקת תנועה.'};
+const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'};
+const KEY='reading-stars-v1';
+let S={letters:[...LETTERS],vowels:Object.keys(VOWELS),stars:0,stickers:[],stats:{}};
+let G=null;
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(d){
+  let o=d&&d.letters?d:null;
+  if(!o){try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  if(o&&Array.isArray(o.letters)&&Array.isArray(o.vowels)){
+    S.letters=o.letters.filter(l=>LETTERS.includes(l));S.vowels=o.vowels.filter(v=>v in VOWELS);
+    S.stars=o.stars|0;S.stickers=Array.isArray(o.stickers)?o.stickers:[];
+    S.stats=o.stats&&typeof o.stats==='object'?o.stats:{};S.quiet=!!o.quiet;S.calm=!!o.calm;
+    if(!S.letters.length)S.letters=[...LETTERS];if(!S.vowels.length)S.vowels=['a'];
+  }
+}
+function stat(k){return S.stats[k]||(S.stats[k]={r:0,n:0,f:0})}
+function vowelGroups(w){const g=new Set(),c=[...w];c.forEach((ch,i)=>{
+  if(ch==='\u05B7'||ch==='\u05B8')g.add('a');else if(ch==='\u05B4')g.add('i');else if(ch==='\u05B5'||ch==='\u05B6')g.add('e');
+  else if(ch==='\u05B9')g.add('o');else if(ch==='\u05BB'||(ch==='\u05BC'&&c[i-1]==='ו'))g.add('u');else if(ch==='\u05B0')g.add('s');});return g}
+function lettersOf(w){return [...w.replace(/ו[\u05B9\u05BC]/g,'').replace(/\u05B4י(?![\u05B0-\u05BC])/g,'\u05B4')].filter(c=>c>='א'&&c<='ת').map(c=>FIN[c]||c)}
+function allowedWords(){return WORDS.filter(([w])=>lettersOf(w).every(l=>S.letters.includes(l))&&[...vowelGroups(w)].every(g=>S.vowels.includes(g)))}
+function shape(l){return l+('בכפ'.includes(l)?'\u05BC':'')+(l==='ש'?'\u05C1':'')}
+function syllables(){const out=[];for(const l of S.letters){const b=shape(l);for(const v of S.vowels){
+  if(v==='a')out.push(b+'\u05B8',b+'\u05B7');
+  if(v==='i')out.push(b+'\u05B4');
+  if(v==='e')out.push(b+'\u05B5',b+'\u05B6');
+  if(v==='o'&&l!=='ו')out.push(b+'ו\u05B9');
+  if(v==='u'){out.push(b+'\u05BB');if(l!=='ו')out.push(b+'ו\u05BC')}
+}}return out.length?out:['בָּ','מַ','לָ']}
+
+// Read aloud: recorded clips in voice.js, named by a hash of the text. No clip: the device's Hebrew voice.
+const clip=t=>{let x=0x811c9dc5;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),0x01000193)>>>0;return x.toString(16).padStart(8,'0')};
+const ready=Promise.resolve(),url=n=>'/voice/reading2/'+n+'.mp3';
+const player=new Audio();let turn=0,endClip=null;
+function hush(){turn++;player.pause();try{speechSynthesis.cancel()}catch(e){}if(endClip)endClip();document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))}
+function device(t,done){try{if(!speechSynthesis.getVoices().some(v=>v.lang.startsWith('he')))return done();
+  const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.85;u.onend=u.onerror=done;speechSynthesis.speak(u)}catch(e){done()}}
+function one(t,src){return new Promise(res=>{let over=false,fell=false;
+  const done=()=>{if(over)return;over=true;clearTimeout(w);endClip=null;res()},fall=()=>{if(over||fell)return;fell=true;device(t,done)};
+  const w=setTimeout(done,12000);endClip=done;
+  player.onended=done;player.onerror=fall;ready.then(()=>{if(over)return;const u=url(src||clip(t));if(!u)return fall();player.src=u;player.play().catch(fall)})})}
+// list: [text, element to mark, clip file]
+async function say(list){hush();const my=turn;
+  for(const [t,el,src] of list){if(my!==turn)return;if(el)el.classList.add('now');await one(t,src);if(el)el.classList.remove('now')}}
+const SND={א:'',ע:'',ב:'b',ג:'g',ד:'d',ה:'h',ו:'v',ז:'z',ח:'x',ט:'t',ת:'t',י:'y',כ:'k',ק:'k',ל:'l',מ:'m',נ:'n',ס:'s',פ:'p',צ:'c',ר:'r',ש:'w'};
+const sylClip=s=>'s-'+SND[s[0]]+(/[\u05B7\u05B8]/.test(s)?'a':/\u05B4/.test(s)?'i':/[\u05B5\u05B6]/.test(s)?'e':/\u05B9/.test(s)?'o':'u');
+const spk=k=>`<button class="spk" data-say="${k}" aria-label="להקשיב להוראה">🔊</button>`;
+const ask=k=>`<p class="ask">${UI[k]} ${spk(k)}</p>`;
+const HEAR='<button class="hear" id="hear">🔊 להקשיב</button>';
+const auto=()=>!S.quiet;
+function hear(f){$('hear').onclick=()=>{G.heard=true;say(f())}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say([[UI[b.dataset.say]||b.dataset.say,b]])});
+
+function renderHome(){
+  $('starCount').textContent=S.stars;
+  $('games').innerHTML=STATIONS.map((s,i)=>{const r=(S.stats[s.k]||{}).r|0;
+    return `<div class="grow"><button class="game" data-game="${s.k}"><div class="num">${i+1}</div><div class="ic">${s.ic}</div><div class="tx"><strong>${s.n}</strong><span>${s.d}</span></div><span class="rd">${r>=3?'👑':'⭐'.repeat(r)}${r?'<br>':''}${r===1?'סיבוב אחד':r?r+' סיבובים':''}</span></button><button class="spk" data-say="${s.n}. ${s.d}" aria-label="להקשיב: ${s.n}">🔊</button></div>`}).join('');
+  $('stickers').innerHTML=S.stickers.length?S.stickers.join(' '):'<small>מסיימים סיבוב ומקבלים מדבקה.</small>';
+  $('report').innerHTML=STATIONS.map((s,i)=>{const t=S.stats[s.k];
+    if(!t||!t.n)return `<li><span>${i+1}. ${s.n}</span><span>עוד לא שיחקנו</span></li>`;
+    const p=Math.round(100*t.f/t.n);
+    return `<li><span>${i+1}. ${s.n}</span><b class="${p>=80?'good':p<60?'low':''}">${p}% בניסיון ראשון (${t.f} מתוך ${t.n})${t.h?`<br>הקשיב לפני התשובה: ${t.h}`:''}</b></li>`}).join('');
+  $('autoSay').setAttribute('aria-pressed',auto());$('fireworks').setAttribute('aria-pressed',!S.calm);
+  $('vowelChips').innerHTML=Object.entries(VOWELS).map(([k,t])=>`<button class="chip" data-v="${k}" aria-pressed="${S.vowels.includes(k)}">${t}</button>`).join('');
+  $('letterChips').innerHTML=LETTERS.map(l=>`<button class="chip let" data-l="${l}" aria-pressed="${S.letters.includes(l)}">${l}</button>`).join('');
+}
+function toggle(arr,x){const i=arr.indexOf(x);if(i<0)arr.push(x);else if(arr.length>1)arr.splice(i,1)}
+$('vowelChips').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;toggle(S.vowels,b.dataset.v);save();renderHome()};
+$('letterChips').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;toggle(S.letters,b.dataset.l);save();renderHome()};
+$('allLetters').onclick=()=>{S.letters=[...LETTERS];save();renderHome()};
+$('games').onclick=e=>{const b=e.target.closest('[data-game]');if(b)start(b.dataset.game)};
+$('autoSay').onclick=()=>{S.quiet=!S.quiet;if(S.quiet)hush();save();renderHome()};
+$('fireworks').onclick=()=>{S.calm=!S.calm;save();renderHome()};
+$('back').onclick=goHome;
+
+function goHome(){hush();G=null;document.body.classList.remove('playing');renderHome();scrollTo(0,0)}
+function start(kind){
+  const st=STATIONS.find(s=>s.k===kind);
+  G={kind,step:0,last:'',len:st.len,miss:false,story:null};
+  if(kind==='story')G.story=fresh(STORIES);
+  document.body.classList.add('playing');scrollTo(0,0);next();
+}
+function dots(){$('dots').innerHTML=Array.from({length:G.len},(_,i)=>`<i class="${i<G.step?'done':''}"></i>`).join('')}
+function miss(k){G.miss=true;$('note').textContent=UI[k];if(auto())say([[UI[k],$('note')]])}
+// fireworks, and a star that flies to its place in the row. Off: the parents' switch, or a device set to less motion.
+const still=()=>S.calm||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FIRE=['#ffc533','#e8735a','#2f9e6b','#1f7a8c','#8b5fd0','#ff8fb8'];
+function bit(cls,x,y,frames,o){const e=document.createElement('i');e.className=cls;e.style.left=x+'px';e.style.top=y+'px';if(cls==='fly')e.textContent='★';$('fx').append(e);
+  const a=e.animate(frames,o);a.onfinish=a.oncancel=()=>e.remove();return e}
+function burst(x,y,n,wait){for(let i=0;i<n;i++){const a=2*Math.PI*i/n,d=60+Math.random()*80,X=Math.cos(a)*d,Y=Math.sin(a)*d;
+  bit('bit',x,y,[{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{opacity:1,offset:.1},{transform:`translate(${X}px,${Y}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${X*1.1}px,${Y*1.1+50}px) scale(.2)`,opacity:0}],{duration:1000,delay:wait,easing:'cubic-bezier(.1,.7,.4,1)',fill:'backwards'}).style.background=FIRE[i%FIRE.length]}}
+function fireworks(big){if(still())return;const w=innerWidth,c=Math.min(w/2,240),h=innerHeight;
+  burst(w/2-c*.55,h*.3,16,0);burst(w/2+c*.55,h*.24,16,180);if(big){burst(w/2,h*.45,24,380);burst(w/2-c*.4,h*.55,16,620);burst(w/2+c*.4,h*.5,16,800)}}
+function flyStar(){if(still())return;const to=$('dots').children[G.step-1].getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=s.left+s.width/2,y=Math.min(s.top+s.height/2,innerHeight*.6),m='translate(-50%,-50%) ';
+  bit('fly',x,y,[{transform:m+'scale(0)'},{transform:m+'scale(1.7) rotate(20deg)',offset:.35},{transform:m+'scale(1.5)',offset:.5},{transform:`translate(${to.left+to.width/2-x}px,${to.top+to.height/2-y}px) translate(-50%,-50%) scale(.45) rotate(360deg)`}],{duration:1000,easing:'ease-in-out'})}
+// after a right answer: read `more` (or a cheer), then the next task
+function win(more){const t=stat(G.kind),g=G,c=pick(CHEER);t.n++;if(!g.miss)t.f++;if(g.heard)t.h=(t.h|0)+1;S.stars++;g.step++;save();
+  if($('note'))$('note').textContent=c+' קיבלת כוכב ★';$('starCount').textContent=S.stars;dots();fireworks();flyStar();
+  const wait=new Promise(r=>setTimeout(r,still()?750:1150));if(!auto())hush();
+  Promise.all([wait,auto()?say(more||[[c]]):0]).then(()=>{if(G===g)next()})}
+function next(){
+  if(!G)return;hush();G.miss=G.heard=false;dots();
+  if(G.step>=G.len)return finish();
+  ({syl:taskSyl,word:()=>taskWord(allowedWords()),plain:()=>taskWord(PLAIN),tf:taskTF,build:taskBuild,fam:taskFam,story:taskStory})[G.kind]();
+}
+// every item comes once before any comes back
+const SEEN={};
+function fresh(list){const seen=SEEN[G.kind]||(SEEN[G.kind]=new Set());let left=list.filter(x=>!seen.has(x));
+  if(!left.length){list.forEach(x=>seen.delete(x));left=list.filter(x=>x!==G.last);if(!left.length)left=list}
+  const x=pick(left);seen.add(x);G.last=x;return x}
+function choices(sel,isRight,hint){let done=false;
+  $('stage').querySelectorAll(sel).forEach(b=>b.onclick=()=>{if(done)return;
+    if(isRight(b)){done=true;b.classList.add('right');win()}
+    else{b.classList.add('wrong');b.disabled=true;miss(hint)}})}
+
+function taskSyl(){
+  const s=fresh(syllables());
+  $('stage').innerHTML=`${ask('syl')}<p class="big" id="target">${s}</p>${HEAR}<p class="note" id="note"></p>
+  <div class="row"><button class="btn ok" id="ok">קרא נכון ★</button><button class="btn again" id="again">ננסה שוב</button></div>`;
+  $('ok').onclick=()=>{$('ok').disabled=true;win()};
+  $('again').onclick=()=>miss('hSyl');
+  hear(()=>[[s,$('target'),sylClip(s)]]);
+}
+// pictures that a child can mix up never appear together
+const ALIKE=[['🐄','🐂'],['🌊','💧'],['🌧️','💧'],['🏙️','🏠']];
+const alike=(a,b)=>ALIKE.some(p=>p.includes(a)&&p.includes(b));
+function taskWord(list){
+  if(list.length<3){$('stage').innerHTML=`<p class="ask">אין מספיק מילים מהאותיות והתנועות שסומנו.</p><p class="note">אפשר לסמן עוד בחלק "להורים".</p><button class="btn go" id="h">חזרה</button>`;$('h').onclick=goHome;return}
+  const [w,em]=fresh(list);
+  const opts=shuffle([em,...shuffle(WORDS.map(x=>x[1]).filter(x=>x!==em&&!alike(x,em))).slice(0,2)]);
+  $('stage').innerHTML=`${ask('pic')}<p class="big word" id="target">${w}</p>${HEAR}
+  <div class="row">${opts.map(o=>`<button class="pic" data-o="${o}">${o}</button>`).join('')}</div><p class="note" id="note"></p>`;
+  choices('.pic',b=>b.dataset.o===em,'hPic');
+  hear(()=>[[WORDS.find(x=>x[1]===em)[0],$('target')]]);
+}
+function taskTF(){
+  const [s,ok]=fresh(TF);
+  $('stage').innerHTML=`${ask('tf')}<p class="sent" id="target">${s}</p>${HEAR}
+  <div class="row"><button class="opt" data-v="1">נכון ✔</button><button class="opt" data-v="0">לא נכון ✘</button></div><p class="note" id="note"></p>`;
+  choices('.opt',b=>+b.dataset.v===ok,'hTf');
+  hear(()=>[[s,$('target')]]);
+}
+function taskBuild(){
+  const full=fresh(BUILD)+'.',words=full.split(' '),plain=i=>words[i].replace('.','');
+  let pool=shuffle(words.map((w,i)=>i));while(pool.every((v,i)=>v===i))pool=shuffle(pool);
+  let ans=[];
+  $('stage').innerHTML=`${ask('build')}<div class="slot" id="slot"></div><div class="row" id="pool"></div>${HEAR}<p class="note" id="note"></p>`;
+  const tile=i=>`<button class="tile" data-i="${i}">${words[i]}</button>`;
+  const draw=()=>{$('slot').innerHTML=ans.map(tile).join('');$('pool').innerHTML=pool.map(tile).join('')};
+  draw();
+  hear(()=>[...document.querySelectorAll('#slot .tile,#pool .tile')].map(b=>[plain(b.dataset.i),b]));
+  $('pool').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i;pool=pool.filter(x=>x!==i);ans.push(i);draw();if(pool.length&&auto())say([[plain(i)]]);
+    if(!pool.length){if(ans.every((v,j)=>v===j)){$('pool').onclick=$('slot').onclick=null;$('hear').disabled=true;win([[full,$('slot')]])}
+      else{miss('hBuild');$('slot').classList.add('bad');
+        setTimeout(()=>{if(!G||!$('slot'))return;$('slot').classList.remove('bad');pool=shuffle(ans);ans=[];draw()},900)}}};
+  $('slot').onclick=e=>{const b=e.target.closest('.tile');if(!b||!pool.length)return;const i=+b.dataset.i;ans=ans.filter(x=>x!==i);pool.push(i);draw()};
+}
+function taskFam(){
+  const [fam,odd]=fresh(FAM);
+  $('stage').innerHTML=`${ask('fam')}
+  <div class="row">${shuffle([...fam,odd]).map(w=>`<button class="opt" data-w="${w}">${w}</button>`).join('')}</div>${HEAR}<p class="note" id="note"></p>`;
+  choices('.opt',b=>b.dataset.w===odd,'hFam');
+  hear(()=>[...document.querySelectorAll('.opt')].map(b=>[b.dataset.w,b]));
+}
+function taskStory(){
+  const st=G.story,txt=c=>`<div class="story ${c}">${st.t.map(l=>`<p>${l}</p>`).join('')}</div>`;
+  const lines=()=>[...document.querySelectorAll('.story p')].map(p=>[p.textContent,p]);
+  if(G.step===0||G.step===3){
+    $('stage').innerHTML=`${ask(G.step?'again':'read')}${txt('')}${HEAR}<p class="note" id="note"></p>
+    <div class="row"><button class="btn ok" id="ok">${G.step?'קראתי שוב ★':'קראתי ★'}</button><button class="btn again" id="again">קשה לי</button></div>`;
+    $('ok').onclick=()=>{$('ok').disabled=true;win()};
+    $('again').onclick=()=>miss('hRead');
+    hear(lines);
+  }else{
+    const [q,right,...rest]=st.q[G.step-1];
+    $('stage').innerHTML=`${txt('small')}<button class="mini" id="hearStory">🔊 להקשיב לסיפור</button><p class="sent" id="target" style="font-size:1.7rem">${q}</p>
+    <div class="row">${shuffle([right,...rest]).map(o=>`<button class="opt" data-w="${o}">${o}</button>`).join('')}</div>${HEAR.replace('להקשיב','להקשיב לשאלה')}<p class="note" id="note"></p>`;
+    choices('.opt',b=>b.dataset.w===right,'hStory');
+    $('hearStory').onclick=()=>{G.heard=true;say(lines())};
+    hear(()=>[[q,$('target')],...[...document.querySelectorAll('.opt')].map(b=>[b.dataset.w,b])]);
+  }
+}
+function finish(){
+  stat(G.kind).r++;
+  const left=STICKERS.filter(s=>!S.stickers.includes(s));
+  const st=pick(left.length?left:STICKERS);S.stickers.push(st);save();const br=pick(BREAKS);
+  $('stage').innerHTML=`<p class="prize">${st}</p><h2>סיימת סיבוב!</h2><p class="got">⭐ ${UI.star}</p><p class="ask">קיבלת מדבקה חדשה.</p>
+  <p class="break">הפסקת תנועה: ${br}</p>${HEAR}
+  <div class="row"><button class="btn go" id="more">עוד סיבוב</button><button class="btn ok" id="done">סיימנו להיום</button></div>`;
+  const k=G.kind;const talk=()=>[[UI.fin],[UI.star,document.querySelector('.got')],[UI.brk],[br,document.querySelector('.break')]];$('hear').onclick=()=>say(talk());if(auto())say(talk());
+  fireworks(true);$('more').onclick=()=>start(k);$('done').onclick=goHome;
+}
+function boot(d){load(d);renderHome()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

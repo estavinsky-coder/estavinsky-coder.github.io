@@ -1,4 +1,5 @@
 [
+  {"id": "reading-grade2", "title": "קריאה: מילים, משפטים וסיפורים", "grade": 2, "subject": "עברית", "type": "משחקי תרגול", "url": "/reading-grade2/", "pdf": null},
   {"id": "nature-resources-5", "title": "האדם ומשאבי הטבע", "grade": 5, "subject": "מדעים", "type": "דף לימוד", "url": "/nature-resources-5/", "pdf": null},
   {"id": "english-fun-grade5", "title": "משפחה, בית ספר, חיות וצבעים", "grade": 5, "subject": "אנגלית", "type": "משחקי תרגול", "url": "/english-fun-grade5/", "pdf": null},
   {"id": "math-7-review", "title": "מספרים מכוונים, מערכת צירים וזוויות", "grade": 7, "subject": "מתמטיקה", "type": "דף לימוד", "url": "/math-7-review/", "pdf": null},
