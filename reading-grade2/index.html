@@ -81,7 +81,7 @@ body.playing .site{display:none}
     <li>התחנות מסודרות מהקל לקשה. לא יודעים מה הרמה? מתחילים בתחנה 1 ומתקדמים עד שנהיה קשה.</li>
     <li>סיבוב אחד נמשך בערך שתי דקות. עדיף שני סיבובים קצרים ביום מאשר אחד ארוך.</li>
     <li>הילד יכול לעבוד לבד: הדף מסביר כל תחנה בקול, בודק את התשובות ומסמן איפה להמשיך. בסיפור הוא קורא לבד, והשאלות בודקות שהבין.</li>
-    <li>הדף לא מקריא את מה שהילד צריך לקרוא. הוא מקריא רק הוראות, רמזים וכפתורים. בתחנה 1 הצליל הוא השאלה עצמה.</li>
+    <li>הדף לא מקריא את מה שהילד צריך לקרוא. רק אחרי תשובה נכונה הוא מקריא את המילה, המשפט או התשובה, כדי שהילד יוודא שקרא נכון. בתחנה 1 הצליל הוא השאלה עצמה.</li>
     <li>טעות לא מורידה כוכבים. אחרי כל סיבוב יש הפסקת תנועה, וכדאי לעשות אותה באמת.</li>
   </ul>
   <h2>קול וזיקוקים</h2>
@@ -408,10 +408,10 @@ function fireworks(big){if(still())return;const w=innerWidth,c=Math.min(w/2,240)
 function flyStar(){if(still())return;const to=$('dots').children[G.step-1].getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=s.left+s.width/2,y=Math.min(s.top+s.height/2,innerHeight*.6),m='translate(-50%,-50%) ';
   bit('fly',x,y,[{transform:m+'scale(0)'},{transform:m+'scale(1.7) rotate(20deg)',offset:.35},{transform:m+'scale(1.5)',offset:.5},{transform:`translate(${to.left+to.width/2-x}px,${to.top+to.height/2-y}px) translate(-50%,-50%) scale(.45) rotate(360deg)`}],{duration:1000,easing:'ease-in-out'})}
 // after a right answer: read `more` (or a cheer), then the next task
-function win(more){const t=stat(G.kind),g=G,c=pick(CHEER.filter(x=>x!=='קראת נכון!'||['word','plain','tf'].includes(g.kind)));g.won=true;t.n++;if(!g.miss)t.f++;S.stars++;g.step++;save();
+function win(more,told){const t=stat(G.kind),g=G,c=pick(CHEER.filter(x=>x!=='קראת נכון!'||['word','plain','tf'].includes(g.kind)));g.won=true;t.n++;if(!g.miss)t.f++;S.stars++;g.step++;save();
   if($('note'))$('note').textContent=c+' קיבלת כוכב ★';$('starCount').textContent=S.stars;dots();fireworks();flyStar();
   const wait=new Promise(r=>setTimeout(r,still()?750:1150));if(!auto())hush();
-  Promise.all([wait,auto()?say(more||[[c]]):0]).then(()=>{if(G===g)next()})}
+  Promise.all([wait,auto()?say(more||[[c],...(told||[])]):0]).then(()=>{if(G===g)next()})}
 function next(){
   if(!G)return;hush();G.miss=G.won=false;dots();
   if(G.step>=G.len)return finish();
@@ -427,9 +427,10 @@ const SEEN={};
 function fresh(list){const seen=SEEN[G.kind]||(SEEN[G.kind]=new Set());let left=list.filter(x=>!seen.has(x));
   if(!left.length){list.forEach(x=>seen.delete(x));left=list.filter(x=>x!==G.last);if(!left.length)left=list}
   const x=pick(left);seen.add(x);G.last=x;return x}
-function choices(sel,isRight,hint,more){let done=false;
+// told: what to read aloud after the right answer, and never before it
+function choices(sel,isRight,hint,more,told){let done=false;
   $('stage').querySelectorAll(sel).forEach(b=>b.onclick=()=>{if(done)return;
-    if(isRight(b)){done=true;b.classList.add('right');win()}
+    if(isRight(b)){done=true;b.classList.add('right');win(null,told&&told(b))}
     else{b.classList.add('wrong');b.disabled=true;miss(hint,more)}})}
 
 // Three ways to write a sound, and only one fits. No two options sound the same. "o" and "u" of one letter never meet: too close to tell apart by ear.
@@ -456,14 +457,14 @@ function taskWord(list){
   const opts=shuffle([em,...shuffle(WORDS.map(x=>x[1]).filter(x=>x!==em&&!alike(x,em))).slice(0,2)]);
   $('stage').innerHTML=`${ask('pic')}<p class="big word" id="target">${words(w)}</p><div class="tools">${MICBTN()}</div>
   <div class="row">${opts.map(o=>`<button class="pic" data-o="${o}">${o}</button>`).join('')}</div><p class="note" id="note"></p>`;
-  choices('.pic',b=>b.dataset.o===em,'hPic');
-  const full=WORDS.find(x=>x[1]===em)[0];mic($('target'),false,full);
+  const full=WORDS.find(x=>x[1]===em)[0];choices('.pic',b=>b.dataset.o===em,'hPic',null,()=>[[full,$('target')]]);
+  mic($('target'),false,full);
 }
 function taskTF(){
   const [s,ok]=fresh(TF);
   $('stage').innerHTML=`${ask('tf')}<p class="sent" id="target">${words(s)}</p><div class="tools">${MICBTN()}</div>
   <div class="row"><button class="opt" data-v="1">נכון ✔</button><button class="opt" data-v="0">לא נכון ✘</button></div><p class="note" id="note"></p>`;
-  choices('.opt',b=>+b.dataset.v===ok,'hTf');
+  choices('.opt',b=>+b.dataset.v===ok,'hTf',null,()=>[[s,$('target')]]);
   mic($('target'));
 }
 function taskBuild(){
@@ -484,7 +485,7 @@ function taskFam(){
   const [fam,odd]=fresh(FAM);
   $('stage').innerHTML=`${ask('fam')}
   <div class="row">${shuffle([...fam,odd]).map(w=>`<button class="opt" data-w="${w}">${w}</button>`).join('')}</div><p class="note" id="note"></p>`;
-  choices('.opt',b=>b.dataset.w===odd,'hFam');
+  choices('.opt',b=>b.dataset.w===odd,'hFam',null,b=>[[odd,b]]);
 }
 function taskStory(){
   const st=G.story,txt=c=>`<div class="story ${c}">${st.t.map(l=>`<p>${words(l)}</p>`).join('')}</div>`;
@@ -498,7 +499,7 @@ function taskStory(){
     const [q,right,...rest]=st.q[G.step-1];
     $('stage').innerHTML=`${txt('small')}<p class="sent" id="target" style="font-size:1.7rem">${q}</p>
     <div class="row">${shuffle([right,...rest]).map(o=>`<button class="opt" data-w="${o}">${o}</button>`).join('')}</div><p class="note" id="note"></p>`;
-    choices('.opt',b=>b.dataset.w===right,'hStory');
+    choices('.opt',b=>b.dataset.w===right,'hStory',null,b=>[[right,b]]);
   }
 }
 function finish(){
