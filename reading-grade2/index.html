@@ -85,9 +85,14 @@ body.playing .site{display:none}
     <li>טעות לא מורידה כוכבים. אחרי כל סיבוב יש הפסקת תנועה, וכדאי לעשות אותה באמת.</li>
   </ul>
   <h2>קול וזיקוקים</h2>
-  <button class="chip" id="autoSay" aria-pressed="true">להשמיע לבד עידוד ורמזים</button>
-  <button class="chip" id="fireworks" aria-pressed="true">זיקוקים אחרי תשובה נכונה</button>
+  <div class="chips"><button class="chip" id="autoSay" aria-pressed="true">להשמיע לבד עידוד ורמזים</button>
+  <button class="chip" id="fireworks" aria-pressed="true">זיקוקים אחרי תשובה נכונה</button></div>
   <p>הקול נוצר במחשב (<a href="https://github.com/maxmelichov/BlueTTS">BlueTTS</a>, מאגר <a href="https://www.openslr.org/141/">LibriTTS-R</a>, רישיון <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  <div id="micBox" hidden><h2>הדף מקשיב לקריאה</h2>
+  <button class="chip" id="micSet" aria-pressed="false">להוסיף כפתור מיקרופון 🎤</button>
+  <p>הילד קורא מילה, משפט או סיפור, והדף בודק מה נשמע. עובד בתחנות 2, 3, 6 ו-7. הזיהוי טועה לפעמים, ולכן הוא אף פעם לא מוריד כוכבים.</p>
+  <p><b>פרטיות:</b> כשלוחצים על המיקרופון, הקול עשוי להישלח ל-Google או ל-Apple, לפי הדפדפן, כדי לזהות את המילים. האתר עצמו לא שומר ולא מקבל את הקול. לכן הכפתור כבוי עד שמבוגר מפעיל אותו.</p>
+  <p id="micNo" hidden>הדפדפן הזה לא יודע לזהות דיבור. אפשר לנסות ב-Chrome או ב-Safari.</p></div>
   <h2>תנועות ואותיות לתחנות 1 ו-2</h2>
   <div class="chips" id="vowelChips"></div>
   <h2>אותיות</h2>
@@ -139,6 +144,11 @@ body.playing #home,body.playing #shelf,body.playing #parent{display:none}
 .spk{flex:none;width:44px;height:44px;border-radius:50%;background:#eef5f6;border:2px solid var(--line);font-size:1.15rem;line-height:1;padding:0;vertical-align:middle}
 .grow .spk{background:var(--card)}
 .hear{background:#eef5f6;border:2px solid var(--sea);color:var(--sea);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:800}
+.mic{background:var(--sea);color:#fff;border-radius:999px;padding:8px 18px;min-height:44px;font-weight:800;border:2px solid var(--sea)}
+.mic.on{background:#fff;color:#b3261e;border-color:#b3261e}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.w.said{color:#1f7a4d}
+.w.miss{background:#fff0b8;border-radius:8px}
 .now{background:#ffe9a8!important;border-radius:12px;box-shadow:0 0 0 4px #ffe9a8}
 .break{background:#fff5d6;border-radius:14px;padding:12px 14px;margin:0;font-weight:600}
 </style>
@@ -203,7 +213,7 @@ const BREAKS=['10 קפיצות במקום','ריצה עד הדלת וחזרה','
 const CHEER=['יופי!','כל הכבוד!','מעולה!','קראת נכון!','אלוף!'];
 const UI={syl:'קוראים בקול.',pic:'קוראים ובוחרים תמונה.',tf:'קוראים את המשפט. זה נכון או לא נכון?',build:'נוגעים במילים לפי הסדר ובונים משפט.',fam:'שלוש מילים הן משפחה אחת. איזו מילה לא שייכת?',read:'קוראים את הסיפור בקול.',again:'קוראים שוב, הפעם כמו קריין בטלוויזיה.',
  hSyl:'לאט לאט. קודם צליל האות, אחר כך התנועה.',hPic:'קוראים שוב לאט, ומנסים עוד תמונה.',hTf:'קוראים שוב לאט, מילה אחרי מילה.',hBuild:'כמעט. קוראים בקול ובודקים אם המשפט נשמע נכון.',hFam:'מחפשים את האותיות שחוזרות בשלוש מילים.',hRead:'קוראים יחד, משפט אחד בכל פעם.',hStory:'מחפשים את התשובה בתוך הסיפור.',
- star:'קיבלת כוכב על התחנה.',fin:'סיימת סיבוב! קיבלת מדבקה חדשה.',brk:'הפסקת תנועה.'};
+ star:'קיבלת כוכב על התחנה.',mTry:'לא שמעתי טוב. אפשר לנסות שוב, או להמשיך.',mMiss:'כמעט! כדאי לקרוא שוב את המילים הצהובות.',mNo:'המיקרופון לא זמין. אפשר להמשיך בלי מיקרופון.',fin:'סיימת סיבוב! קיבלת מדבקה חדשה.',brk:'הפסקת תנועה.'};
 const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'};
 const KEY='reading-stars-v1';
 let S={letters:[...LETTERS],vowels:Object.keys(VOWELS),stars:0,stickers:[],stats:{}};
@@ -219,7 +229,7 @@ function load(d){
   if(o&&Array.isArray(o.letters)&&Array.isArray(o.vowels)){
     S.letters=o.letters.filter(l=>LETTERS.includes(l));S.vowels=o.vowels.filter(v=>v in VOWELS);
     S.stars=o.stars|0;S.stickers=Array.isArray(o.stickers)?o.stickers:[];
-    S.stats=o.stats&&typeof o.stats==='object'?o.stats:{};S.quiet=!!o.quiet;S.calm=!!o.calm;
+    S.stats=o.stats&&typeof o.stats==='object'?o.stats:{};S.quiet=!!o.quiet;S.calm=!!o.calm;S.mic=!!o.mic;
     if(!S.letters.length)S.letters=[...LETTERS];if(!S.vowels.length)S.vowels=['a'];
   }
 }
@@ -242,7 +252,7 @@ function syllables(){const out=[];for(const l of S.letters){const b=shape(l);for
 const clip=t=>{let x=0x811c9dc5;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),0x01000193)>>>0;return x.toString(16).padStart(8,'0')};
 const ready=Promise.resolve(),url=n=>'/voice/reading2/'+n+'.mp3';
 const player=new Audio();let turn=0,endClip=null;
-function hush(){turn++;player.pause();try{speechSynthesis.cancel()}catch(e){}if(endClip)endClip();document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))}
+function hush(){stopMic();turn++;player.pause();try{speechSynthesis.cancel()}catch(e){}if(endClip)endClip();document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))}
 function device(t,done){try{if(!speechSynthesis.getVoices().some(v=>v.lang.startsWith('he')))return done();
   const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.85;u.onend=u.onerror=done;speechSynthesis.speak(u)}catch(e){done()}}
 function one(t,src){return new Promise(res=>{let over=false,fell=false;
@@ -256,6 +266,43 @@ const SND={א:'',ע:'',ב:'b',ג:'g',ד:'d',ה:'h',ו:'v',ז:'z',ח:'x',ט:'t',�
 const sylClip=s=>'s-'+SND[s[0]]+(/[\u05B7\u05B8]/.test(s)?'a':/\u05B4/.test(s)?'i':/[\u05B5\u05B6]/.test(s)?'e':/\u05B9/.test(s)?'o':'u');
 const spk=k=>`<button class="spk" data-say="${k}" aria-label="להקשיב להוראה">🔊</button>`;
 const ask=k=>`<p class="ask">${UI[k]} ${spk(k)}</p>`;
+const MIC=true;
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micOn=()=>MIC&&!!Rec&&S.mic;
+// Listening compares spellings, so every word gets its full and short spelling, and letters that sound the same become one.
+const same=w=>w.replace(/[^א-ת]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/ט/g,'ת').replace(/ק/g,'כ').replace(/ע/g,'א').replace(/וו/g,'ו').replace(/יי/g,'י');
+const NUM={1:'אחת',2:'שני',3:'שלוש',4:'ארבעה',7:'שבעה',10:'עשר'};
+function spellings(w){const bare=w.replace(/[\u0591-\u05C7]/g,'');
+  const full=w.replace(/([א-ת])([\u05B0-\u05C7]*)(?=([א-ת]?))/g,(m,c,v,n)=>c+(c!=='ו'&&/[\u05B9\u05BB]/.test(v)?'ו':/\u05B4/.test(v)&&n!=='י'?'י':''));
+  const noYod=w.replace(/([א-ת])([\u05B0-\u05C7]*)/g,(m,c,v)=>c+(c!=='ו'&&/[\u05B9\u05BB]/.test(v)?'ו':''));
+  return [...new Set([bare,full,noYod].map(same))]}
+function near(a,b){if(a===b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false; // one letter of difference is fine in a long word
+  let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)}
+const heardWords=s=>s.replace(/\d+/g,n=>NUM[n]||n).split(/[\s,.!?:"-]+/).map(same).filter(Boolean);
+const matches=(w,list)=>spellings(w).some(a=>list.some(b=>near(a,b)));
+const words=s=>s.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+let rec=null;
+function stopMic(){if(!rec)return;const x=rec;rec=null;x.onresult=x.onend=x.onerror=null;clearTimeout(x.limit);try{x.abort()}catch(e){}const b=$('mic');if(b){b.classList.remove('on');b.textContent=MICTEXT}}
+const MICTEXT='🎤 לקרוא לדף',MICBTN=()=>micOn()?`<button class="mic" id="mic">${MICTEXT}</button>`:'';
+// box: the element whose words the child reads. extra: vowelled spelling, for words shown without vowels
+function mic(box,long,extra){const b=$('mic');if(!b)return;const g=G,W=[...box.querySelectorAll('.w')];
+  const tell=k=>{$('note').textContent=UI[k];if(auto())say([[UI[k],$('note')]])};
+  b.onclick=()=>{if(rec){try{rec.stop()}catch(e){stopMic()}return}
+    hush();const x=rec=new Rec(),step=g.step;let all=[],err='';x.lang='he-IL';x.interimResults=true;x.maxAlternatives=5;x.continuous=!!long;
+    if(W.every(e=>e.classList.contains('said')))W.forEach(e=>e.classList.remove('said'));W.forEach(e=>e.classList.remove('miss'));b.classList.add('on');b.textContent='⏹ סיימתי';$('note').textContent='אני מקשיב... קוראים בקול.';
+    const live=()=>G===g&&g.step===step;
+    const left=()=>W.filter(e=>!e.classList.contains('said'));
+    const end=()=>{if(rec!==x)return;stopMic();if(!live())return;const t=stat(g.kind),n=left().length;
+      if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='network'||err==='language-not-supported')return tell('mNo');
+      if(!all.length)return tell('mTry');
+      t.w=(t.w|0)+1;const ok=n<=Math.floor(W.length/4);if(ok)t.v=(t.v|0)+1;save();
+      if(ok){W.forEach(e=>e.classList.add('said'));fireworks();$('note').textContent='שמעתי. קראת נכון! 👂';if(auto())say([['קראת נכון!']])}
+      else if(W.length===1||n===W.length)tell('mTry');
+      else{left().forEach(e=>e.classList.add('miss'));tell('mMiss')}};
+    x.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)for(const a of e.results[i])all.push(...heardWords(a.transcript));
+      W.forEach(el=>{if(matches(extra||el.textContent,all)||matches(el.textContent,all))el.classList.add('said')});if(!left().length)end()};
+    x.onerror=e=>{err=e.error};x.onend=end;x.limit=setTimeout(()=>{try{x.stop()}catch(e){}setTimeout(end,1500)},long?90000:15000);
+    try{x.start()}catch(e){err='not-allowed';end()}}}
 const HEAR='<button class="hear" id="hear">🔊 להקשיב</button>';
 const auto=()=>!S.quiet;
 function hear(f){$('hear').onclick=()=>{G.heard=true;say(f())}}
@@ -269,8 +316,9 @@ function renderHome(){
   $('report').innerHTML=STATIONS.map((s,i)=>{const t=S.stats[s.k];
     if(!t||!t.n)return `<li><span>${i+1}. ${s.n}</span><span>עוד לא שיחקנו</span></li>`;
     const p=Math.round(100*t.f/t.n);
-    return `<li><span>${i+1}. ${s.n}</span><b class="${p>=80?'good':p<60?'low':''}">${p}% בניסיון ראשון (${t.f} מתוך ${t.n})${t.h?`<br>הקשיב לפני התשובה: ${t.h}`:''}</b></li>`}).join('');
+    return `<li><span>${i+1}. ${s.n}</span><b class="${p>=80?'good':p<60?'low':''}">${p}% בניסיון ראשון (${t.f} מתוך ${t.n})${t.h?`<br>הקשיב לפני התשובה: ${t.h}`:''}${t.w?`<br>הדף שמע קריאה נכונה: ${t.v|0} מתוך ${t.w}`:''}</b></li>`}).join('');
   $('autoSay').setAttribute('aria-pressed',auto());$('fireworks').setAttribute('aria-pressed',!S.calm);
+  $('micBox').hidden=!MIC;$('micSet').setAttribute('aria-pressed',micOn());$('micSet').hidden=!Rec;$('micNo').hidden=!!Rec;
   $('vowelChips').innerHTML=Object.entries(VOWELS).map(([k,t])=>`<button class="chip" data-v="${k}" aria-pressed="${S.vowels.includes(k)}">${t}</button>`).join('');
   $('letterChips').innerHTML=LETTERS.map(l=>`<button class="chip let" data-l="${l}" aria-pressed="${S.letters.includes(l)}">${l}</button>`).join('');
 }
@@ -281,6 +329,7 @@ $('allLetters').onclick=()=>{S.letters=[...LETTERS];save();renderHome()};
 $('games').onclick=e=>{const b=e.target.closest('[data-game]');if(b)start(b.dataset.game)};
 $('autoSay').onclick=()=>{S.quiet=!S.quiet;if(S.quiet)hush();save();renderHome()};
 $('fireworks').onclick=()=>{S.calm=!S.calm;save();renderHome()};
+$('micSet').onclick=()=>{S.mic=!S.mic;save();renderHome()};
 $('back').onclick=goHome;
 
 function goHome(){hush();G=null;document.body.classList.remove('playing');renderHome();scrollTo(0,0)}
@@ -338,17 +387,17 @@ function taskWord(list){
   if(list.length<3){$('stage').innerHTML=`<p class="ask">אין מספיק מילים מהאותיות והתנועות שסומנו.</p><p class="note">אפשר לסמן עוד בחלק "להורים".</p><button class="btn go" id="h">חזרה</button>`;$('h').onclick=goHome;return}
   const [w,em]=fresh(list);
   const opts=shuffle([em,...shuffle(WORDS.map(x=>x[1]).filter(x=>x!==em&&!alike(x,em))).slice(0,2)]);
-  $('stage').innerHTML=`${ask('pic')}<p class="big word" id="target">${w}</p>${HEAR}
+  $('stage').innerHTML=`${ask('pic')}<p class="big word" id="target">${words(w)}</p><div class="tools">${HEAR}${MICBTN()}</div>
   <div class="row">${opts.map(o=>`<button class="pic" data-o="${o}">${o}</button>`).join('')}</div><p class="note" id="note"></p>`;
   choices('.pic',b=>b.dataset.o===em,'hPic');
-  hear(()=>[[WORDS.find(x=>x[1]===em)[0],$('target')]]);
+  const full=WORDS.find(x=>x[1]===em)[0];hear(()=>[[full,$('target')]]);mic($('target'),false,full);
 }
 function taskTF(){
   const [s,ok]=fresh(TF);
-  $('stage').innerHTML=`${ask('tf')}<p class="sent" id="target">${s}</p>${HEAR}
+  $('stage').innerHTML=`${ask('tf')}<p class="sent" id="target">${words(s)}</p><div class="tools">${HEAR}${MICBTN()}</div>
   <div class="row"><button class="opt" data-v="1">נכון ✔</button><button class="opt" data-v="0">לא נכון ✘</button></div><p class="note" id="note"></p>`;
   choices('.opt',b=>+b.dataset.v===ok,'hTf');
-  hear(()=>[[s,$('target')]]);
+  hear(()=>[[s,$('target')]]);mic($('target'));
 }
 function taskBuild(){
   const full=fresh(BUILD)+'.',words=full.split(' '),plain=i=>words[i].replace('.','');
@@ -373,14 +422,14 @@ function taskFam(){
   hear(()=>[...document.querySelectorAll('.opt')].map(b=>[b.dataset.w,b]));
 }
 function taskStory(){
-  const st=G.story,txt=c=>`<div class="story ${c}">${st.t.map(l=>`<p>${l}</p>`).join('')}</div>`;
+  const st=G.story,txt=c=>`<div class="story ${c}">${st.t.map(l=>`<p>${words(l)}</p>`).join('')}</div>`;
   const lines=()=>[...document.querySelectorAll('.story p')].map(p=>[p.textContent,p]);
   if(G.step===0||G.step===3){
-    $('stage').innerHTML=`${ask(G.step?'again':'read')}${txt('')}${HEAR}<p class="note" id="note"></p>
+    $('stage').innerHTML=`${ask(G.step?'again':'read')}${txt('')}<div class="tools">${HEAR}${MICBTN()}</div><p class="note" id="note"></p>
     <div class="row"><button class="btn ok" id="ok">${G.step?'קראתי שוב ★':'קראתי ★'}</button><button class="btn again" id="again">קשה לי</button></div>`;
     $('ok').onclick=()=>{$('ok').disabled=true;win()};
     $('again').onclick=()=>miss('hRead');
-    hear(lines);
+    hear(lines);mic($('stage').querySelector('.story'),true);
   }else{
     const [q,right,...rest]=st.q[G.step-1];
     $('stage').innerHTML=`${txt('small')}<button class="mini" id="hearStory">🔊 להקשיב לסיפור</button><p class="sent" id="target" style="font-size:1.7rem">${q}</p>
