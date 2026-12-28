@@ -130,7 +130,7 @@ body.playing #home,body.playing #shelf,body.playing #parent{display:none}
 @keyframes wiggle{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
 .btn{border-radius:16px;padding:14px 18px;font-weight:800;font-size:1.1rem;min-height:56px;flex:1 1 140px;color:#fff}
-.btn.ok{background:var(--leaf)}.btn.again{background:var(--coral)}.btn.go{background:var(--sea)}
+.btn.ok{background:var(--leaf)}.btn.again{background:var(--coral)}.btn.go{background:var(--sea)}.btn.home{background:#eef5f6;color:var(--ink)}
 .pic{font-size:3.4rem;background:#eef5f6;border:3px solid var(--line);border-radius:18px;flex:1 1 80px;min-height:96px}
 .opt{font-size:1.7rem;font-weight:800;background:#eef5f6;border:3px solid var(--line);border-radius:16px;padding:8px 14px;min-height:64px;flex:1 1 120px;line-height:1.7}
 .pic.right,.opt.right{background:#cdeedd;border-color:var(--leaf)}
@@ -227,9 +227,9 @@ const BREAKS=['10 קפיצות במקום','ריצה עד הדלת וחזרה','
 const CHEER=['יופי!','כל הכבוד!','מעולה!','קראת נכון!','אלוף!'];
 const UI={syl:'מקשיבים לצליל, ובוחרים איך כותבים אותו.',btns:'הכפתור הכחול מקריא. הכפתור הכתום מקשיב לקריאה.',pic:'קוראים ובוחרים תמונה.',tf:'קוראים את המשפט. זה נכון או לא נכון?',build:'נוגעים במילים לפי הסדר ובונים משפט.',fam:'שלוש מילים הן משפחה אחת. איזו מילה לא שייכת?',read:'קוראים את הסיפור בקול.',again:'קוראים שוב, הפעם כמו קריין בטלוויזיה.',
  hSyl:'כמעט. מקשיבים שוב, ובוחרים.',hPic:'קוראים שוב לאט, ומנסים עוד תמונה.',hTf:'קוראים שוב לאט, מילה אחרי מילה.',hBuild:'כמעט. קוראים בקול ובודקים אם המשפט נשמע נכון.',hFam:'מחפשים את האותיות שחוזרות בשלוש מילים.',hRead:'מקשיבים לסיפור, ואחר כך קוראים לבד.',hStory:'מחפשים את התשובה בתוך הסיפור.',
- star:'קיבלת כוכב על התחנה.',mTry:'לא שמעתי טוב. אפשר לנסות שוב, או להמשיך.',mMiss:'כמעט! כדאי לקרוא שוב את המילים הצהובות.',mNo:'המיקרופון לא זמין. אפשר להמשיך בלי מיקרופון.',fin:'סיימת סיבוב! קיבלת מדבקה חדשה.',brk:'הפסקת תנועה.'};
+ star:'קיבלת כוכב על התחנה.',gPic:'קראת נכון! עכשיו בוחרים תמונה.',gTf:'קראת נכון! עכשיו מחליטים: נכון או לא נכון?',gStory:'קראת נכון! עכשיו לוחצים על הכפתור הירוק.',mTry:'לא שמעתי טוב. אפשר לנסות שוב, או להמשיך.',mMiss:'כמעט! כדאי לקרוא שוב את המילים הצהובות.',mNo:'המיקרופון לא זמין. אפשר להמשיך בלי מיקרופון.',fin:'סיימת סיבוב! קיבלת מדבקה.',brk:'הפסקת תנועה.'};
 // said when the mouse rests on a button or a title
-const HOV={'.back':'חזרה למסך הראשי.','.hear':'כאן הדף קורא.','.mic':'כאן קוראים, והדף מקשיב.','#ok':'סיימתי לקרוא.','#again':'קשה לי, לעזור.','#more':'עוד סיבוב.','#done':'סיימנו להיום.','#h':'חזרה למסך הראשי.','.opt[data-v="1"]':'נכון.','.opt[data-v="0"]':'לא נכון.','h1':'קוראים ואוספים כוכבים.','.stars':'הכוכבים שלי.','.dots':'כוכב על כל משימה.','.shelf':'המדבקות שלי.','#parent summary':'החלק הזה להורים.','a.site':'חזרה לאתר.','#hearStory':'להשמיע את הסיפור.'};
+const HOV={'.back':'חזרה.','#h':'חזרה.','.mic':'תורי לקרוא. הדף מקשיב.','.hear.on':'לעצור.','.hear[data-t="again"]':'להשמיע שוב.','.hear[data-t="ask"]':'להשמיע את השאלה.','.hear':'להשמיע לי. הדף קורא.','#ok[data-t="again"]':'קראתי שוב.','#ok':'קראתי.','#again':'קשה לי, לעזור.','#nextUp':'לתחנה הבאה.','#more':'עוד סיבוב.','#done':'למסך הראשי.','.opt[data-v="1"]':'נכון.','.opt[data-v="0"]':'לא נכון.','h1':'קוראים ואוספים כוכבים.','.stars':'הכוכבים שלי.','.dots':'כוכב על כל משימה.','.shelf':'המדבקות שלי.','#parent summary':'להורים: התקדמות והגדרות.','a.site':'יאללה לומדים.','#hearStory':'להשמיע את הסיפור.'};
 const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'};
 const KEY='reading-stars-v1';
 let S={letters:[...LETTERS],vowels:Object.keys(VOWELS),stars:0,stickers:[],stats:{}};
@@ -314,7 +314,7 @@ function mic(box,long,extra){const b=$('mic');if(!b)return;const g=G,W=[...box.q
       if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='network'||err==='language-not-supported')return tell('mNo');
       if(!all.length)return tell('mTry');
       t.w=(t.w|0)+1;const ok=n<=Math.floor(W.length/4);if(ok)t.v=(t.v|0)+1;save();
-      if(ok){W.forEach(e=>e.classList.add('said'));fireworks();$('note').textContent='שמעתי. קראת נכון! 👂';if(auto())say([['קראת נכון!']])}
+      if(ok){W.forEach(e=>e.classList.add('said'));fireworks();const go=UI[{tf:'gTf',story:'gStory'}[g.kind]||'gPic'];$('note').textContent=go;if(auto())say([[go,$('note')]])}
       else if(W.length===1||n===W.length)tell('mTry');
       else{left().forEach(e=>e.classList.add('miss'));tell('mMiss')}};
     x.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)for(const a of e.results[i])all.push(...heardWords(a.transcript));
@@ -326,7 +326,7 @@ const auto=()=>!S.quiet;
 // Rest the mouse on anything, or press and hold on a touch screen: it is read aloud.
 // It waits for the page to finish speaking, and never speaks while the microphone is on. The parents' part is not read.
 const READ='.pic,.opt,.tile,.game,.spk,.story p,#target,.ask,.note,.prize,.stage h2,.got,.break,'+Object.keys(HOV).join();
-let at=null,pend=null,dwell=0,mx=-1,my0=-1,held=false,hold=0,hx=0,hy=0;
+let at=null,pend=null,dwell=0,mx=-1,my0=-1,ax=-99,ay=-99,shown=0,lastX=-99,lastY=-99,lastAt=0,held=false,hold=0,hx=0,hy=0;
 // what to read: [text, clip file, true when it is part of the exercise]
 function hoverText(e){const is=s=>e.matches(s),txt=e.textContent.trim();
   if(is('.pic'))return [WORDS.find(w=>w[1]===e.dataset.o)[0],,true];
@@ -342,10 +342,12 @@ function hoverText(e){const is=s=>e.matches(s),txt=e.textContent.trim();
   const k=Object.keys(HOV).find(is);return k?[HOV[k]]:null}
 function hoverSay(e){if(rec||S.noHover||!e.isConnected||e.disabled||G&&G.won)return;const x=hoverText(e);if(!x||!x[0])return;
   if(x[2]&&G)G.heard=true;e.classList.add('hov');say([[x[0],null,x[1]]],true).then(()=>e.classList.remove('hov'))}
+function newScreen(){shown=performance.now();leave();ax=mx;ay=my0}
 function leave(){at=pend=null;clearTimeout(dwell);if(soft&&soft===turn)hush()}
 document.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'){if(Math.hypot(e.clientX-hx,e.clientY-hy)>12)clearTimeout(hold);return}
   if(e.clientX===mx&&e.clientY===my0)return;mx=e.clientX;my0=e.clientY; // the page changed under a resting mouse
+  if(Math.hypot(mx-ax,my0-ay)<40)return;ax=ay=-99; // still where the last click was, or where the new screen found it
   const el=e.target.closest&&e.target.closest(READ);if(el===at)return;leave();at=el;if(!el)return;
   dwell=setTimeout(()=>{if(talking())pend=el;else hoverSay(el)},300)});
 document.documentElement.addEventListener('pointerleave',leave);
@@ -353,13 +355,17 @@ document.addEventListener('pointerdown',e=>{held=false;clearTimeout(hold);if(e.p
   const el=e.target.closest(READ);hx=e.clientX;hy=e.clientY;if(el)hold=setTimeout(()=>{if(rec||G&&G.won)return;held=true;hoverSay(el)},550)});
 for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>clearTimeout(hold));
 document.addEventListener('contextmenu',e=>{if(held)e.preventDefault()});
-document.addEventListener('click',e=>{clearTimeout(dwell);pend=null;if(held){held=false;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{leave();const now=performance.now(),x=e.clientX,y=e.clientY;
+  // the second half of a double click must not answer the screen that the first half opened
+  const twice=e.detail&&shown>lastAt&&now-lastAt<450&&Math.hypot(x-lastX,y-lastY)<12;lastX=x;lastY=y;lastAt=now;if(e.detail){ax=mx=x;ay=my0=y}
+  if(twice){e.preventDefault();e.stopPropagation();return}
+  if(held){held=false;e.preventDefault();e.stopPropagation()}},true);
 function hear(f,task){const b=$('hear'),text=b.innerHTML;let on=false;b.onclick=async()=>{if(on)return hush();
   if(!task)G.heard=true;hush();on=true;b.classList.add('on');b.innerHTML='<b>⏹ לעצור</b><small>הדף קורא</small>';await say(f());on=false;b.classList.remove('on');b.innerHTML=text}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say([[UI[b.dataset.say]||b.dataset.say,b]])});
 
 // where to go on: the first station without three rounds or 75% right at the first try
-const nextUp=()=>(STATIONS.find(s=>{const t=S.stats[s.k];return !t||!t.r||t.r<3&&t.f/t.n<.75})||{}).k;
+const passed=k=>{const t=S.stats[k];return !!t&&t.r>0&&(t.r>=3||t.f/t.n>=.75)},nextUp=()=>(STATIONS.find(s=>!passed(s.k))||{}).k;
 function renderHome(){const up=nextUp();
   $('starCount').textContent=S.stars;
   $('games').innerHTML=STATIONS.map((s,i)=>{const r=(S.stats[s.k]||{}).r|0;
@@ -386,7 +392,7 @@ $('micSet').onclick=()=>{S.mic=!S.mic;save();renderHome();$('micBad').hidden=tru
   const x=new Rec();x.lang='he-IL';x.onstart=()=>x.abort();x.onerror=e=>{if(/not-allowed|audio-capture/.test(e.error)){S.mic=false;save();renderHome();$('micBad').hidden=false}};try{x.start()}catch(e){}};
 $('back').onclick=goHome;
 
-function goHome(){hush();G=null;document.body.classList.remove('playing');renderHome();scrollTo(0,0)}
+function goHome(){hush();G=null;document.body.classList.remove('playing');renderHome();scrollTo(0,0);newScreen()}
 function start(kind){
   const st=STATIONS.find(s=>s.k===kind);
   G={kind,step:0,last:'',len:st.len,miss:false,story:null};
@@ -407,14 +413,14 @@ function fireworks(big){if(still())return;const w=innerWidth,c=Math.min(w/2,240)
 function flyStar(){if(still())return;const to=$('dots').children[G.step-1].getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=s.left+s.width/2,y=Math.min(s.top+s.height/2,innerHeight*.6),m='translate(-50%,-50%) ';
   bit('fly',x,y,[{transform:m+'scale(0)'},{transform:m+'scale(1.7) rotate(20deg)',offset:.35},{transform:m+'scale(1.5)',offset:.5},{transform:`translate(${to.left+to.width/2-x}px,${to.top+to.height/2-y}px) translate(-50%,-50%) scale(.45) rotate(360deg)`}],{duration:1000,easing:'ease-in-out'})}
 // after a right answer: read `more` (or a cheer), then the next task
-function win(more){const t=stat(G.kind),g=G,c=pick(CHEER);g.won=true;t.n++;if(!g.miss)t.f++;if(g.heard)t.h=(t.h|0)+1;S.stars++;g.step++;save();
+function win(more){const t=stat(G.kind),g=G,c=pick(CHEER.filter(x=>x!=='קראת נכון!'||['word','plain','tf'].includes(g.kind)));g.won=true;t.n++;if(!g.miss)t.f++;if(g.heard)t.h=(t.h|0)+1;S.stars++;g.step++;save();
   if($('note'))$('note').textContent=c+' קיבלת כוכב ★';$('starCount').textContent=S.stars;dots();fireworks();flyStar();
   const wait=new Promise(r=>setTimeout(r,still()?750:1150));if(!auto())hush();
   Promise.all([wait,auto()?say(more||[[c]]):0]).then(()=>{if(G===g)next()})}
 function next(){
   if(!G)return;hush();G.miss=G.heard=G.won=false;dots();
   if(G.step>=G.len)return finish();
-  ({syl:taskSyl,word:()=>taskWord(allowedWords()),plain:()=>taskWord(PLAIN),tf:taskTF,build:taskBuild,fam:taskFam,story:taskStory})[G.kind]();intro();
+  ({syl:taskSyl,word:()=>taskWord(allowedWords()),plain:()=>taskWord(PLAIN),tf:taskTF,build:taskBuild,fam:taskFam,story:taskStory})[G.kind]();newScreen();intro();
 }
 let told=false;
 function intro(){const k=G.kind,box=$('stage').querySelector('.ask .spk'),l=[];if(k!=='story'&&!box)return;
@@ -441,7 +447,7 @@ function sylOptions(s){const snd=sylClip(s).slice(2),L=snd.slice(0,-1),V=snd.sli
   return shuffle(out)}
 function taskSyl(){
   const s=fresh(syllables()),again=()=>[[s,$('hear'),sylClip(s)]];
-  $('stage').innerHTML=`${ask('syl')}${HEAR.replace('להשמיע לי','להשמיע שוב')}
+  $('stage').innerHTML=`${ask('syl')}${HEAR.replace('להשמיע לי','להשמיע שוב').replace('<button','<button data-t="again"')}
   <div class="row">${sylOptions(s).map(o=>`<button class="opt syl" data-w="${o}">${o}</button>`).join('')}</div><p class="note" id="note"></p>`;
   choices('.opt',b=>b.dataset.w===s,'hSyl',again);
   hear(again,true);
@@ -492,14 +498,14 @@ function taskStory(){
   const lines=()=>[...document.querySelectorAll('.story p')].map(p=>[p.textContent,p]);
   if(G.step===0||G.step===3){
     $('stage').innerHTML=`${ask(G.step?'again':'read')}${txt('')}<div class="tools">${HEAR}${MICBTN()}</div><p class="note" id="note"></p>
-    <div class="row"><button class="btn ok" id="ok">${G.step?'קראתי שוב ★':'קראתי ★'}</button><button class="btn again" id="again">קשה לי, לעזור</button></div>`;
+    <div class="row"><button class="btn ok" id="ok"${G.step?' data-t="again"':''}>${G.step?'קראתי שוב ★':'קראתי ★'}</button><button class="btn again" id="again">קשה לי, לעזור</button></div>`;
     $('ok').onclick=()=>{$('ok').disabled=true;win()};
     $('again').onclick=()=>{G.heard=true;miss('hRead',lines)};
     hear(lines);mic($('stage').querySelector('.story'),true);
   }else{
     const [q,right,...rest]=st.q[G.step-1];
     $('stage').innerHTML=`${txt('small')}<button class="mini" id="hearStory">🔊 להשמיע את הסיפור</button><p class="sent" id="target" style="font-size:1.7rem">${q}</p>
-    <div class="row">${shuffle([right,...rest]).map(o=>`<button class="opt" data-w="${o}">${o}</button>`).join('')}</div>${HEAR.replace('להשמיע לי','להשמיע את השאלה')}<p class="note" id="note"></p>`;
+    <div class="row">${shuffle([right,...rest]).map(o=>`<button class="opt" data-w="${o}">${o}</button>`).join('')}</div>${HEAR.replace('להשמיע לי','להשמיע את השאלה').replace('<button','<button data-t="ask"')}<p class="note" id="note"></p>`;
     choices('.opt',b=>b.dataset.w===right,'hStory');
     $('hearStory').onclick=()=>{G.heard=true;say(lines())};
     hear(()=>[[q,$('target')],...[...document.querySelectorAll('.opt')].map(b=>[b.dataset.w,b])]);
@@ -508,10 +514,11 @@ function taskStory(){
 function finish(){
   stat(G.kind).r++;
   const left=STICKERS.filter(s=>!S.stickers.includes(s));
-  const st=pick(left.length?left:STICKERS);S.stickers.push(st);save();const br=pick(BREAKS);
-  $('stage').innerHTML=`<p class="prize">${st}</p><h2>סיימת סיבוב!</h2><p class="got">⭐ ${UI.star}</p><p class="ask">קיבלת מדבקה חדשה.</p>
+  const st=pick(left.length?left:STICKERS);S.stickers.push(st);save();const br=pick(BREAKS),on=passed(G.kind)&&STATIONS[STATIONS.findIndex(s=>s.k===G.kind)+1];
+  $('stage').innerHTML=`<p class="prize">${st}</p><h2>סיימת סיבוב!</h2><p class="got">⭐ ${UI.star}</p><p class="ask">קיבלת מדבקה.</p>
   <p class="break">הפסקת תנועה: ${br}</p>${HEAR}
-  <div class="row"><button class="btn go" id="more">עוד סיבוב</button><button class="btn ok" id="done">סיימנו להיום</button></div>`;
+  <div class="row">${on?'<button class="btn ok" id="nextUp">לתחנה הבאה</button>':''}<button class="btn go" id="more">עוד סיבוב</button><button class="btn home" id="done">למסך הראשי</button></div>`;
+  newScreen();if(on)$('nextUp').onclick=()=>start(on.k);
   const k=G.kind;const talk=()=>[[UI.fin],[UI.star,document.querySelector('.got')],[UI.brk],[br,document.querySelector('.break')]];hear(talk);if(auto())say(talk());
   fireworks(true);$('more').onclick=()=>start(k);$('done').onclick=goHome;
 }
