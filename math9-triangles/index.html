@@ -127,7 +127,7 @@ textarea{min-height:90px;resize:vertical}
 </style>
 <style>/* dyslexia-friendly spacing */body{line-height:1.75;letter-spacing:.025em;word-spacing:.14em}.pic{width:min(100%,400px)}.qpic{display:block;width:100%;max-width:400px;height:auto;margin:10px auto;border-radius:18px}.opt{line-height:1.6}</style>
 <link rel="stylesheet" href="/theme/notebook.css">
-<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script><script src="/theme/voice.js"></script></head>
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script><script src="/theme/voice.js"></script><script src="/theme/again.js"></script></head>
 <body>
 <header>
   <div class="hrow">
@@ -307,7 +307,7 @@ function badge(id){ if(S.badges[id]) return; S.badges[id]=1; save(); setTimeout(
 function award(ok, pts){
   const before = lvl(S.points);
   if(ok){ S.streak++; S.points += (pts||10) + Math.min(S.streak-1,5)*2; ding(); if(S.streak%3===0 && !CALM) confetti(); badge('first'); if(S.streak>=5) badge('streak5'); }
-  else { S.streak=0; bonk(); }
+  else bonk();
   save(); stats(true); setTimeout(tabs,0);
   if(lvl(S.points)>before){ toast(T.levelUp+' '+T.lv+' '+lvl(S.points)); confetti(30); }
 }
@@ -345,7 +345,11 @@ if(L.adhd){
 }
 
 /* ---------- progress ---------- */
-function progress(){ const total=L.chunks.length+L.flashcards.length+L.quiz.length; const done=Object.keys(S.seen).length;
+/* A step counts when the child moved on from it; on a long page, when something in it was answered or opened. */
+const toDo = c => L.adhd || c.check || c.why || c.predict;
+const didChunk = i => S.seen['d'+i] || (L.adhd && S.seen['c'+i]);
+const did = i => seen('d'+i);
+function progress(){ const total=L.chunks.filter(toDo).length+L.flashcards.length+L.quiz.length; const done=L.chunks.filter((c,i)=>toDo(c)&&didChunk(i)).length+L.flashcards.filter((_,i)=>S.seen['f'+i]).length+L.quiz.filter((_,i)=>S.seen['q'+i]).length;
   $('#bar').style.width=Math.min(100,Math.round(done/Math.max(total,1)*100))+'%'; }
 function seen(id){ if(!S.seen[id]){ S.seen[id]=1; save(); progress(); } }
 
@@ -364,7 +368,7 @@ function home(){
   c.appendChild(el('h3',{style:'margin:.4em 0 0'},T.chooseMission));
   const m=el('div',{class:'missions'});
   const add=(id,e,label,sub,col)=>m.appendChild(el('button',{class:'mission',style:'--mc:'+col,onclick:()=>go(id)},'<span class="e">'+e+'</span>'+label+'<small>'+sub+'</small>'));
-  add('learn','📖',T.learn,T.mLearn+' · '+L.chunks.filter((_,i)=>S.seen['c'+i]).length+'/'+L.chunks.length,'var(--m-learn)');
+  add('learn','📖',T.learn,T.mLearn+' · '+L.chunks.filter((_,i)=>didChunk(i)).length+'/'+L.chunks.length,'var(--m-learn)');
   if(L.flashcards.length) add('cards','🃏',T.cards,T.mCards,'var(--m-cards)');
   if(L.quiz.length) add('quiz','👾',T.quiz,T.mQuiz,'var(--m-quiz)');
   if(reviewCount()) add('review','🔁',T.review,T.mReview+' ('+reviewCount()+')','var(--m-review)');
@@ -386,21 +390,26 @@ function chunkCard(c,i){
   if(c.hook) card.appendChild(el('div',{class:'box hook'},'<span class="lbl">'+T.hook+'</span><span dir="auto" style="display:block">'+c.hook+'</span>'));
   if(c.fun) card.appendChild(el('div',{class:'box fun'},'<span class="lbl">'+T.fun+'</span><span dir="auto" style="display:block">'+c.fun+'</span>'));
   if(c.why){ const w=el('button',{class:'btn ghost small',style:'margin-top:12px'},T.showWhy);
-    w.onclick=()=>{ w.replaceWith(el('div',{class:'box why'},'<span class="lbl">'+T.why+'</span><span dir="auto" style="display:block">'+c.why+'</span>')); award(true,3); }; card.appendChild(w); }
-  if(c.check) card.appendChild(mcBlock(c.check));
-  seen('c'+i); return card;
+    w.onclick=()=>{ w.replaceWith(el('div',{class:'box why'},'<span class="lbl">'+T.why+'</span><span dir="auto" style="display:block">'+c.why+'</span>')); award(true,3); did(i); }; card.appendChild(w); }
+  if(c.check) card.appendChild(mcBlock(c.check,ok=>{ did(i); note('k'+i,ok); }));
+  return card;
 }
 
 /* ---------- learn ---------- */
 function learn(step){
   if(!L.adhd){ if(L.intro) view.appendChild(el('div',{class:'card'},say('happy','<b>'+L.intro+'</b>').outerHTML));
-    L.chunks.forEach((c,i)=>view.appendChild(chunkCard(c,i))); afterLearn(); return; }
+    L.chunks.forEach((c,i)=>{
+      if(!c.predict || S.seen['p'+i]) return view.appendChild(chunkCard(c,i));
+      const g=el('div',{class:'card guess'}); g.appendChild(say('think',T.predict));
+      g.appendChild(mcBlock(c.predict,ok=>{ S.seen['p'+i]=1; save(); did(i); g.appendChild(el('p',{style:'font-weight:800'},ok?T.predictOk:T.predictNo)); g.after(chunkCard(c,i)); },true));
+      view.appendChild(g); });
+    afterLearn(); return; }
   step=step||0; const c=L.chunks[step];
   view.appendChild(el('p',{class:'hint'},T.step+' '+(step+1)+' / '+L.chunks.length+'  '+'🟣'.repeat(step+1)+'⚪'.repeat(L.chunks.length-step-1)));
   const nav=()=>{ const r=el('div',{class:'row'});
     const p=el('button',{class:'btn ghost',onclick:()=>step>0?go('learn',step-1):go('home')},T.prev);
     const last=step===L.chunks.length-1;
-    r.append(p, el('button',{class:'btn',style:'--b:var(--m-learn)',onclick:()=>last?(badge('learn'),afterLearnGo()):go('learn',step+1)}, last?(L.flashcards.length?T.toCards:T.toQuiz):T.next));
+    r.append(p, el('button',{class:'btn',style:'--b:var(--m-learn)',onclick:()=>{ did(step); last?(badge('learn'),afterLearnGo()):go('learn',step+1); }}, last?(L.flashcards.length?T.toCards:T.toQuiz):T.next));
     view.appendChild(r); };
   // pretesting: guess before the explanation
   if(c.predict && !S.seen['p'+step]){
@@ -419,9 +428,10 @@ function afterLearn(){ const r=el('div',{class:'row'}); r.appendChild(el('span')
 function mcBlock(q,onDone,noScore){
   const box=el('div',{class:'q'}); box.appendChild(el('p',{},'<b>'+q.q+'</b>'));
   const opts=el('div',{class:'opts'});
-  q.options.forEach((o,oi)=>{ const b=el('button',{class:'opt'},o);
+  const order=q.options.map((_,i)=>i);
+  (q.keep?order:shuffle(order)).forEach(oi=>{ const b=el('button',{class:'opt','data-i':oi},q.options[oi]);
     b.onclick=()=>{ const ok=oi===q.answer;
-      opts.querySelectorAll('button').forEach((x,xi)=>{ x.disabled=true; if(xi===q.answer) x.classList.add('good'); });
+      opts.querySelectorAll('button').forEach(x=>{ x.disabled=true; if(+x.dataset.i===q.answer) x.classList.add('good'); });
       if(!ok) b.classList.add('bad');
       if(noScore){ award(true,5); } else { award(ok); feedback(box,ok,q.explain,q.options[q.answer]); }
       onDone&&onDone(ok); };
@@ -444,7 +454,7 @@ function matchBlock(q,onDone){
     if(sel && sel.side!==side){ const a=sel.el;
       if(a.dataset.i===b.dataset.i){ [a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('good');x.disabled=true;}); matched++; sel=null; tone([[700,0]]);
         if(matched===q.pairs.length){ const ok=mistakes===0; award(ok,15); feedback(box,ok,q.explain); onDone&&onDone(ok); } }
-      else { mistakes++; b.classList.add('bad'); bonk(); setTimeout(()=>b.classList.remove('bad'),500); S.streak=0; stats(); }
+      else { mistakes++; b.classList.add('bad'); bonk(); setTimeout(()=>b.classList.remove('bad'),500); }
       return; }
     grid.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel={el:b,side}; };
   shuffle(q.pairs.map((p,i)=>[p[0],i])).forEach(([t,i])=>{ const b=el('button',{class:'opt'},t); b.dataset.i=i; b.onclick=()=>pickSide(b,'A'); A.appendChild(b); });
@@ -452,7 +462,7 @@ function matchBlock(q,onDone){
   return box;
 }
 function qBlock(q,onDone){
-  if(q.type==='tf') return mcBlock({q:q.q,options:[T.true_,T.false_],answer:q.answer?0:1,explain:q.explain},onDone);
+  if(q.type==='tf') return mcBlock({q:q.q,options:[T.true_,T.false_],answer:q.answer?0:1,explain:q.explain,keep:true},onDone);
   if(q.type==='fill') return fillBlock(q,onDone);
   if(q.type==='match') return matchBlock(q,onDone);
   return mcBlock(q,onDone);
@@ -491,7 +501,7 @@ function quiz(onlyIdx){
     if(L.adhd && k===0 && !onlyIdx) c.appendChild(say('wow', T.bossLine));
     const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-quiz)'},k===list.length-1?T.finish:T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
+    c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); note('q'+i,ok); if(ok) right++; S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); seen('q'+i); save(); nb.disabled=false; }));
     c.appendChild(row); view.appendChild(c);
     if(k && window.Recap) view.appendChild(el('button',{class:'btn ghost recap-end',onclick:()=>{ total=k; show(); }},'סיימתי להיום')); };
   show();
@@ -509,7 +519,7 @@ function review(){
     const [t,i]=items[k]; view.appendChild(el('p',{class:'hint'},T.mixed+'  '+(k+1)+' / '+items.length));
     const c=el('div',{class:'card'}); const row=el('div',{class:'row'}); row.appendChild(el('span'));
     const nb=el('button',{class:'btn',style:'--b:var(--m-review)'},T.next); nb.disabled=true; nb.onclick=()=>{k++;show();}; row.appendChild(nb);
-    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
+    if(t==='q'){ c.appendChild(qBlock(L.quiz[i],ok=>{ window.Track&&Track.answer('q'+i,ok); note('q'+i,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); save(); nb.disabled=false; })); }
     else { const fc=L.flashcards[i]; c.appendChild(el('p',{},'<b>'+fc.front+'</b>'));
       const reveal=el('button',{class:'btn ghost'},HE?'הראו תשובה':'Show answer'); c.appendChild(reveal);
       reveal.onclick=()=>{ reveal.replaceWith(el('div',{class:'box example'},fc.back));
@@ -526,9 +536,11 @@ function summary(){
   const ul=el('ul'); L.summary.forEach((p,i)=>ul.appendChild(el('li',{style:'margin:.5em 0'},['✅','🌟','💡','🎯','🚀','💜'][i%6]+' '+p))); c.appendChild(ul); view.appendChild(c);
   if(L.teachBack){ const t=el('div',{class:'card'}); t.appendChild(el('h3',{style:'margin-top:0'},T.teach));
     t.appendChild(el('p',{},L.teachBack.prompt)); const ta=el('textarea',{placeholder:T.type}); t.appendChild(ta);
-    const b=el('button',{class:'btn',style:'--b:var(--m-summary);margin-top:12px'},T.teachShow); t.appendChild(b);
-    b.onclick=()=>{ const ok=ta.value.trim().length>8; if(ok){ award(true,15); badge('teach'); }
-      b.replaceWith(el('div',{class:'box example'},'<span class="lbl">'+(ok?T.teachOk:'')+'</span><span dir="auto" style="display:block">'+L.teachBack.model+'</span>')); };
+    t.appendChild(el('p',{class:'hint'},'כותבים כמה מילים או אומרים בקול, ואז משווים.'));
+    const r=el('div',{class:'row'}), b=el('button',{class:'btn',style:'--b:var(--m-summary)'},T.teachShow), aloud=el('button',{class:'btn ghost'},'אמרתי בקול'); r.append(b,aloud); t.appendChild(r);
+    const tried=()=>ta.value.trim().length>8; b.disabled=true; ta.addEventListener('input',()=>{ b.disabled=!tried(); });
+    b.onclick=aloud.onclick=()=>{ const ok=true; award(true,15); badge('teach');
+      r.replaceWith(el('div',{class:'box example'},'<span class="lbl">'+(ok?T.teachOk:'')+'</span><span dir="auto" style="display:block">'+L.teachBack.model+'</span>')); };
     view.appendChild(t); }
   view.appendChild(el('div',{class:'card center'},'<div class="big">⭐ '+S.points+'</div><b>'+T.lv+' '+lvl(S.points)+'</b>'));
 }
@@ -539,10 +551,35 @@ function endScreen(mood,text,againFn,next){
   c.appendChild(r); view.appendChild(c); tabs();
 }
 
+/* ---------- questions from last time (theme/again.js) ---------- */
+const note = (id,ok) => { window.Again&&Again.note(id,ok); };
+const oldQ = id => id[0]==='q' ? L.quiz[id.slice(1)] : id[0]==='k' ? (L.chunks[id.slice(1)]||{}).check : null;
+const dueNow = () => window.Again ? Again.due(oldQ) : [];
+const count = n => n===1 ? 'שאלה אחת' : n+' שאלות';
+function againCard(mood,text,buttons){ cur='again'; tabs(); view.innerHTML=''; window.scrollTo({top:0});
+  const c=el('div',{class:'card center again'}); c.appendChild(say(mood,text)); const r=el('div',{class:'row',style:'justify-content:center'}); r.append(...buttons); c.appendChild(r); view.appendChild(c); setTimeout(speakView,120); }
+const toLesson = () => go(L.adhd ? 'home' : 'learn');
+function again(){
+  againCard('happy','<b>'+count(Math.min(3,dueNow().length))+' מהפעם הקודמת</b><br>בודקים מה נשאר בראש, ואז ממשיכים.',
+    [el('button',{class:'btn',onclick:againRound},T.start), el('button',{class:'btn ghost',onclick:()=>{ Again.skip(); toLesson(); }},'לדלג')]);
+}
+function againRound(){
+  const list=dueNow().slice(0,3); let k=0, right=0;
+  const show=()=>{
+    if(k>=list.length){ const left=dueNow().length, go_=el('button',{class:'btn'+(left?' ghost':''),onclick:toLesson},'ממשיכים');
+      againCard(right===list.length?'party':'happy', right===list.length?'<b>זה נשאר בראש.</b>':'<b>מה שעוד לא יושב יחזור מחר.</b><br>ככה לומדים.', left?[el('button',{class:'btn',onclick:againRound},'עוד '+count(Math.min(3,left))),go_]:[go_]); return; }
+    const id=list[k], i=+id.slice(1); view.innerHTML=''; window.scrollTo({top:0});
+    view.appendChild(el('p',{class:'hint'},(k+1)+' / '+list.length));
+    const c=el('div',{class:'card'}), row=el('div',{class:'row'}), nb=el('button',{class:'btn',style:'--b:var(--m-review)'},T.next); nb.disabled=true; nb.onclick=()=>{ k++; show(); }; row.append(el('span'),nb);
+    c.appendChild(qBlock(id[0]==='q'?oldQ(id):{type:'mc',...oldQ(id)},ok=>{ note(id,ok); if(ok) right++; if(id[0]==='q'){ window.Track&&Track.answer(id,ok); S.wrongQs=S.wrongQs.filter(x=>x!==i); if(!ok) S.wrongQs.push(i); } save(); nb.disabled=false; }));
+    c.appendChild(row); view.appendChild(c); setTimeout(speakView,120); };
+  show();
+}
+
 /* ---------- init ---------- */
 $('#title').innerHTML=L.title; stats(); progress();
-go(L.adhd ? 'home' : 'learn');
-{ const m=location.hash.match(/^#skill=(\w+)$/); if(m) goSkill(m[1]); }
+window.Again && Again.seed(L.quiz.map((_,i)=>i).filter(i=>S.seen['q'+i]&&!S.wrongQs.includes(i)).map(i=>'q'+i), S.wrongQs.map(i=>'q'+i));
+{ const m=location.hash.match(/^#skill=(\w+)$/); if(m){ toLesson(); goSkill(m[1]); } else if(dueNow().length && !Again.skipped()) again(); else toLesson(); }
 })();
 </script>
 </body>
