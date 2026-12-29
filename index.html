@@ -43,6 +43,12 @@
 body{margin:0;color:var(--ink);font:var(--fs)/1.6 Rubik,system-ui,"Segoe UI",Arial,sans-serif;
   background:repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 26px),var(--bg)}
 .wrap{max-width:760px;min-height:100vh;min-height:100svh;margin:0 auto;padding:16px 34px 40px 16px;background:linear-gradient(var(--margin),var(--margin)) right 20px top/2px 100% no-repeat}
+/* Computer: one notebook sheet on a plain desk, the red line close to the edge of the sheet. Phones stay as they are. */
+@media(min-width:900px){ /* notebook sheet */
+  html:root{background:#cfd9ea}html[data-theme="dark"]:root{background:#0a0f22}
+  html body{box-sizing:border-box;max-width:880px;min-height:100vh;margin:0 auto;box-shadow:0 0 0 1px var(--line),0 6px 28px #0b143f38}
+  html:root .wrap{max-width:none;margin:0;padding:24px 76px 40px 34px;background-position:right 52px top}
+}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 h1:focus,h2:focus{outline:none}

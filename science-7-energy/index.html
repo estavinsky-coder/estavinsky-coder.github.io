@@ -395,8 +395,8 @@ function learn(step){
     L.chunks.forEach((c,i)=>{
       if(!c.predict || S.seen['p'+i]) return view.appendChild(chunkCard(c,i));
       const g=el('div',{class:'card guess'}); g.appendChild(say('think',T.predict));
-      g.appendChild(mcBlock(c.predict,ok=>{ S.seen['p'+i]=1; save(); did(i); g.appendChild(el('p',{style:'font-weight:800'},ok?T.predictOk:T.predictNo)); g.after(chunkCard(c,i)); },true));
-      view.appendChild(g); });
+      g.appendChild(mcBlock(c.predict,ok=>{ S.seen['p'+i]=1; save(); did(i); g.appendChild(el('p',{style:'font-weight:800'},ok?T.predictOk:T.predictNo)); later.remove(); g.after(chunkCard(c,i)); },true));
+      const later=el('p',{class:'hint'},'אחרי הניחוש ייפתח כאן ההסבר'); g.appendChild(later); view.appendChild(g); });
     afterLearn(); return; }
   step=step||0; const c=L.chunks[step];
   view.appendChild(el('p',{class:'hint'},T.step+' '+(step+1)+' / '+L.chunks.length+'  '+'🟣'.repeat(step+1)+'⚪'.repeat(L.chunks.length-step-1)));

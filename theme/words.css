@@ -63,3 +63,10 @@ body .fc-inner{display:grid}body .fc-face{grid-area:1/1;height:auto;min-height:1
 /* Turn the card without 3D: some iPhones showed the back side mirrored. */
 body .fc .fc-inner,body .fc .fc-face{transform:none!important}
 body .fc:not(.flipped) .fc-face.back,body .fc.flipped .fc-face.front{visibility:hidden}
+/* Computer: one notebook sheet on a plain desk, the red line close to the edge of the sheet. Phones stay as they are. */
+@media(min-width:900px){ /* notebook sheet */
+  html:root{background:#cfd9ea}html[data-theme="dark"]:root{background:#0a0f22}
+  html body{box-sizing:border-box;max-width:990px;min-height:100vh;margin:0 auto;box-shadow:0 0 0 1px var(--line),0 6px 28px #0b143f38}
+  html body .app{max-width:none;margin:0;padding:24px 76px 60px 34px;background-position:right 52px top}
+  body .tab .name{white-space:normal}body .tab:has(.short){padding-inline:6px}
+}

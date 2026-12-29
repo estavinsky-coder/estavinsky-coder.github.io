@@ -114,3 +114,12 @@ body header{position:static}body :is(.where,.jump){top:0}
   body .steps{gap:5px;flex-wrap:nowrap}body .step{flex:1 1 auto;padding:4px 3px;font-size:15px;white-space:nowrap}
 }
 @media(min-width:700px){body main{padding:24px 60px 80px 14px;background-position:right 36px top}.brand{flex-basis:auto}}
+/* Computer: one notebook sheet on a plain desk, the red line close to the edge of the sheet. Phones stay as they are. */
+@media(min-width:900px){ /* notebook sheet */
+  html:root{background:#cfd9ea}html[data-theme="dark"]:root{background:#0a0f22}
+  html body{box-sizing:border-box;max-width:880px;min-height:100vh;margin:0 auto;box-shadow:0 0 0 1px var(--line),0 6px 28px #0b143f38}
+  html body main{max-width:none;margin:0;padding:24px 76px 80px 34px;background-position:right 52px top}
+  html body header{padding-inline:76px 34px}
+  /* the title has its own row, so it does not break in the middle */
+  body header .brand{flex:1 0 auto}body header h1{order:9;flex:1 0 100%}
+}
